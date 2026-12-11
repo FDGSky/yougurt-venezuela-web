@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es-VE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestro Menú — Yougurt Venezuela</title>
+  <meta name="description" content="Arma tu parfait de yogurt paso a paso en nuestro menú visual interactivo: elige tamaño, melado, cereal o centro, frutas frescas y toppings.">
+  <meta name="theme-color" content="#C8194B">
+  <link rel="icon" href="./assets/yog_icon.webp" type="image/webp">
+  <link rel="canonical" href="https://fdgsky.github.io/yougurt-venezuela-web/menu.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600;1,9..144,700&family=Montserrat:wght@800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
+
+  <header class="site-header header-light" id="siteHeader">
+    <div class="wrap">
+      <div class="nav-bar">
+        <a href="index.html" class="brand-link" aria-label="Yougurt Venezuela inicio">
+          <span class="brand-mark"><img src="./assets/yog_icon.webp" alt="" width="40" height="40"></span>
+          <span class="brand-text">
+            <span class="brand-title">YOUGURT</span>
+            <span class="brand-sub">Yogurt y Parfaits</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="index.html">Inicio</a>
+          <a href="menu.html" class="active">Nuestro Menú</a>
+          <a href="predilectas.html">Predilectas</a>
+          <a href="index.html#horario">Horario</a>
+        </nav>
+
+        <div class="nav-right">
+          <span class="nav-status" id="navStatus">
+            <span class="status-dot" id="navStatusDot" aria-hidden="true"></span>
+            <span id="navStatusText">LUN–SÁB · 9:00 AM</span>
+          </span>
+
+          <button type="button" class="nav-cart-btn" id="navCartBtn" aria-label="Ver mi pedido">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="nav-cart-label">Pedido</span>
+            <span class="nav-cart-count nums" id="navCartCount">0</span>
+          </button>
+
+          <a href="predilectas.html" class="btn btn-sm nav-cta-btn magnetic"><span class="btn-label">Predilectas</span></a>
+
+          <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNavPanel" aria-label="Abrir menú">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-nav-panel" id="mobileNavPanel" role="dialog" aria-modal="true" aria-label="Menú principal">
+      <div class="mobile-nav-status">
+        <span class="status-dot" id="mobStatusDot" aria-hidden="true"></span>
+        <span id="mobStatusText">Lunes a Sábado · 9:00 a. m. – 8:00 p. m.</span>
+      </div>
+      <a href="index.html">Inicio <span>→</span></a>
+      <a href="menu.html">Arma el tuyo propio <span>→</span></a>
+      <a href="predilectas.html">Las Predilectas <span>→</span></a>
+      <a href="index.html#horario">Horario y Pedidos <span>→</span></a>
+      <a href="predilectas.html" class="btn btn-berry">Ver Las Predilectas</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ONLY THE CLEAN TITLE "NUESTRO MENÚ" — Zero shortcut pills, zero clutter (Punto 4) -->
+    <section class="page-title-only">
+      <div class="wrap">
+        <h1>Nuestro <span class="serif-inline">menú</span></h1>
+      </div>
+    </section>
+
+    <section class="wrap" id="parfaitBuilderRoot">
+      <div class="builder-layout">
+        <!-- LEFT STICKY: BLANK WHITE YOGURT CUP ANIMATED LIVE + COMANDA -->
+        <aside class="stage-sticky" aria-label="Vista previa animada de tu parfait">
+          <div class="cup-stage-card">
+            <div class="stage-top-bar">
+              <span class="stage-size-pill nums" id="stageSizePill">14 oz · $6,00</span>
+              <button type="button" class="stage-reset-btn" id="stageResetBtn">Reiniciar vaso</button>
+            </div>
+            <div class="cup-canvas" id="cupCanvas" data-scale="14oz"></div>
+            <div class="stage-legend" id="stageLegend"></div>
+          </div>
+
+          <div class="comanda-card">
+            <div class="uva-warning hidden" id="uvaWarning" role="alert">
+              La uva no puede ir sola como única fruta. Agrega al menos otra fruta para acompañarla.
+            </div>
+
+            <input type="text" class="ticket-note" id="builderNotes" maxlength="160" placeholder="Nota opcional (ej. granola aparte…)">
+
+            <div class="comanda-summary-row nums">
+              <div>
+                <span style="font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); display:block;">Total de este vaso</span>
+                <span class="comanda-usd" id="comandaUsd">$6,00</span>
+              </div>
+              <div>
+                <span class="comanda-bs" id="comandaBs">Bs. 5.630,40 (ref. BCV)</span>
+              </div>
+            </div>
+
+            <div class="ticket-actions">
+              <div class="stepper" aria-label="Cantidad">
+                <button type="button" id="builderQtyMinus" aria-label="Restar uno">−</button>
+                <span class="nums" id="builderQtyVal">1</span>
+                <button type="button" id="builderQtyPlus" aria-label="Sumar uno">+</button>
+              </div>
+              <button type="button" class="btn btn-berry ticket-add-btn nums" id="builderAddBtn" disabled>Elige al menos 1 fruta</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT: VISUAL INGREDIENT SELECTOR IN EXACT ORDER (Tamaño -> Melado -> Cereal o centro -> Frutas -> Topping) -->
+        <div class="builder-steps">
+          <div class="step-block">
+            <div class="step-head">
+              <div class="step-title-group">
+                <span class="step-num-tag">01</span>
+                <h2>Tamaño</h2>
+              </div>
+              <span class="step-rule-pill">Elige tu medida</span>
+            </div>
+            <div class="size-switch size-switch-lg nums" id="builderSizeSwitch" role="group" aria-label="Elegir tamaño del parfait"></div>
+          </div>
+
+          <div class="step-block">
+            <div class="step-head">
+              <div class="step-title-group">
+                <span class="step-num-tag">02</span>
+                <h2>Melado</h2>
+              </div>
+              <span class="step-rule-pill">1 incluido · Opcional</span>
+            </div>
+            <div class="visual-ing-grid" id="meladoGrid"></div>
+          </div>
+
+          <div class="step-block">
+            <div class="step-head">
+              <div class="step-title-group">
+                <span class="step-num-tag">03</span>
+                <h2>Cereal o centro</h2>
+              </div>
+              <span class="step-rule-pill">1 incluido · Opcional</span>
+            </div>
+            <div class="visual-ing-grid" id="cerealGrid"></div>
+          </div>
+
+          <div class="step-block">
+            <div class="step-head">
+              <div class="step-title-group">
+                <span class="step-num-tag">04</span>
+                <h2>Frutas frescas</h2>
+              </div>
+              <span class="step-rule-pill need nums" id="fruitRulePill">0 / 4 · Obligatorio</span>
+            </div>
+            <div class="visual-ing-grid" id="fruitsGrid"></div>
+          </div>
+
+          <div class="step-block">
+            <div class="step-head">
+              <div class="step-title-group">
+                <span class="step-num-tag">05</span>
+                <h2>Topping</h2>
+              </div>
+              <span class="step-rule-pill nums" id="toppingRulePill">Extras +$1 · Pistacho +$2</span>
+            </div>
+            <div class="visual-ing-grid" id="toppingsGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subpage-switch-bar" style="margin-bottom: 64px; margin-top: 0;">
+        <div>
+          <strong>¿Prefieres una combinación ya armada?</strong>
+          <span>Explora nuestras recetas favoritas listas para pedir en un toque.</span>
+        </div>
+        <a href="predilectas.html" class="btn btn-ink magnetic"><span class="btn-label">Ver Las Predilectas →</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span class="brand-mark"><img src="./assets/yog_icon.webp" alt="" width="42" height="42"></span>
+            <span class="brand-text">
+              <span class="brand-title">YOUGURT</span>
+              <span class="brand-sub">Yogurt y Parfaits</span>
+            </span>
+          </div>
+          <p>Hecho al momento, con fruta fresca. Dark Kitchen de yogurt y parfaits artesanales en Barinas, Venezuela.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Menú</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="menu.html">Arma el tuyo propio</a></li>
+            <li><a href="predilectas.html">Las Predilectas</a></li>
+            <li><a href="index.html#horario">Horario (Lun–Sáb)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Pedidos y Redes</h4>
+          <ul>
+            <li><a href="https://wa.me/584243023768" target="_blank" rel="noopener noreferrer">WhatsApp: +58 424-3023768</a></li>
+            <li><a href="https://www.instagram.com/yougurtvzla/" target="_blank" rel="noopener noreferrer">Instagram: @yougurtvzla</a></li>
+            <li><span style="color:rgba(255,244,232,0.62);">Barinas, Venezuela · Solo bajo pedido</span></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal y Avisos</h4>
+          <ul>
+            <li><button type="button" class="footer-legal-btn" data-legal="terms">Términos y Condiciones</button></li>
+            <li><button type="button" class="footer-legal-btn" data-legal="privacy">Política de Privacidad</button></li>
+            <li><button type="button" class="footer-legal-btn" data-legal="allergens">Información de Alérgenos</button></li>
+            <li><button type="button" class="footer-legal-btn" data-legal="payments">Pagos, Entregas y Reembolsos</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-allergen-bar">
+        <strong>Aviso alimentario y comercial:</strong> Nuestros parfaits contienen <strong>lácteos</strong> y pueden incluir cereales con <strong>gluten</strong>. Se elaboran en una cocina que manipula <strong>frutos secos</strong> (pistacho, almendras, nueces) y trazas de maní o soya. Todos los precios están expresados en dólares estadounidenses (USD), con pago equivalente en bolívares a la tasa oficial vigente del Banco Central de Venezuela (BCV), sujetos a disponibilidad diaria de fruta fresca. Las fotografías son referenciales del producto artesanal.
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Yougurt Venezuela (@yougurtvzla). Todos los derechos reservados.</span>
+        <span>Dark Kitchen · Operación Lunes a Sábado · Barinas, República Bolivariana de Venezuela</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
