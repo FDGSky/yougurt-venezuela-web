@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="es-VE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yougurt Venezuela — Parfaits de Yogurt con Fruta Fresca · Pedidos por WhatsApp</title>
+  <meta name="description" content="Parfaits de yogurt hechos al momento con hasta 4 frutas frescas, cereal y mermelada en Alto Barinas Sur, Barinas. 10 oz $5 · 14 oz $6 · 24 oz $12. Pide por WhatsApp.">
+  <meta name="theme-color" content="#2A0A14">
+  <link rel="icon" href="./assets/yog_icon.webp" type="image/webp">
+  <link rel="canonical" href="https://fdgsky.github.io/yougurt-venezuela-web/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fdgsky.github.io/yougurt-venezuela-web/">
+  <meta property="og:locale" content="es_VE">
+  <meta property="og:site_name" content="Yougurt Venezuela">
+  <meta property="og:title" content="Yougurt Venezuela — Hecho al momento, con fruta fresca">
+  <meta property="og:description" content="Arma tu parfait de yogurt (10 oz $5 · 14 oz $6 · 24 oz $12) con hasta 4 frutas frescas, cereal, mermelada y extras. Pedidos por WhatsApp en Barinas.">
+  <meta property="og:image" content="https://fdgsky.github.io/yougurt-venezuela-web/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yougurt Venezuela — Parfaits hechos al momento">
+  <meta name="twitter:description" content="10 oz $5 · 14 oz $6 · 24 oz $12. Fruta fresca, cereal, mermelada y crema de pistacho en Barinas.">
+  <meta name="twitter:image" content="https://fdgsky.github.io/yougurt-venezuela-web/og-preview.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FoodEstablishment",
+    "name": "Yougurt Venezuela",
+    "description": "Parfaits de yogurt con frutas frescas, cereal y mermelada. Se preparan al momento, después de confirmar el pago.",
+    "servesCuisine": "Yogurt Parfaits, Postres Saludables",
+    "telephone": "+58-424-3023768",
+    "priceRange": "$5 - $12",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Resd. Los Pomelos, El Corozal, Alto Barinas Sur",
+      "addressLocality": "Barinas",
+      "addressCountry": "VE"
+    },
+    "openingHours": "Mo-Su 09:00-20:00",
+    "sameAs": ["https://www.instagram.com/yougurtvzla/"]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       YOUGURT VENEZUELA — Official Brand Kit Design System
+       Palette (YOG_kit_hoja_de_marca.png):
+         Frambuesa: #C8194B | Vino: #2A0A14 | Rosa: #FF5C7A
+         Crema: #FFF4E8     | Tinta: #18060C
+         WhatsApp CTA (ALWAYS Green): #169C46 (hover #118038)
+       Typography: Poppins (headings + body + tabular-nums prices)
+       ========================================================================== */
+    :root {
+      --frambuesa: #C8194B;
+      --frambuesa-hover: #A8123D;
+      --vino: #2A0A14;
+      --vino-soft: #3D1220;
+      --rosa: #FF5C7A;
+      --rosa-tint: #FFE3E9;
+      --crema: #FFF4E8;
+      --crema-soft: #FFF9F3;
+      --crema-deep: #F6E5D4;
+      --white: #FFFFFF;
+      --tinta: #18060C;
+      --ink-2: #4A2834;
+      --muted: #785A64;
+      --wa: #169C46;
+      --wa-hover: #118038;
+      --hairline: rgba(42, 10, 20, 0.10);
+      --hairline-strong: rgba(42, 10, 20, 0.16);
+      --shadow-air: 0 12px 36px rgba(24, 6, 12, 0.06);
+      --shadow-card: 0 20px 54px rgba(24, 6, 12, 0.11);
+      --shadow-float: 0 28px 72px rgba(24, 6, 12, 0.22);
+      --r-sm: 16px;
+      --r-md: 24px;
+      --r-lg: 34px;
+      --r-pill: 999px;
+      --max: 1180px;
+      --font: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 15.5px;
+      line-height: 1.58;
+      color: var(--tinta);
+      background: var(--crema-soft);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font-family: inherit; font-size: 15px; }
+    .hidden { display: none !important; }
+    .nums { font-variant-numeric: tabular-nums; }
+
+    :focus-visible { outline: 2.5px solid var(--frambuesa); outline-offset: 3px; }
+    .hero :focus-visible, .site-footer :focus-visible, .card-wine :focus-visible { outline-color: var(--rosa); }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 14px; z-index: 999;
+      background: var(--vino); color: var(--white); padding: 11px 18px;
+      border-radius: var(--r-pill); font-weight: 700; font-size: 14px;
+    }
+    .skip-link:focus { left: 16px; }
+
+    .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    section[id] { scroll-margin-top: 96px; }
+
+    /* ===== FLOATING GLASS-PILL NAVBAR ===== */
+    .nav-wrap {
+      position: fixed;
+      top: 14px; left: 0; right: 0;
+      z-index: 140;
+      padding: 0 20px;
+      pointer-events: none;
+    }
+    .pill-header {
+      pointer-events: auto;
+      max-width: 1140px;
+      margin: 0 auto;
+      background: rgba(255, 249, 243, 0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: var(--r-pill);
+      box-shadow: 0 10px 34px rgba(24, 6, 12, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      padding: 8px 10px 8px 14px;
+      transition: background 0.22s ease, box-shadow 0.22s ease;
+    }
+    .pill-header.scrolled {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: var(--hairline);
+      box-shadow: 0 16px 42px rgba(24, 6, 12, 0.12);
+    }
+    .pill-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
+    .brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+    .brand-wordmark { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-name { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: var(--tinta); }
+    .brand-sub { font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--frambuesa); }
+
+    .nav-links { display: flex; align-items: center; gap: 2px; }
+    .nav-links a {
+      padding: 8px 14px; border-radius: var(--r-pill);
+      font-size: 14px; font-weight: 600; color: var(--ink-2);
+      min-height: 40px; display: inline-flex; align-items: center;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .nav-links a:hover { background: var(--rosa-tint); color: var(--frambuesa); }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 10px 22px; border-radius: var(--r-pill);
+      font-size: 14.5px; font-weight: 700; border: 0;
+      cursor: pointer; white-space: nowrap;
+      transition: transform 0.16s ease-out, background 0.18s ease-out, box-shadow 0.18s ease-out;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-berry {
+      background: var(--frambuesa); color: var(--white);
+      box-shadow: 0 10px 24px rgba(200, 25, 75, 0.30);
+    }
+    .btn-berry:hover { background: var(--frambuesa-hover); transform: translateY(-1px); box-shadow: 0 14px 30px rgba(200, 25, 75, 0.38); }
+    .btn-vino { background: var(--vino); color: var(--white); box-shadow: 0 8px 22px rgba(42, 10, 20, 0.22); }
+    .btn-vino:hover { background: var(--vino-soft); transform: translateY(-1px); }
+    .btn-crema { background: var(--crema); color: var(--vino); }
+    .btn-crema:hover { background: var(--crema-deep); }
+    .btn-wa {
+      background: var(--wa); color: var(--white);
+      box-shadow: 0 10px 24px rgba(22, 156, 70, 0.30);
+    }
+    .btn-wa:hover { background: var(--wa-hover); transform: translateY(-1px); box-shadow: 0 14px 30px rgba(22, 156, 70, 0.38); }
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.34);
+    }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.22); border-color: var(--rosa); }
+
+    .pill-cta { min-height: 42px; padding: 8px 18px; font-size: 14px; }
+    .nav-cart-btn {
+      position: relative;
+      display: inline-flex; align-items: center; gap: 7px;
+      min-height: 42px; padding: 8px 14px; border-radius: var(--r-pill);
+      border: 1px solid var(--hairline-strong); background: var(--white); color: var(--vino);
+      font-weight: 700; font-size: 14px; cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .nav-cart-btn:hover { background: var(--crema); border-color: var(--frambuesa); }
+    .nav-cart-count {
+      min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
+      background: var(--frambuesa); color: var(--white);
+      font-size: 12px; font-weight: 800; display: inline-grid; place-items: center;
+    }
+    .menu-toggle {
+      display: none; width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid var(--hairline); background: var(--white); color: var(--vino);
+      align-items: center; justify-content: center; cursor: pointer;
+    }
+    .mobile-drawer {
+      display: none; pointer-events: auto; max-width: 1140px; margin: 10px auto 0;
+      background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(20px);
+      border: 1px solid var(--hairline); border-radius: var(--r-md);
+      padding: 14px 20px 20px; box-shadow: var(--shadow-float);
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer a {
+      display: flex; align-items: center; min-height: 46px;
+      font-size: 15.5px; font-weight: 600; color: var(--tinta);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .mobile-drawer a:last-child { border-bottom: 0; margin-top: 12px; }
+    .mobile-drawer a.btn-berry { color: var(--white); justify-content: center; }
+
+    /* ===== FULL-BLEED VELVETY WINE HERO (Mykonos Editorial + Brand Sheet) ===== */
+    .hero {
+      position: relative;
+      min-height: min(92dvh, 780px);
+      display: flex;
+      align-items: center;
+      padding: 122px 0 84px;
+      background: var(--vino);
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: 74% center; z-index: 0;
+    }
+    .hero-scrim {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background:
+        linear-gradient(96deg, rgba(24, 6, 12, 0.94) 0%, rgba(42, 10, 20, 0.80) 44%, rgba(42, 10, 20, 0.24) 74%, rgba(42, 10, 20, 0.12) 100%),
+        linear-gradient(180deg, rgba(24, 6, 12, 0.34) 0%, rgba(24, 6, 12, 0) 26%, rgba(24, 6, 12, 0.62) 100%);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 600px; }
+    .status-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      margin-bottom: 18px;
+    }
+    .status-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: var(--r-pill);
+      background: rgba(255, 244, 232, 0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 244, 232, 0.22);
+      color: var(--crema);
+      font-size: 13px; font-weight: 600;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; flex-shrink: 0; }
+    .status-dot.closed { background: var(--rosa); }
+
+    .hero h1 {
+      font-weight: 800;
+      font-size: clamp(2.55rem, 5.2vw, 4.25rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin: 0 0 16px;
+    }
+    .hero h1 .accent { color: var(--rosa); }
+    .hero-lead {
+      font-size: clamp(1rem, 1.35vw, 1.12rem);
+      color: rgba(255, 244, 232, 0.86);
+      margin: 0 0 24px;
+      max-width: 520px;
+    }
+
+    /* Visible Price Strip (Brand Sheet Directive: 10 oz $5 · 14 oz $6 · 24 oz $12) */
+    .price-strip {
+      display: inline-flex; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 26px;
+    }
+    .price-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 16px; border-radius: var(--r-pill);
+      background: rgba(255, 244, 232, 0.10);
+      border: 1px solid rgba(255, 244, 232, 0.22);
+      color: var(--crema); font-size: 14px; font-weight: 600;
+    }
+    .price-tag strong { color: var(--rosa); font-weight: 800; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+      font-size: 13.5px; color: rgba(255, 244, 232, 0.76);
+    }
+    .hero-meta a { text-decoration: underline; text-underline-offset: 3px; color: var(--crema); font-weight: 600; }
+    .hero-meta a:hover { color: var(--rosa); }
+
+    /* ===== SECTIONS COMMON ===== */
+    .band { padding: 78px 0; }
+    .band-crema { background: var(--crema-soft); }
+    .band-white { background: var(--white); }
+    .sec-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 20px; flex-wrap: wrap; margin-bottom: 36px;
+    }
+    .sec-head h2 {
+      font-weight: 800;
+      font-size: clamp(1.95rem, 3.6vw, 2.95rem);
+      line-height: 1.08; letter-spacing: -0.025em;
+      color: var(--vino); margin: 0 0 8px;
+    }
+    .sec-head h2 .accent { color: var(--frambuesa); }
+    .sec-head p { margin: 0; font-size: 15.5px; color: var(--muted); max-width: 580px; }
+    .sec-head-center { flex-direction: column; align-items: center; text-align: center; }
+    .sec-head-center p { margin-inline: auto; }
+
+    /* ===== MENU SECTION (3 HD PARFAIT CARDS + INSTANT BUILDER) ===== */
+    .parfaits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+    .parfait-card {
+      background: var(--white);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-air);
+      display: flex; flex-direction: column;
+      transition: transform 0.28s ease-out, box-shadow 0.28s ease-out, border-color 0.28s ease-out;
+    }
+    .parfait-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-card); border-color: var(--hairline-strong); }
+    .parfait-card.card-wine {
+      background: linear-gradient(160deg, #2A0A14 0%, #18060C 100%);
+      color: var(--crema);
+      border-color: rgba(255, 92, 122, 0.22);
+    }
+
+    .parfait-media {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: var(--crema);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .card-wine .parfait-media { background: var(--vino); }
+    .parfait-media img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.65s ease-out;
+    }
+    .parfait-card:hover .parfait-media img { transform: scale(1.05); }
+    .size-pill {
+      position: absolute; top: 16px; left: 16px;
+      padding: 6px 14px; border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.92); color: var(--vino);
+      font-size: 12.5px; font-weight: 800; letter-spacing: 0.03em;
+      box-shadow: 0 4px 12px rgba(24, 6, 12, 0.12);
+    }
+    .size-pill.featured { background: var(--frambuesa); color: var(--white); }
+    .card-wine .size-pill { background: var(--rosa); color: var(--tinta); }
+
+    .photo-zoom-btn {
+      position: absolute; right: 14px; bottom: 14px;
+      border: 0; border-radius: var(--r-pill);
+      background: rgba(24, 6, 12, 0.72); backdrop-filter: blur(8px);
+      color: var(--white); font-size: 12px; font-weight: 700;
+      padding: 6px 12px; cursor: pointer;
+      transition: background 0.16s ease;
+    }
+    .photo-zoom-btn:hover { background: var(--frambuesa); }
+
+    .parfait-body {
+      padding: 24px 24px 26px;
+      display: flex; flex-direction: column; flex: 1;
+    }
+    .parfait-top {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 10px; margin-bottom: 8px;
+    }
+    .parfait-body h3 {
+      font-size: 22px; font-weight: 800; letter-spacing: -0.02em;
+      color: var(--vino); margin: 0;
+    }
+    .card-wine .parfait-body h3 { color: var(--white); }
+    .parfait-price { text-align: right; flex-shrink: 0; }
+    .parfait-price strong { display: block; font-size: 22px; font-weight: 800; color: var(--frambuesa); line-height: 1.1; }
+    .card-wine .parfait-price strong { color: var(--rosa); }
+    .parfait-price small { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .card-wine .parfait-price small { color: rgba(255, 244, 232, 0.65); }
+
+    .parfait-desc { font-size: 14.5px; color: var(--muted); margin: 0 0 18px; }
+    .card-wine .parfait-desc { color: rgba(255, 244, 232, 0.78); }
+    .parfait-footer { margin-top: auto; display: flex; align-items: center; gap: 10px; }
+    .parfait-footer .btn { width: 100%; }
+    .qty-badge-inline {
+      display: inline-grid; place-items: center; min-width: 24px; height: 24px;
+      border-radius: 999px; background: rgba(255, 255, 255, 0.24);
+      font-size: 12.5px; font-weight: 800; padding: 0 6px;
+    }
+
+    /* ===== INGREDIENTS & TOPPINGS BOARD ===== */
+    .ingredients-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .ing-card {
+      background: var(--crema-soft);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      padding: 24px;
+    }
+    .ing-card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .ing-card h3 { font-size: 18px; font-weight: 800; color: var(--vino); margin: 0; }
+    .ing-badge {
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px;
+      border-radius: var(--r-pill); background: var(--rosa-tint); color: var(--frambuesa);
+    }
+    .ing-badge.extra { background: var(--vino); color: var(--crema); }
+    .ing-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .ing-pill {
+      padding: 6px 12px; border-radius: var(--r-pill);
+      background: var(--white); border: 1px solid var(--hairline);
+      font-size: 13px; font-weight: 600; color: var(--ink-2);
+    }
+    .ing-pill.season { background: var(--crema); border-style: dashed; color: var(--frambuesa); }
+
+    /* ===== HOW IT WORKS + LOCATION & HOURS SPLIT ===== */
+    .info-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .info-card {
+      background: var(--white);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-air);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+    }
+    .info-card-wine {
+      background: linear-gradient(155deg, #2A0A14 0%, #18060C 100%);
+      color: var(--crema); border: 0; box-shadow: var(--shadow-float);
+    }
+    .info-card h2 {
+      font-size: clamp(1.6rem, 2.8vw, 2.15rem); font-weight: 800;
+      letter-spacing: -0.02em; line-height: 1.12; margin: 0 0 10px; color: var(--vino);
+    }
+    .info-card-wine h2 { color: var(--white); }
+    .info-card > div > p { margin: 0 0 20px; color: var(--muted); font-size: 15px; }
+    .info-card-wine > div > p { color: rgba(255, 244, 232, 0.78); }
+
+    .steps-list { display: grid; gap: 14px; }
+    .step-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 15px 16px; border-radius: var(--r-sm); background: var(--crema-soft);
+      border: 1px solid var(--hairline);
+    }
+    .step-num {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--frambuesa); color: var(--white);
+      font-weight: 800; font-size: 14px; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .step-item strong { display: block; font-size: 15px; font-weight: 700; color: var(--vino); margin-bottom: 2px; }
+    .step-item > div span { font-size: 13.5px; color: var(--muted); line-height: 1.48; }
+
+    .loc-detail {
+      display: grid; gap: 14px;
+    }
+    .loc-row-box {
+      padding: 16px 18px; border-radius: var(--r-sm);
+      background: rgba(255, 244, 232, 0.08);
+      border: 1px solid rgba(255, 244, 232, 0.14);
+    }
+    .loc-row-box small { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rosa); margin-bottom: 4px; }
+    .loc-row-box strong { display: block; font-size: 15.5px; font-weight: 700; color: var(--white); }
+    .loc-row-box span { font-size: 13.5px; color: rgba(255, 244, 232, 0.78); }
+    .loc-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* ===== INSET ROUNDED DARK WINE FOOTER ===== */
+    .footer-outer { padding: 12px clamp(14px, 2.5vw, 32px) max(96px, env(safe-area-inset-bottom)); background: var(--crema-soft); }
+    .site-footer {
+      max-width: 1280px; margin: 0 auto;
+      background: var(--tinta); color: rgba(255, 244, 232, 0.80);
+      border-radius: 36px; padding: 48px clamp(22px, 4vw, 52px) 32px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 32px;
+      padding-bottom: 28px; border-bottom: 1px solid rgba(255, 244, 232, 0.12);
+    }
+    .footer-logo { height: 46px; width: auto; margin-bottom: 14px; }
+    .footer-grid p { font-size: 14px; color: rgba(255, 244, 232, 0.72); margin: 0; max-width: 360px; }
+    .footer-col h4 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rosa); margin: 0 0 12px; }
+    .footer-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; font-size: 14px; }
+    .footer-col a:hover { color: var(--rosa); text-decoration: underline; text-underline-offset: 3px; }
+    .footer-bottom {
+      padding-top: 20px; display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; font-size: 13px; color: rgba(255, 244, 232, 0.62);
+    }
+
+    /* ===== FLOATING CART BAR (yougurt.menuceria.com signature!) ===== */
+    .floating-cart-bar {
+      position: fixed;
+      left: 50%; bottom: 18px; transform: translateX(-50%);
+      z-index: 155;
+      width: min(560px, calc(100vw - 28px));
+      background: var(--vino); color: var(--white);
+      border: 1px solid rgba(255, 92, 122, 0.35);
+      border-radius: var(--r-pill);
+      padding: 10px 14px 10px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 22px 54px rgba(24, 6, 12, 0.42);
+      cursor: pointer;
+      transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+    }
+    .floating-cart-bar:hover { transform: translateX(-50%) translateY(-2px); background: var(--vino-soft); }
+    .cart-bar-left { display: flex; align-items: center; gap: 12px; }
+    .cart-bar-badge {
+      min-width: 30px; height: 30px; padding: 0 8px; border-radius: 999px;
+      background: var(--rosa); color: var(--tinta);
+      font-weight: 800; font-size: 14px; display: grid; place-items: center;
+    }
+    .cart-bar-label { font-weight: 700; font-size: 15px; }
+    .cart-bar-total { font-weight: 800; font-size: 16px; color: var(--crema); }
+
+    /* ===== INTERACTIVE PARFAIT CUSTOMIZER MODAL & CART DRAWER ===== */
+    dialog.yog-modal {
+      width: min(720px, calc(100vw - 24px));
+      max-height: 90dvh;
+      border: 0; border-radius: var(--r-lg);
+      padding: 0; background: var(--white); color: var(--tinta);
+      box-shadow: 0 36px 90px rgba(24, 6, 12, 0.42);
+      overflow: hidden;
+    }
+    dialog.yog-modal[open] { display: flex; flex-direction: column; animation: modalIn 200ms ease-out both; }
+    dialog.yog-modal::backdrop { background: rgba(24, 6, 12, 0.68); backdrop-filter: blur(6px); }
+    @keyframes modalIn { from { opacity: 0; transform: scale(0.96) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 18px 24px; border-bottom: 1px solid var(--hairline);
+      background: var(--white); flex-shrink: 0;
+    }
+    .modal-head h3 { font-size: 20px; font-weight: 800; color: var(--vino); margin: 0; }
+    .modal-close {
+      width: 38px; height: 38px; border-radius: 50%; border: 0;
+      background: var(--crema); color: var(--vino); font-size: 20px;
+      cursor: pointer; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .modal-close:hover { background: var(--rosa-tint); color: var(--frambuesa); }
+
+    .modal-scroll {
+      overflow-y: auto; padding: 20px 24px 26px; flex: 1;
+      display: flex; flex-direction: column; gap: 22px;
+    }
+    .builder-hero {
+      display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center;
+      background: var(--crema-soft); border-radius: var(--r-md); padding: 14px;
+      border: 1px solid var(--hairline);
+    }
+    .builder-hero img { width: 120px; height: 120px; border-radius: 16px; object-fit: cover; cursor: pointer; }
+    .builder-hero h4 { font-size: 19px; font-weight: 800; color: var(--vino); margin: 0 0 4px; }
+    .builder-hero p { font-size: 13.5px; color: var(--muted); margin: 0 0 8px; }
+    .builder-hero-price { font-weight: 800; font-size: 16px; color: var(--frambuesa); }
+
+    .opt-group-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .opt-group-head strong { font-size: 16px; font-weight: 800; color: var(--vino); display: block; }
+    .opt-group-head small { font-size: 12.5px; color: var(--muted); }
+    .opt-counter {
+      font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: var(--r-pill);
+      background: var(--crema); color: var(--vino); flex-shrink: 0;
+    }
+    .opt-counter.req-ok { background: #DCFCE7; color: #166534; }
+    .opt-counter.req-need { background: var(--rosa-tint); color: var(--frambuesa); }
+
+    .opt-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    }
+    .opt-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; border-radius: 14px;
+      border: 1.5px solid var(--hairline); background: var(--white);
+      cursor: pointer; transition: border-color 0.14s ease, background 0.14s ease;
+      font-size: 14px; font-weight: 600; color: var(--tinta);
+    }
+    .opt-item:hover { background: var(--crema-soft); border-color: var(--hairline-strong); }
+    .opt-item:has(input:checked) {
+      border-color: var(--frambuesa); background: var(--rosa-tint); color: var(--vino);
+    }
+    .opt-item:has(input:disabled) { opacity: 0.45; cursor: not-allowed; }
+    .opt-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .opt-left input { width: 17px; height: 17px; accent-color: var(--frambuesa); margin: 0; flex-shrink: 0; }
+    .opt-price { font-size: 12.5px; font-weight: 700; color: var(--frambuesa); white-space: nowrap; }
+
+    .notes-input, .checkout-input {
+      width: 100%; min-height: 46px; padding: 10px 14px;
+      border-radius: 14px; border: 1.5px solid var(--hairline-strong);
+      background: var(--crema-soft); color: var(--tinta); font-size: 15px; outline: none;
+    }
+    .notes-input:focus, .checkout-input:focus { background: var(--white); border-color: var(--frambuesa); box-shadow: 0 0 0 3px rgba(200, 25, 75, 0.14); }
+
+    .modal-foot {
+      padding: 16px 24px; border-top: 1px solid var(--hairline);
+      background: var(--white); display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-shrink: 0; flex-wrap: wrap;
+    }
+    .stepper {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--crema); padding: 4px; border-radius: var(--r-pill);
+    }
+    .stepper button {
+      width: 36px; height: 36px; border-radius: 50%; border: 0;
+      background: var(--white); color: var(--vino); font-size: 18px; font-weight: 700;
+      cursor: pointer; display: grid; place-items: center;
+    }
+    .stepper button:hover { background: var(--vino); color: var(--white); }
+    .stepper span { min-width: 28px; text-align: center; font-weight: 800; font-size: 15px; }
+    .add-cta { flex: 1; min-width: 200px; }
+    .add-cta:disabled { background: #D4C5CA; color: #6E5860; box-shadow: none; cursor: not-allowed; transform: none; }
+
+    /* Cart Drawer items */
+    .cart-empty { text-align: center; padding: 28px 14px; color: var(--muted); }
+    .cart-item {
+      padding: 16px; border-radius: var(--r-sm); background: var(--crema-soft);
+      border: 1px solid var(--hairline); display: grid; gap: 8px;
+    }
+    .cart-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .cart-item-top strong { font-size: 15.5px; color: var(--vino); }
+    .cart-item-details { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .cart-item-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
+    .cart-remove-btn {
+      border: 0; background: none; color: var(--frambuesa); font-size: 13px;
+      font-weight: 700; cursor: pointer; padding: 4px 0;
+    }
+    .delivery-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--crema); padding: 4px; border-radius: var(--r-pill);
+    }
+    .delivery-switch button {
+      min-height: 40px; border: 0; border-radius: var(--r-pill);
+      background: transparent; color: var(--ink-2); font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .delivery-switch button.active { background: var(--vino); color: var(--white); }
+    .checkout-fields { display: grid; gap: 10px; }
+    .checkout-fields label { font-size: 13px; font-weight: 700; color: var(--vino); display: block; margin-bottom: 4px; }
+    .cart-summary {
+      padding: 14px 16px; border-radius: var(--r-sm); background: var(--crema);
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    }
+    .cart-summary strong { font-size: 20px; color: var(--vino); }
+    .cart-summary small { display: block; font-size: 12.5px; color: var(--muted); text-align: right; }
+
+    /* Photo Lightbox */
+    dialog.lightbox-modal {
+      width: min(620px, calc(100vw - 24px)); border: 0; border-radius: var(--r-md);
+      padding: 0; background: var(--tinta); color: var(--white); overflow: hidden;
+    }
+    dialog.lightbox-modal::backdrop { background: rgba(15, 4, 8, 0.90); backdrop-filter: blur(8px); }
+    .lb-img { width: 100%; max-height: 70dvh; object-fit: contain; background: var(--vino); }
+    .lb-foot { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; }
+
+    /* ===== RESPONSIVE (375px BULLETPROOF) ===== */
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .parfaits-grid, .ingredients-grid, .info-split { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; }
+      .nav-wrap { padding: 0 10px; top: 10px; }
+      .pill-header { padding: 6px 8px 6px 10px; }
+      .pill-inner { gap: 8px; }
+      .brand { gap: 8px; min-width: 0; }
+      .brand img { width: 34px; height: 34px; }
+      .brand-name { font-size: 15.5px; }
+      .brand-sub { font-size: 9.5px; letter-spacing: 0.03em; }
+      .header-actions { gap: 6px; flex-shrink: 0; }
+      .nav-cart-btn { min-height: 38px; padding: 6px 10px; gap: 5px; font-size: 13px; }
+      .menu-toggle { width: 38px; height: 38px; flex-shrink: 0; }
+      .pill-cta { display: none; }
+      .hero { min-height: auto; padding: 98px 0 58px; }
+      .hero h1 { font-size: 2.25rem; }
+      .band { padding: 52px 0; }
+      .info-card { padding: 22px; }
+      .builder-hero { grid-template-columns: 84px 1fr; gap: 12px; }
+      .builder-hero img { width: 84px; height: 84px; }
+      .opt-grid { grid-template-columns: 1fr; }
+      .modal-scroll { padding: 16px 18px 22px; }
+      .modal-foot { padding: 14px 18px; }
+      .site-footer { border-radius: 26px; padding: 36px 20px 24px; }
+    }
+    @media (max-width: 480px) {
+      .nav-cart-label { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
+
+  <!-- FLOATING GLASS-PILL NAVBAR -->
+  <div class="nav-wrap">
+    <header class="pill-header" id="topHeader">
+      <div class="pill-inner">
+        <a href="#inicio" class="brand" aria-label="Yougurt Venezuela inicio">
+          <img src="./assets/yog_icon.webp" alt="Logo Yougurt Venezuela" width="42" height="42">
+          <span class="brand-wordmark">
+            <span class="brand-name">YOUGURT</span>
+            <span class="brand-sub">Yogurt y Parfaits</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="#menu">Parfaits</a>
+          <a href="#ingredientes">Frutas y Toppings</a>
+          <a href="#ubicacion">Ubicación y Horario</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="nav-cart-btn" id="navCartBtn" aria-label="Ver mi pedido">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="nav-cart-label">Pedido</span>
+            <span class="nav-cart-count nums" id="navCartCount">0</span>
+          </button>
+          <a href="#menu" class="btn btn-berry pill-cta">Armar mi Parfait</a>
+          <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Abrir menú">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Menú principal">
+      <a href="#menu">Parfaits (10 · 14 · 24 oz)</a>
+      <a href="#ingredientes">Frutas, Cereales y Mermeladas</a>
+      <a href="#ubicacion">Ubicación y Horario</a>
+      <a href="#menu" class="btn btn-berry">Armar mi Parfait</a>
+    </div>
+  </div>
+
+  <main id="contenido">
+    <!-- VELVETY WINE FULL-BLEED HERO -->
+    <section class="hero" id="inicio">
+      <img class="hero-bg" src="./assets/hero_parfait.webp" alt="Parfait de yogurt cremoso con fresas, kiwi, durazno, granola y mermelada de frambuesa" width="1440" height="810">
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="wrap">
+        <div class="hero-content">
+          <div class="status-row">
+            <span class="status-chip" id="liveStatusChip">
+              <span class="status-dot" id="liveStatusDot" aria-hidden="true"></span>
+              <span id="liveStatusText">Lun – Dom · 9:00 a. m. – 8:00 p. m.</span>
+            </span>
+          </div>
+
+          <h1>Hecho al momento,<br><span class="accent">con fruta fresca.</span></h1>
+          <p class="hero-lead">Parfaits de yogurt cremoso con hasta 4 frutas frescas, cereal y mermelada a tu elección. Se preparan al momento, después de confirmar tu pago.</p>
+
+          <div class="price-strip nums" aria-label="Precios por tamaño">
+            <span class="price-tag">10 oz <strong>$5</strong></span>
+            <span class="price-tag">14 oz <strong>$6</strong></span>
+            <span class="price-tag">24 oz <strong>$12</strong></span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-berry">Armar mi Parfait →</a>
+            <a href="https://wa.me/584243023768?text=Hola%20Yougurt%2C%20quiero%20hacer%20un%20pedido%20de%20parfait." target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 0 0-8.48 15.14L2 22l5-1.31A9.94 9.94 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.42 1.3-1.97 1.38-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.6-1.21-3.06 0-1.45.76-2.17 1.03-2.46.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.29.15.46.12.64-.07.17-.2.74-.86.93-1.16.2-.29.39-.24.67-.15.27.1 1.73.82 2.02.97.3.15.49.22.57.34.07.12.07.7-.17 1.38Z"/></svg>
+              Pedir por WhatsApp
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span>Alto Barinas Sur, Barinas</span>
+            <span>·</span>
+            <a href="https://maps.app.goo.gl/LcmVn3fongLMtLjAA" target="_blank" rel="noopener noreferrer">Ver en Google Maps ↗</a>
+            <span>·</span>
+            <a href="https://www.instagram.com/yougurtvzla/" target="_blank" rel="noopener noreferrer">@yougurtvzla</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU DE PARFAITS (3 TAMAÑOS CON PERSONALIZADOR COMPLETO) -->
+    <section class="band band-crema" id="menu">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Nuestros <span class="accent">Parfaits</span></h2>
+            <p>Elige tu tamaño y personalízalo con hasta 4 frutas frescas, cereal, mermelada artesanal y toppings extras o crema de pistacho.</p>
+          </div>
+        </div>
+
+        <div class="parfaits-grid" id="parfaitsGrid"></div>
+      </div>
+    </section>
+
+    <!-- INGREDIENTES Y TOPPINGS DISPONIBLES -->
+    <section class="band band-white" id="ingredientes">
+      <div class="wrap">
+        <div class="sec-head sec-head-center">
+          <h2>Arma tu combinación <span class="accent">al gusto</span></h2>
+          <p>Todos los tamaños incluyen de 1 a 4 frutas frescas, 1 cereal opcional y 1 mermelada opcional sin costo adicional.</p>
+        </div>
+
+        <div class="ingredients-grid">
+          <article class="ing-card">
+            <div class="ing-card-head">
+              <h3>Frutas frescas</h3>
+              <span class="ing-badge">Elige 1 a 4 · Incluido</span>
+            </div>
+            <div class="ing-pills">
+              <span class="ing-pill">Fresa</span>
+              <span class="ing-pill">Kiwi</span>
+              <span class="ing-pill">Durazno</span>
+              <span class="ing-pill">Uva</span>
+              <span class="ing-pill">Piña</span>
+              <span class="ing-pill">Manzana verde</span>
+              <span class="ing-pill">Manzana amarilla</span>
+              <span class="ing-pill">Manzana roja</span>
+              <span class="ing-pill">Cambur</span>
+            </div>
+          </article>
+
+          <article class="ing-card">
+            <div class="ing-card-head">
+              <h3>Cereales y Mermeladas</h3>
+              <span class="ing-badge">1 c/u · Opcional</span>
+            </div>
+            <div class="ing-pills">
+              <span class="ing-pill">Granola</span>
+              <span class="ing-pill">Zucaritas</span>
+              <span class="ing-pill">Chocozucaritas</span>
+              <span class="ing-pill">Cornflakes</span>
+              <span class="ing-pill">Fresa</span>
+              <span class="ing-pill">Piña</span>
+              <span class="ing-pill">Durazno</span>
+              <span class="ing-pill">Mora</span>
+              <span class="ing-pill">Parchita</span>
+              <span class="ing-pill season">Manzana y canela (temp.)</span>
+              <span class="ing-pill season">Mandarina (temp.)</span>
+              <span class="ing-pill season">Pera y jengibre (temp.)</span>
+              <span class="ing-pill season">Arándanos (temp.)</span>
+            </div>
+          </article>
+
+          <article class="ing-card">
+            <div class="ing-card-head">
+              <h3>Extras y Premium</h3>
+              <span class="ing-badge extra">+$1 · +$2</span>
+            </div>
+            <div class="ing-pills">
+              <span class="ing-pill">Arándanos (+$1)</span>
+              <span class="ing-pill">Nueces (+$1)</span>
+              <span class="ing-pill">Almendras (+$1)</span>
+              <span class="ing-pill">Chocolate (+$1)</span>
+              <span class="ing-pill">Chocolate blanco (+$1)</span>
+              <span class="ing-pill">Ciruelas pasas (+$1)</span>
+              <span class="ing-pill season">Crema de pistacho (+$2)</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO PEDIR + UBICACIÓN Y HORARIO -->
+    <section class="band band-crema" id="ubicacion">
+      <div class="wrap">
+        <div class="info-split">
+          <div class="info-card">
+            <div>
+              <h2>Tres pasos para disfrutarlo fresco</h2>
+              <p>Cada vaso se prepara recién servido apenas confirmamos tu pago para que llegue con la fruta firme y el cereal crocante.</p>
+              <div class="steps-list">
+                <div class="step-item">
+                  <span class="step-num">1</span>
+                  <div>
+                    <strong>Elige tamaño y arma tu parfait</strong>
+                    <span>Selecciona 10 oz ($5), 14 oz ($6) o 24 oz ($12) y escoge tus frutas, cereal, mermelada y extras.</span>
+                  </div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num">2</span>
+                  <div>
+                    <strong>Envía tu pedido por WhatsApp</strong>
+                    <span>Tu carrito genera el resumen exacto con ingredientes y total listo para enviar al +58 424-3023768.</span>
+                  </div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num">3</span>
+                  <div>
+                    <strong>Retira o recíbelo en Barinas</strong>
+                    <span>Confirmamos tu pago, lo preparamos al instante y lo retiras en Alto Barinas Sur o lo enviamos por delivery.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <a href="#menu" class="btn btn-berry">Armar mi pedido ahora →</a>
+            </div>
+          </div>
+
+          <div class="info-card info-card-wine">
+            <div>
+              <h2>Encuéntranos en Barinas</h2>
+              <p>Atención todos los días en Alto Barinas Sur. También puedes seguir nuestras mermeladas de temporada en @yougurtvzla.</p>
+              <div class="loc-detail">
+                <div class="loc-row-box">
+                  <small>Dirección</small>
+                  <strong>Resd. Los Pomelos, El Corozal</strong>
+                  <span>Alto Barinas Sur, Barinas, Venezuela</span>
+                </div>
+                <div class="loc-row-box">
+                  <small>Horario de atención</small>
+                  <strong>Lunes a Domingo · 9:00 a. m. – 8:00 p. m.</strong>
+                  <span id="locScheduleNote">Los pedidos se preparan al momento después de confirmar el pago.</span>
+                </div>
+                <div class="loc-row-box">
+                  <small>WhatsApp y Redes</small>
+                  <strong>+58 424-3023768 · @yougurtvzla</strong>
+                  <span>Precios en USD (referencia en Bs. a tasa BCV).</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="loc-actions">
+              <a href="https://maps.app.goo.gl/LcmVn3fongLMtLjAA" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">Abrir Google Maps ↗</a>
+              <a href="https://wa.me/584243023768" target="_blank" rel="noopener noreferrer" class="btn btn-wa">Escribir por WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- INSET DARK WINE FOOTER -->
+  <div class="footer-outer">
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <img class="footer-logo" src="./assets/yog_logo_oscuro.webp" alt="Logo Yougurt Yogurt y Parfaits" width="153" height="46">
+          <p>Parfaits de yogurt hechos al momento con fruta fresca, cereal y mermelada artesanal en Alto Barinas Sur, Barinas.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Menú rápido</h4>
+          <ul>
+            <li><a href="#menu">Parfait 10 oz — $5</a></li>
+            <li><a href="#menu">Parfait 14 oz — $6</a></li>
+            <li><a href="#menu">Parfait 24 oz — $12</a></li>
+            <li><a href="#ingredientes">Frutas y Toppings</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contacto oficial</h4>
+          <ul>
+            <li><a href="https://wa.me/584243023768" target="_blank" rel="noopener noreferrer">WhatsApp: 0424-3023768 ↗</a></li>
+            <li><a href="https://www.instagram.com/yougurtvzla/" target="_blank" rel="noopener noreferrer">Instagram: @yougurtvzla ↗</a></li>
+            <li><a href="https://maps.app.goo.gl/LcmVn3fongLMtLjAA" target="_blank" rel="noopener noreferrer">Resd. Los Pomelos, Barinas ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="yearNow">2026</span> Yougurt Venezuela · @yougurtvzla</span>
+        <span>Precios en USD. Sujetos a disponibilidad.</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- FLOATING CART BAR (appears automatically when cart has >= 1 item) -->
+  <button type="button" class="floating-cart-bar hidden" id="floatingCartBar" aria-label="Abrir mi pedido">
+    <span class="cart-bar-left">
+      <span class="cart-bar-badge nums" id="barCount">0</span>
+      <span class="cart-bar-label">Ver tu pedido</span>
+    </span>
+    <span class="cart-bar-total nums" id="barTotal">$0,00</span>
+  </button>
+
+  <!-- INTERACTIVE PARFAIT CUSTOMIZER MODAL (100% faithful to yougurt.menuceria.com) -->
+  <dialog class="yog-modal" id="builderModal" closedby="any" aria-labelledby="builderTitle">
+    <div class="modal-head">
+      <h3 id="builderTitle">Arma tu Parfait</h3>
+      <form method="dialog"><button type="submit" class="modal-close" aria-label="Cerrar">×</button></form>
+    </div>
+
+    <div class="modal-scroll">
+      <div class="builder-hero">
+        <img id="builderImg" src="./assets/parfait_14oz.webp" alt="Parfait Yougurt">
+        <div>
+          <h4 id="builderName">Parfait 14 oz</h4>
+          <p id="builderDesc">Yogurt con hasta 4 frutas; cereal y mermelada si los quieres.</p>
+          <span class="builder-hero-price nums" id="builderBasePrice">$6,00</span>
+        </div>
+      </div>
+
+      <!-- 1. Frutas (1 to 4 required) -->
+      <div>
+        <div class="opt-group-head">
+          <div>
+            <strong>1. Frutas</strong>
+            <small>Elige de 1 a 4 frutas frescas (incluido)</small>
+          </div>
+          <span class="opt-counter req-need nums" id="fruitCounter">0 / 4</span>
+        </div>
+        <div class="opt-grid" id="fruitsGroup"></div>
+      </div>
+
+      <!-- 2. Cereal (optional single) -->
+      <div>
+        <div class="opt-group-head">
+          <div>
+            <strong>2. Cereal</strong>
+            <small>Elige 1 cereal o pídelo sin cereal</small>
+          </div>
+          <span class="opt-counter">Opcional</span>
+        </div>
+        <div class="opt-grid" id="cerealGroup"></div>
+      </div>
+
+      <!-- 3. Mermelada (optional single) -->
+      <div>
+        <div class="opt-group-head">
+          <div>
+            <strong>3. Mermelada</strong>
+            <small>Elige 1 mermelada (las de temporada según disponibilidad)</small>
+          </div>
+          <span class="opt-counter">Opcional</span>
+        </div>
+        <div class="opt-grid" id="jamGroup"></div>
+      </div>
+
+      <!-- 4. Extras (+$1 each) -->
+      <div>
+        <div class="opt-group-head">
+          <div>
+            <strong>4. Extras</strong>
+            <small>Opcional, +$1,00 c/u</small>
+          </div>
+          <span class="opt-counter nums" id="extrasCounter">0 / 6</span>
+        </div>
+        <div class="opt-grid" id="extrasGroup"></div>
+      </div>
+
+      <!-- 5. Premium (+$2) -->
+      <div>
+        <div class="opt-group-head">
+          <div>
+            <strong>5. Premium</strong>
+            <small>Toque especial de la casa</small>
+          </div>
+          <span class="opt-counter">Opcional</span>
+        </div>
+        <div class="opt-grid" id="premiumGroup"></div>
+      </div>
+
+      <!-- 6. Notas -->
+      <div>
+        <div class="opt-group-head">
+          <div>
+            <strong>Notas (opcional)</strong>
+            <small>¿Alguna indicación especial para tu vaso?</small>
+          </div>
+        </div>
+        <input type="text" id="builderNotes" class="notes-input" placeholder="Ej. poco yogurt, sin azúcar, mermelada aparte…">
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <div class="stepper" aria-label="Cantidad">
+        <button type="button" id="qtyMinus" aria-label="Restar uno">−</button>
+        <span class="nums" id="qtyVal">1</span>
+        <button type="button" id="qtyPlus" aria-label="Sumar uno">+</button>
+      </div>
+      <button type="button" class="btn btn-berry add-cta nums" id="addToCartBtn" disabled>
+        Elige al menos 1 fruta
+      </button>
+    </div>
+  </dialog>
+
+  <!-- CART DRAWER MODAL ("Tu pedido" + WhatsApp Checkout) -->
+  <dialog class="yog-modal" id="cartModal" closedby="any" aria-labelledby="cartTitle">
+    <div class="modal-head">
+      <h3 id="cartTitle">Tu pedido</h3>
+      <form method="dialog"><button type="submit" class="modal-close" aria-label="Cerrar carrito">×</button></form>
+    </div>
+
+    <div class="modal-scroll">
+      <div id="cartItemsWrap"></div>
+
+      <div id="checkoutBox" class="hidden" style="display:grid;gap:16px;">
+        <div class="delivery-switch" role="tablist" aria-label="Modalidad de entrega">
+          <button type="button" class="active" data-mode="Retiro en tienda" role="tab" aria-selected="true">Retiro en tienda</button>
+          <button type="button" data-mode="Delivery en Barinas" role="tab" aria-selected="false">Delivery en Barinas</button>
+        </div>
+
+        <div class="checkout-fields">
+          <div>
+            <label for="custName">Tu nombre</label>
+            <input type="text" id="custName" class="checkout-input" placeholder="Ej. María Pérez">
+          </div>
+          <div id="custAddrWrap" class="hidden">
+            <label for="custAddr">Dirección / sector en Barinas</label>
+            <input type="text" id="custAddr" class="checkout-input" placeholder="Ej. Alto Barinas, Urb. El Corozal">
+          </div>
+        </div>
+
+        <div class="cart-summary">
+          <span>Subtotal estimado</span>
+          <div>
+            <strong class="nums" id="cartUsdTotal">$0,00</strong>
+            <small class="nums" id="cartBsTotal">Ref. BCV aprox.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-foot" id="cartFoot">
+      <button type="button" class="btn btn-wa" id="sendWaOrderBtn" style="width:100%;">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 0 0-8.48 15.14L2 22l5-1.31A9.94 9.94 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.42 1.3-1.97 1.38-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.6-1.21-3.06 0-1.45.76-2.17 1.03-2.46.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.29.15.46.12.64-.07.17-.2.74-.86.93-1.16.2-.29.39-.24.67-.15.27.1 1.73.82 2.02.97.3.15.49.22.57.34.07.12.07.7-.17 1.38Z"/></svg>
+        Enviar pedido por WhatsApp →
+      </button>
+    </div>
+  </dialog>
+
+  <!-- FULL PHOTO LIGHTBOX -->
+  <dialog class="lightbox-modal" id="photoLightbox" closedby="any" aria-labelledby="lbCaption">
+    <img id="lbPhoto" class="lb-img" src="" alt="">
+    <div class="lb-foot">
+      <strong id="lbCaption">Parfait Yougurt</strong>
+      <form method="dialog"><button type="submit" class="btn btn-crema" style="min-height:38px;padding:6px 14px;">Cerrar ×</button></form>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const WA_NUMBER = '584243023768';
+      const BCV_REF_RATE = 938.40; // Referencia aproximada Bs/USD
+
+      const PRODUCTS = [
+        {
+          id: 'p10',
+          name: 'Parfait 10 oz',
+          badge: 'Clásico',
+          desc: 'Yogurt cremoso con hasta 4 frutas frescas; cereal y mermelada si los quieres.',
+          price: 5.00,
+          img: './assets/parfait_10oz.webp',
+          wine: false
+        },
+        {
+          id: 'p14',
+          name: 'Parfait 14 oz',
+          badge: 'Más pedido',
+          featured: true,
+          desc: 'Nuestra medida favorita: yogurt con hasta 4 frutas; cereal y mermelada a elección.',
+          price: 6.00,
+          img: './assets/parfait_14oz.webp',
+          wine: false
+        },
+        {
+          id: 'p24',
+          name: 'Parfait 24 oz',
+          badge: 'Para compartir',
+          desc: 'Tamaño familiar para compartir: yogurt abundante con hasta 4 frutas, cereal y mermelada.',
+          price: 12.00,
+          img: './assets/parfait_24oz.webp',
+          wine: true
+        }
+      ];
+
+      const FRUITS = ['Fresa', 'Kiwi', 'Durazno', 'Uva', 'Piña', 'Manzana verde', 'Manzana amarilla', 'Manzana roja', 'Cambur'];
+      const CEREALS = ['Sin cereal', 'Granola', 'Zucaritas', 'Chocozucaritas', 'Cornflakes'];
+      const JAMS = [
+        'Sin mermelada', 'Fresa', 'Piña', 'Durazno', 'Mora', 'Ciruelas pasas', 'Parchita',
+        'Manzana y canela (temporada)', 'Mandarina (temporada)', 'Pera y jengibre (temporada)',
+        'Kiwi (temporada)', 'Patilla (temporada)', 'Arándanos (temporada)'
+      ];
+      const EXTRAS = [
+        { name: 'Arándanos', price: 1 },
+        { name: 'Nueces', price: 1 },
+        { name: 'Almendras', price: 1 },
+        { name: 'Chocolate', price: 1 },
+        { name: 'Chocolate blanco', price: 1 },
+        { name: 'Ciruelas pasas', price: 1 }
+      ];
+      const PREMIUMS = [
+        { name: 'Sin premium', price: 0 },
+        { name: 'Crema de pistacho', price: 2 }
+      ];
+
+      const fmtUsd = n => '$' + n.toFixed(2).replace('.', ',');
+      const fmtBs = n => 'Bs. ' + (n * BCV_REF_RATE).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      // Live Caracas (VET, UTC-4) Open/Closed indicator (9:00 AM - 8:00 PM)
+      try {
+        const nowCaracas = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Caracas' }));
+        const h = nowCaracas.getHours();
+        const isOpen = h >= 9 && h < 20;
+        const dot = document.getElementById('liveStatusDot');
+        const txt = document.getElementById('liveStatusText');
+        if (dot && txt) {
+          dot.classList.toggle('closed', !isOpen);
+          txt.textContent = isOpen
+            ? 'Abierto hoy · 9:00 a. m. – 8:00 p. m.'
+            : 'Horario: Lun – Dom · 9:00 a. m. – 8:00 p. m.';
+        }
+      } catch (_) {}
+
+      // Header scroll + drawer
+      const header = document.getElementById('topHeader');
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 12), { passive: true });
+      const closeDrawer = () => { mobileDrawer.classList.remove('open'); menuToggle.setAttribute('aria-expanded', 'false'); };
+      menuToggle.addEventListener('click', () => {
+        const open = mobileDrawer.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(open));
+      });
+      mobileDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+
+      // State
+      let cart = [];
+      let activeProduct = PRODUCTS[1];
+      let builderQty = 1;
+      let deliveryMode = 'Retiro en tienda';
+
+      const grid = document.getElementById('parfaitsGrid');
+      const builderModal = document.getElementById('builderModal');
+      const cartModal = document.getElementById('cartModal');
+      const photoLightbox = document.getElementById('photoLightbox');
+
+      function openLightbox(src, title) {
+        document.getElementById('lbPhoto').src = src;
+        document.getElementById('lbPhoto').alt = title;
+        document.getElementById('lbCaption').textContent = title;
+        photoLightbox.showModal();
+      }
+
+      function renderProducts() {
+        grid.replaceChildren();
+        PRODUCTS.forEach(p => {
+          const inCart = cart.filter(c => c.productId === p.id).reduce((s, c) => s + c.qty, 0);
+          const art = document.createElement('article');
+          art.className = 'parfait-card' + (p.wine ? ' card-wine' : '');
+          art.innerHTML = `
+            <div class="parfait-media">
+              <img src="${p.img}" alt="${p.name} Yougurt Venezuela" width="900" height="900" loading="eager">
+              <span class="size-pill${p.featured ? ' featured' : ''}">${p.badge}</span>
+              <button type="button" class="photo-zoom-btn" aria-label="Ver foto ampliada de ${p.name}">Ver foto</button>
+            </div>
+            <div class="parfait-body">
+              <div class="parfait-top">
+                <h3>${p.name}</h3>
+                <div class="parfait-price nums">
+                  <strong>${fmtUsd(p.price)}</strong>
+                  <small>${fmtBs(p.price)}</small>
+                </div>
+              </div>
+              <p class="parfait-desc">${p.desc}</p>
+              <div class="parfait-footer">
+                <button type="button" class="btn ${p.wine ? 'btn-crema' : 'btn-berry'} open-builder-btn">
+                  Personalizar y agregar
+                  ${inCart ? `<span class="qty-badge-inline nums">${inCart}</span>` : ''}
+                </button>
+              </div>
+            </div>
+          `;
+          art.querySelector('.photo-zoom-btn').addEventListener('click', e => {
+            e.stopPropagation();
+            openLightbox(p.img, `${p.name} — ${fmtUsd(p.price)}`);
+          });
+          art.querySelector('.parfait-media').addEventListener('click', () => openBuilder(p));
+          art.querySelector('.open-builder-btn').addEventListener('click', () => openBuilder(p));
+          grid.appendChild(art);
+        });
+      }
+
+      // Build static option groups once
+      const fruitsGroup = document.getElementById('fruitsGroup');
+      FRUITS.forEach(f => {
+        const lbl = document.createElement('label');
+        lbl.className = 'opt-item';
+        lbl.innerHTML = `<span class="opt-left"><input type="checkbox" name="fruit" value="${f}"><span>${f}</span></span>`;
+        fruitsGroup.appendChild(lbl);
+      });
+
+      const cerealGroup = document.getElementById('cerealGroup');
+      CEREALS.forEach((c, idx) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'opt-item';
+        lbl.innerHTML = `<span class="opt-left"><input type="radio" name="cereal" value="${c}"${idx === 0 ? ' checked' : ''}><span>${c}</span></span>`;
+        cerealGroup.appendChild(lbl);
+      });
+
+      const jamGroup = document.getElementById('jamGroup');
+      JAMS.forEach((j, idx) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'opt-item';
+        lbl.innerHTML = `<span class="opt-left"><input type="radio" name="jam" value="${j}"${idx === 0 ? ' checked' : ''}><span>${j}</span></span>`;
+        jamGroup.appendChild(lbl);
+      });
+
+      const extrasGroup = document.getElementById('extrasGroup');
+      EXTRAS.forEach(ex => {
+        const lbl = document.createElement('label');
+        lbl.className = 'opt-item';
+        lbl.innerHTML = `<span class="opt-left"><input type="checkbox" name="extra" value="${ex.name}" data-price="${ex.price}"><span>${ex.name}</span></span><span class="opt-price nums">+${fmtUsd(ex.price)}</span>`;
+        extrasGroup.appendChild(lbl);
+      });
+
+      const premiumGroup = document.getElementById('premiumGroup');
+      PREMIUMS.forEach((pr, idx) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'opt-item';
+        lbl.innerHTML = `<span class="opt-left"><input type="radio" name="premium" value="${pr.name}" data-price="${pr.price}"${idx === 0 ? ' checked' : ''}><span>${pr.name}</span></span>${pr.price ? `<span class="opt-price nums">+${fmtUsd(pr.price)}</span>` : ''}`;
+        premiumGroup.appendChild(lbl);
+      });
+
+      const fruitCounter = document.getElementById('fruitCounter');
+      const extrasCounter = document.getElementById('extrasCounter');
+      const addToCartBtn = document.getElementById('addToCartBtn');
+      const qtyVal = document.getElementById('qtyVal');
+      const builderNotes = document.getElementById('builderNotes');
+
+      function syncBuilderState() {
+        const checkedFruits = Array.from(fruitsGroup.querySelectorAll('input:checked'));
+        const allFruitInputs = Array.from(fruitsGroup.querySelectorAll('input'));
+        allFruitInputs.forEach(inp => {
+          inp.disabled = !inp.checked && checkedFruits.length >= 4;
+        });
+        fruitCounter.textContent = `${checkedFruits.length} / 4`;
+        fruitCounter.classList.toggle('req-ok', checkedFruits.length >= 1);
+        fruitCounter.classList.toggle('req-need', checkedFruits.length === 0);
+
+        const checkedExtras = Array.from(extrasGroup.querySelectorAll('input:checked'));
+        extrasCounter.textContent = `${checkedExtras.length} / 6`;
+
+        const extrasSum = checkedExtras.reduce((s, el) => s + Number(el.dataset.price || 0), 0);
+        const premEl = premiumGroup.querySelector('input:checked');
+        const premSum = premEl ? Number(premEl.dataset.price || 0) : 0;
+        const unitTotal = activeProduct.price + extrasSum + premSum;
+        const lineTotal = unitTotal * builderQty;
+
+        qtyVal.textContent = String(builderQty);
+        if (checkedFruits.length === 0) {
+          addToCartBtn.disabled = true;
+          addToCartBtn.textContent = 'Elige al menos 1 fruta';
+        } else {
+          addToCartBtn.disabled = false;
+          addToCartBtn.textContent = `Agregar ${fmtUsd(lineTotal)}`;
+        }
+      }
+
+      [fruitsGroup, cerealGroup, jamGroup, extrasGroup, premiumGroup].forEach(g => {
+        g.addEventListener('change', syncBuilderState);
+      });
+
+      document.getElementById('qtyMinus').addEventListener('click', () => {
+        if (builderQty > 1) { builderQty--; syncBuilderState(); }
+      });
+      document.getElementById('qtyPlus').addEventListener('click', () => {
+        builderQty++; syncBuilderState();
+      });
+
+      function openBuilder(product) {
+        activeProduct = product;
+        builderQty = 1;
+        document.getElementById('builderTitle').textContent = `Personaliza tu ${product.name}`;
+        document.getElementById('builderName').textContent = product.name;
+        document.getElementById('builderDesc').textContent = product.desc;
+        document.getElementById('builderBasePrice').textContent = `${fmtUsd(product.price)} · ${fmtBs(product.price)}`;
+        const bImg = document.getElementById('builderImg');
+        bImg.src = product.img;
+        bImg.alt = product.name;
+        bImg.onclick = () => openLightbox(product.img, `${product.name} — ${fmtUsd(product.price)}`);
+
+        fruitsGroup.querySelectorAll('input').forEach(i => { i.checked = false; i.disabled = false; });
+        cerealGroup.querySelector('input').checked = true;
+        jamGroup.querySelector('input').checked = true;
+        extrasGroup.querySelectorAll('input').forEach(i => { i.checked = false; });
+        premiumGroup.querySelector('input').checked = true;
+        builderNotes.value = '';
+
+        syncBuilderState();
+        builderModal.showModal();
+      }
+
+      addToCartBtn.addEventListener('click', () => {
+        const fruits = Array.from(fruitsGroup.querySelectorAll('input:checked')).map(i => i.value);
+        if (!fruits.length) return;
+        const cereal = (cerealGroup.querySelector('input:checked') || {}).value || 'Sin cereal';
+        const jam = (jamGroup.querySelector('input:checked') || {}).value || 'Sin mermelada';
+        const extras = Array.from(extrasGroup.querySelectorAll('input:checked')).map(i => ({ name: i.value, price: Number(i.dataset.price) }));
+        const premInput = premiumGroup.querySelector('input:checked');
+        const premium = premInput && Number(premInput.dataset.price) > 0 ? { name: premInput.value, price: Number(premInput.dataset.price) } : null;
+        const notes = builderNotes.value.trim();
+
+        const unitPrice = activeProduct.price + extras.reduce((s, e) => s + e.price, 0) + (premium ? premium.price : 0);
+        cart.push({
+          uid: Date.now() + Math.random(),
+          productId: activeProduct.id,
+          name: activeProduct.name,
+          qty: builderQty,
+          unitPrice,
+          fruits,
+          cereal,
+          jam,
+          extras,
+          premium,
+          notes
+        });
+
+        builderModal.close();
+        syncCartUI();
+      });
+
+      function syncCartUI() {
+        const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+        const totalUsd = cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+        document.getElementById('navCartCount').textContent = String(totalQty);
+        document.getElementById('barCount').textContent = String(totalQty);
+        document.getElementById('barTotal').textContent = fmtUsd(totalUsd);
+        document.getElementById('floatingCartBar').classList.toggle('hidden', totalQty === 0);
+        renderProducts();
+      }
+
+      function renderCartDrawer() {
+        const wrap = document.getElementById('cartItemsWrap');
+        const checkoutBox = document.getElementById('checkoutBox');
+        const cartFoot = document.getElementById('cartFoot');
+        wrap.replaceChildren();
+
+        if (!cart.length) {
+          wrap.innerHTML = '<div class="cart-empty"><strong>Tu pedido está vacío</strong><p>Elige un parfait (10 oz, 14 oz o 24 oz) y combínalo con tus frutas favoritas.</p></div>';
+          checkoutBox.classList.add('hidden');
+          cartFoot.classList.add('hidden');
+          return;
+        }
+
+        checkoutBox.classList.remove('hidden');
+        cartFoot.classList.remove('hidden');
+
+        cart.forEach((item, idx) => {
+          const div = document.createElement('div');
+          div.className = 'cart-item';
+          const lines = [
+            `Frutas: ${item.fruits.join(', ')}`,
+            `Cereal: ${item.cereal}`,
+            `Mermelada: ${item.jam}`
+          ];
+          if (item.extras.length) lines.push(`Extras: ${item.extras.map(e => e.name).join(', ')}`);
+          if (item.premium) lines.push(`Premium: ${item.premium.name}`);
+          if (item.notes) lines.push(`Nota: "${item.notes}"`);
+
+          div.innerHTML = `
+            <div class="cart-item-top">
+              <strong>${item.qty}× ${item.name}</strong>
+              <strong class="nums" style="color:var(--frambuesa);">${fmtUsd(item.unitPrice * item.qty)}</strong>
+            </div>
+            <div class="cart-item-details">${lines.join(' · ')}</div>
+            <div class="cart-item-actions">
+              <button type="button" class="cart-remove-btn">Eliminar</button>
+              <div class="stepper">
+                <button type="button" class="c-minus" aria-label="Restar">−</button>
+                <span class="nums">${item.qty}</span>
+                <button type="button" class="c-plus" aria-label="Sumar">+</button>
+              </div>
+            </div>
+          `;
+          div.querySelector('.cart-remove-btn').addEventListener('click', () => {
+            cart.splice(idx, 1); syncCartUI(); renderCartDrawer();
+          });
+          div.querySelector('.c-minus').addEventListener('click', () => {
+            if (item.qty > 1) item.qty--; else cart.splice(idx, 1);
+            syncCartUI(); renderCartDrawer();
+          });
+          div.querySelector('.c-plus').addEventListener('click', () => {
+            item.qty++; syncCartUI(); renderCartDrawer();
+          });
+          wrap.appendChild(div);
+        });
+
+        const totalUsd = cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+        document.getElementById('cartUsdTotal').textContent = fmtUsd(totalUsd);
+        document.getElementById('cartBsTotal').textContent = `${fmtBs(totalUsd)} (ref. BCV)`;
+      }
+
+      function openCart() {
+        renderCartDrawer();
+        cartModal.showModal();
+      }
+      document.getElementById('navCartBtn').addEventListener('click', openCart);
+      document.getElementById('floatingCartBar').addEventListener('click', openCart);
+
+      // Delivery / Retiro toggle
+      const delBtns = document.querySelectorAll('.delivery-switch button');
+      const addrWrap = document.getElementById('custAddrWrap');
+      delBtns.forEach(b => {
+        b.addEventListener('click', () => {
+          deliveryMode = b.dataset.mode;
+          delBtns.forEach(x => {
+            const act = x === b;
+            x.classList.toggle('active', act);
+            x.setAttribute('aria-selected', String(act));
+          });
+          addrWrap.classList.toggle('hidden', deliveryMode !== 'Delivery en Barinas');
+        });
+      });
+
+      // Send formatted WhatsApp Order
+      document.getElementById('sendWaOrderBtn').addEventListener('click', () => {
+        if (!cart.length) return;
+        const name = document.getElementById('custName').value.trim();
+        const addr = document.getElementById('custAddr').value.trim();
+        const totalUsd = cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+
+        const itemLines = cart.map((it, idx) => {
+          const parts = [
+            `*${idx + 1}. ${it.qty}× ${it.name}* (${fmtUsd(it.unitPrice * it.qty)})`,
+            `   • Frutas: ${it.fruits.join(', ')}`,
+            `   • Cereal: ${it.cereal}`,
+            `   • Mermelada: ${it.jam}`
+          ];
+          if (it.extras.length) parts.push(`   • Extras: ${it.extras.map(e => `${e.name} (+$${e.price})`).join(', ')}`);
+          if (it.premium) parts.push(`   • Premium: ${it.premium.name} (+$${it.premium.price})`);
+          if (it.notes) parts.push(`   • Nota: ${it.notes}`);
+          return parts.join('\n');
+        }).join('\n\n');
+
+        let msg = `Hola *Yougurt Venezuela* 🍓\nQuiero realizar el siguiente pedido:\n\n${itemLines}\n\n`;
+        msg += `*Total:* ${fmtUsd(totalUsd)} (ref. ${fmtBs(totalUsd)})\n`;
+        msg += `*Modalidad:* ${deliveryMode}\n`;
+        if (name) msg += `*Nombre:* ${name}\n`;
+        if (deliveryMode === 'Delivery en Barinas' && addr) msg += `*Dirección:* ${addr}\n`;
+        msg += `\nQuedo atento(a) para confirmar el pago y la preparación.`;
+
+        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      });
+
+      // Fallback light-dismiss for older browsers
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        document.querySelectorAll('dialog[closedby="any"]').forEach(dlg => {
+          dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+        });
+      }
+
+      document.getElementById('yearNow').textContent = new Date().getFullYear();
+      renderProducts();
+    })();
+  </script>
+</body>
+</html>
