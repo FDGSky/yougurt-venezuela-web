@@ -10,9 +10,16 @@
     hero: './assets/hero_parfait.webp',
     blankCup: './assets/parfait_blank.webp',
     pistacho: './assets/pistacho_star.webp',
-    size10: './assets/parfait_10oz.webp',
-    size14: './assets/parfait_14oz.webp',
-    size24: './assets/parfait_24oz.webp'
+    predilectasPortal: './assets/predilectas_portal.webp',
+    scheduleShowcase: './assets/dark_kitchen_real.webp',
+    clasico: './assets/combo_clasico.webp',
+    bosqueMora: './assets/combo_bosque_mora.webp',
+    chocoAlmendra: './assets/combo_choco_almendra.webp',
+    brisaParchita: './assets/combo_brisa_parchita.webp',
+    manzanaNuez: './assets/combo_manzana_nuez.webp',
+    size10: './assets/combo_bosque_mora.webp',
+    size14: './assets/combo_clasico.webp',
+    size24: './assets/combo_choco_almendra.webp'
   };
 
   const SIZES = [
@@ -69,7 +76,7 @@
       id: 'clasico-yougurt',
       name: 'Clásico Yougurt',
       specialBadge: 'bestseller',
-      img: PHOTOS.size14,
+      img: PHOTOS.clasico,
       fruits: ['Fresa', 'Kiwi', 'Durazno'],
       cereal: 'Granola',
       melado: 'Fresa',
@@ -80,7 +87,7 @@
       id: 'bosque-mora',
       name: 'Bosque & Mora',
       specialBadge: null,
-      img: PHOTOS.size10,
+      img: PHOTOS.bosqueMora,
       fruits: ['Fresa', 'Uva', 'Cambur'],
       cereal: 'Granola',
       melado: 'Mora',
@@ -91,7 +98,7 @@
       id: 'choco-almendra',
       name: 'Choco Almendra',
       specialBadge: null,
-      img: PHOTOS.size24,
+      img: PHOTOS.chocoAlmendra,
       fruits: ['Fresa', 'Cambur'],
       cereal: 'Chocozucaritas',
       melado: 'Sin melado',
@@ -102,7 +109,7 @@
       id: 'brisa-parchita',
       name: 'Brisa de Parchita',
       specialBadge: null,
-      img: PHOTOS.size14,
+      img: PHOTOS.brisaParchita,
       fruits: ['Piña', 'Durazno', 'Manzana verde'],
       cereal: 'Granola',
       melado: 'Parchita',
@@ -113,7 +120,7 @@
       id: 'manzana-nuez',
       name: 'Manzana & Nuez',
       specialBadge: null,
-      img: PHOTOS.size10,
+      img: PHOTOS.manzanaNuez,
       fruits: ['Manzana roja', 'Manzana verde', 'Cambur'],
       cereal: 'Granola',
       melado: 'Durazno',
@@ -464,6 +471,11 @@
 
   /* ===== SHARED SHELL: HEADER SCROLL, MOBILE NAV, CART DRAWER & LEGAL MODALS ===== */
   function initSharedShell() {
+    document.querySelectorAll('img[data-photo]').forEach(function (img) {
+      const src = PHOTOS[img.dataset.photo];
+      if (src) img.setAttribute('src', src);
+    });
+
     const siteHeader = document.getElementById('siteHeader');
     if (siteHeader && !siteHeader.classList.contains('header-light')) {
       const onScroll = function () { siteHeader.classList.toggle('scrolled', window.scrollY > 40); };
@@ -831,7 +843,7 @@
 
         return '<article class="combo-card">' +
           '<div class="combo-media">' + badgeHtml +
-            '<img src="' + c.img + '" alt="' + c.name + ' — Yougurt Venezuela" width="800" height="600" loading="lazy">' +
+            '<img src="' + c.img + '" alt="' + c.name + ' — Yougurt Venezuela" width="960" height="720" loading="lazy">' +
           '</div>' +
           '<div class="combo-body">' +
             '<div class="combo-top">' +
