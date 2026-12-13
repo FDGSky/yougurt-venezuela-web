@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es-VE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página no encontrada (404) — Yougurt Venezuela</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#C8194B">
+  <link rel="icon" href="./assets/yog_icon.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,700&family=Montserrat:wght@800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    .y404-wrap {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      background: radial-gradient(65% 55% at 50% 0%, rgba(200, 25, 75, 0.14) 0%, #FFF4E8 75%);
+    }
+    .y404-card {
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+      padding: 40px 28px;
+      border-radius: 26px;
+      background: #FFFFFF;
+      border: 1.5px solid #E9DFE3;
+      box-shadow: 0 24px 60px rgba(22, 4, 10, 0.10);
+    }
+    .y404-logo { width: 58px; height: 58px; border-radius: 50%; margin: 0 auto 18px; object-fit: cover; }
+    .y404-code {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #240711;
+      color: #FFF4E8;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .y404-card h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4vw, 2.3rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      color: #16040A;
+      margin: 0 0 12px;
+      text-transform: uppercase;
+    }
+    .y404-card h1 span {
+      display: block;
+      font-family: var(--font-serif);
+      font-style: italic;
+      text-transform: none;
+      color: #C8194B;
+    }
+    .y404-card p { margin: 0 0 26px; color: #6E5860; font-size: 15px; }
+    .y404-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  </style>
+</head>
+<body>
+  <main class="y404-wrap">
+    <div class="y404-card">
+      <img src="./assets/yog_icon.webp" alt="Logo Yougurt Venezuela" width="58" height="58" class="y404-logo">
+      <span class="y404-code">Error 404 · Dark Kitchen</span>
+      <h1>Este vaso no existe <span>en nuestro menú.</span></h1>
+      <p>La dirección que buscas no está disponible. Vuelve al inicio, explora Las Predilectas o arma tu parfait en vivo.</p>
+      <div class="y404-actions">
+        <a href="./index.html" class="btn btn-ink">Volver al inicio</a>
+        <a href="./menu.html" class="btn btn-berry">Nuestro Menú</a>
+        <a href="./predilectas.html" class="btn btn-outline-dark">Las Predilectas</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

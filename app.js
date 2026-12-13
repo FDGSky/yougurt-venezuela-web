@@ -345,12 +345,43 @@
     return '<svg class="cup-overlay-svg" viewBox="0 0 300 400" aria-hidden="true">' + layers + '</svg>';
   }
 
-  /* ===== SHARED CART PERSISTENCE (Across index.html, predilectas.html, menu.html) ===== */
+  /* ===== SHARED CART PERSISTENCE + INPUT/QTY SANITIZATION ===== */
+  function escHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function sanitizeCartItem(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const qty = Math.min(20, Math.max(1, Math.floor(Number(raw.qty) || 1)));
+    const unitPrice = Math.max(0, Number(raw.unitPrice) || 0);
+    return {
+      uid: raw.uid || (Date.now() + Math.random()),
+      name: String(raw.name || 'Parfait Yougurt').slice(0, 120),
+      unitPrice: unitPrice,
+      qty: qty,
+      melado: String(raw.melado || 'Sin melado').slice(0, 60),
+      cereal: String(raw.cereal || 'Sin cereal').slice(0, 60),
+      fruits: Array.isArray(raw.fruits) ? raw.fruits.slice(0, 4).map(function (x) { return String(x).slice(0, 40); }) : [],
+      toppings: Array.isArray(raw.toppings) ? raw.toppings.slice(0, 10).map(function (x) { return String(x).slice(0, 40); }) : [],
+      notes: String(raw.notes || '').trim().slice(0, 160)
+    };
+  }
+
   let cart = [];
   let deliveryMode = 'Delivery en Barinas';
   try {
     const saved = localStorage.getItem(CART_KEY);
-    if (saved) cart = JSON.parse(saved);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed)) {
+        cart = parsed.map(sanitizeCartItem).filter(Boolean);
+      }
+    }
   } catch (e) { cart = []; }
 
   function saveCart() {
@@ -368,7 +399,9 @@
   }
 
   function addToCart(entry) {
-    cart.push(entry);
+    const clean = sanitizeCartItem(entry);
+    if (!clean) return;
+    cart.push(clean);
     saveCart();
     updateCartUI();
     const navCartBtn = document.getElementById('navCartBtn');
@@ -377,7 +410,7 @@
       void navCartBtn.offsetWidth;
       navCartBtn.classList.add('pop');
     }
-    showToast('Agregado: ' + entry.qty + '× ' + entry.name + ' (' + fmtUsd(entry.unitPrice * entry.qty) + ')');
+    showToast('Agregado: ' + clean.qty + '× ' + clean.name + ' (' + fmtUsd(clean.unitPrice * clean.qty) + ')');
   }
 
   /* ===== LIVE CARACAS SCHEDULE (LUN–SÁB · DOMINGO CERRADO) ===== */
@@ -700,14 +733,14 @@
 
     cartItemsList.innerHTML = cart.map(function (item, idx) {
       const parts = [];
-      if (item.melado && item.melado !== 'Sin melado') parts.push('Melado: ' + item.melado);
-      if (item.cereal && item.cereal !== 'Sin cereal') parts.push('Cereal: ' + item.cereal);
-      if (item.fruits && item.fruits.length) parts.push('Frutas: ' + item.fruits.join(', '));
-      if (item.toppings && item.toppings.length) parts.push('Toppings: ' + item.toppings.join(', '));
-      if (item.notes) parts.push('Nota: ' + item.notes);
+      if (item.melado && item.melado !== 'Sin melado') parts.push('Melado: ' + escHtml(item.melado));
+      if (item.cereal && item.cereal !== 'Sin cereal') parts.push('Cereal: ' + escHtml(item.cereal));
+      if (item.fruits && item.fruits.length) parts.push('Frutas: ' + item.fruits.map(escHtml).join(', '));
+      if (item.toppings && item.toppings.length) parts.push('Toppings: ' + item.toppings.map(escHtml).join(', '));
+      if (item.notes) parts.push('Nota: ' + escHtml(item.notes));
 
       return '<div class="cart-item">' +
-        '<div class="cart-item-top"><strong>' + item.qty + '× ' + item.name + '</strong><strong class="nums" style="color:var(--berry);">' + fmtUsd(item.unitPrice * item.qty) + '</strong></div>' +
+        '<div class="cart-item-top"><strong>' + item.qty + '× ' + escHtml(item.name) + '</strong><strong class="nums" style="color:var(--berry);">' + fmtUsd(item.unitPrice * item.qty) + '</strong></div>' +
         '<div class="cart-item-details">' + parts.join(' · ') + '</div>' +
         '<div class="cart-item-actions">' +
           '<button type="button" class="cart-remove-btn" data-remove="' + idx + '">Eliminar</button>' +

@@ -1026,3 +1026,66 @@ dialog.legal-modal::backdrop { background: rgba(22, 4, 10, 0.68); backdrop-filte
   .toast { bottom: 78px; }
   .site-footer { padding-bottom: 118px; }
 }
+
+/* ===== MYKONOS SPOTLIGHT, EDITORIAL DEPTH & DARKER SELECTED STATES ===== */
+a { text-underline-offset: 0.2em; }
+
+/* Capa Zero Mykonos Spotlight: dim sibling cards subtly on desktop hover/focus */
+@media (hover: hover) and (pointer: fine) {
+  .combos-grid:has(.combo-card:hover) .combo-card:not(:hover) {
+    opacity: 0.72;
+    filter: saturate(0.86);
+  }
+  .combos-grid .combo-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.22s ease, opacity 0.26s ease, filter 0.26s ease;
+  }
+  .combos-grid .combo-card:hover {
+    z-index: 4;
+    border-color: var(--berry);
+    box-shadow: 0 28px 60px rgba(22, 4, 10, 0.16);
+  }
+}
+
+/* HSB Darker Selected Ingredient Tiles (clear visual feedback in menu.html) */
+.ing-tile.picked,
+.ing-tile.picked:hover:not(:disabled) {
+  border-color: var(--berry);
+  background: linear-gradient(180deg, #2A0A14 0%, #1C060D 100%);
+  color: var(--cream);
+  box-shadow: 0 12px 26px rgba(22, 4, 10, 0.28);
+}
+.ing-tile.picked .ing-name { color: var(--white); }
+.ing-tile.picked .ing-price-tag { color: var(--pink); }
+.ing-tile.picked .ing-price-tag.inc { color: rgba(255, 244, 232, 0.78); }
+.ing-tile.picked .ing-tile-check { background: var(--pink); color: var(--ink); }
+
+/* Editorial Typography Watermark behind Pistacho Reserve (Zakaria Ourhou) */
+.limited-right::before {
+  content: "RESERVE";
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 7vw, 5.2rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: rgba(255, 244, 232, 0.14);
+  z-index: 1;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .combos-grid .combo-card,
+  .btn,
+  .ing-tile,
+  .size-switch button {
+    transition: none !important;
+  }
+  .combos-grid:has(.combo-card:hover) .combo-card:not(:hover) {
+    opacity: 1;
+    filter: none;
+  }
+}
+
