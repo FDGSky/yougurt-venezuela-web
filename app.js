@@ -496,6 +496,24 @@
           menuToggle.setAttribute('aria-expanded', 'false');
         });
       });
+      const mqDesktop = window.matchMedia('(min-width: 961px)');
+      const closeOnDesktop = function (e) {
+        if (e.matches) {
+          mobileNavPanel.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        }
+      };
+      if (mqDesktop.addEventListener) mqDesktop.addEventListener('change', closeOnDesktop);
+    }
+
+    const heroEl = document.getElementById('inicio');
+    if (heroEl && 'IntersectionObserver' in window) {
+      const heroObs = new IntersectionObserver(function (entries) {
+        const bar = document.getElementById('mobileStickyBar');
+        if (!bar) return;
+        bar.classList.toggle('sticky-visible', !entries[0].isIntersecting);
+      }, { threshold: 0.08 });
+      heroObs.observe(heroEl);
     }
 
     /* Magnetic Buttons (Desktop) */
