@@ -589,13 +589,14 @@ section[id] { scroll-margin-top: 96px; }
 .cup-canvas {
   position: relative;
   width: 100%;
-  max-width: 300px;
+  max-width: 312px;
   aspect-ratio: 600 / 760;
   margin: 0 auto;
   overflow: hidden;
   user-select: none;
   background: var(--cup-bg);
   border-radius: var(--r-md);
+  box-shadow: inset 0 0 0 1px rgba(22, 4, 10, 0.06);
 }
 .cup-stage-real {
   position: relative;
@@ -607,80 +608,126 @@ section[id] { scroll-margin-top: 96px; }
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: contain;
   pointer-events: none;
 }
 .cup-base-photo {
   z-index: 1;
-  object-fit: contain;
-  transition: opacity 220ms ease;
+  transition: opacity 260ms ease;
 }
-.cup-melado-slot {
+.cup-real-melado {
   z-index: 2;
-  background-size: cover;
-  background-position: center bottom;
-  background-repeat: no-repeat;
   opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 260ms ease, transform 300ms var(--spring), clip-path 240ms ease;
+  clip-path: inset(100% 0 0 0);
+  transform: translateY(10px);
+  transition: opacity 380ms ease, clip-path 460ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.cup-melado-slot.is-visible {
-  opacity: 0.96;
+.cup-real-melado.is-visible {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
   transform: translateY(0);
 }
-.cup-melado-slot::after,
-.cup-cereal-slot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(22, 4, 10, 0.24) 0%, rgba(255, 255, 255, 0.06) 24%, rgba(255, 255, 255, 0.14) 50%, rgba(22, 4, 10, 0.05) 76%, rgba(22, 4, 10, 0.26) 100%);
-  box-shadow: inset 0 8px 12px rgba(22, 4, 10, 0.14);
-}
-.cup-cereal-slot {
+.cup-real-cereal {
   z-index: 3;
-  background-size: 135% auto;
-  background-position: center;
-  background-repeat: no-repeat;
   opacity: 0;
-  transform: translateY(-6px);
-  transition: opacity 260ms ease, transform 300ms var(--spring), clip-path 240ms ease;
+  transform: translateY(-10px) scale(0.985);
+  transition: opacity 360ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.cup-cereal-slot.is-visible {
-  opacity: 0.97;
-  transform: translateY(0);
-}
-.cup-plastic-sheen {
-  z-index: 4;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 6%, rgba(255, 255, 255, 0.22) 13%, rgba(255, 255, 255, 0.04) 22%, rgba(255, 255, 255, 0) 68%, rgba(255, 255, 255, 0.16) 82%, rgba(255, 255, 255, 0) 92%);
+.cup-real-cereal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 .cup-sticker-front {
+  z-index: 4;
+}
+.cup-finished-wrap {
+  position: absolute;
+  inset: 0;
   z-index: 5;
-  object-fit: contain;
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity 440ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  background: var(--cup-bg);
 }
-.cup-fruits-crown {
-  z-index: 6;
+.cup-finished-wrap.is-active {
+  opacity: 1;
+  transform: scale(1);
 }
-.cup-toppings-crown {
-  z-index: 7;
-}
-.cup-fruit-piece,
-.cup-topping-piece {
+.cup-finished-img {
   position: absolute;
-  object-fit: contain;
-  transform-origin: center;
-  filter: drop-shadow(0 5px 7px rgba(22, 4, 10, 0.24));
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.cup-pistacho-ribbon {
+.cup-finished-img.is-shown {
+  opacity: 1;
+}
+.cup-finished-scrim {
   position: absolute;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 6px rgba(22, 4, 10, 0.22));
+  inset: auto 0 0 0;
+  height: 76px;
+  background: linear-gradient(180deg, transparent 0%, rgba(22, 4, 10, 0.56) 100%);
+  pointer-events: none;
   z-index: 2;
 }
-@keyframes realSettle {
-  0% { opacity: 0; transform: translate(-50%, calc(-50% - 14px)) scale(0.86) rotate(var(--rot, 0deg)); }
-  100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(var(--rot, 0deg)); }
+.cup-stage-meta {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
 }
-.cup-piece-enter {
-  animation: realSettle 320ms var(--spring) both;
+.cup-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: var(--r-pill);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  background: rgba(22, 4, 10, 0.78);
+  color: var(--cream);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.cup-view-toggle {
+  pointer-events: auto;
+  border: 1px solid rgba(255, 244, 232, 0.36);
+  background: rgba(22, 4, 10, 0.82);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 6px 11px;
+  min-height: 36px;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 180ms ease, border-color 180ms ease;
+}
+.cup-view-toggle:hover {
+  background: var(--berry);
+  border-color: var(--berry);
+}
+.cup-view-toggle.hidden {
+  display: none;
+}
+.stage-ref-note {
+  font-size: 11.5px;
+  color: var(--muted);
+  text-align: center;
+  margin: 6px 0 0;
+  line-height: 1.35;
 }
 
 
@@ -1110,13 +1157,12 @@ a { text-underline-offset: 0.2em; }
   .btn,
   .ing-tile,
   .size-switch button,
-  .cup-melado-slot,
-  .cup-cereal-slot,
+  .cup-real-melado,
+  .cup-real-cereal,
+  .cup-finished-wrap,
+  .cup-finished-img,
   .cup-base-photo {
     transition: none !important;
-  }
-  .cup-piece-enter {
-    animation: none !important;
   }
   .combos-grid:has(.combo-card:hover) .combo-card:not(:hover) {
     opacity: 1;
