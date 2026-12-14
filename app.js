@@ -8,18 +8,62 @@
   /* ===== CENTRALIZED MEDIA PATHS (Replace with your real photos in seconds) ===== */
   const PHOTOS = {
     hero: './assets/hero_parfait.webp',
-    blankCup: './assets/parfait_blank.webp',
+    blankCup: './assets/builder/cups/cup_14oz.webp',
     pistacho: './assets/pistacho_star.webp',
-    predilectasPortal: './assets/predilectas_portal.webp',
-    scheduleShowcase: './assets/dark_kitchen_real.webp',
-    clasico: './assets/combo_clasico.webp',
-    bosqueMora: './assets/combo_bosque_mora.webp',
-    chocoAlmendra: './assets/combo_choco_almendra.webp',
-    brisaParchita: './assets/combo_brisa_parchita.webp',
-    manzanaNuez: './assets/combo_manzana_nuez.webp',
-    size10: './assets/combo_bosque_mora.webp',
-    size14: './assets/combo_clasico.webp',
-    size24: './assets/combo_choco_almendra.webp'
+    size10: './assets/parfait_10oz.webp',
+    size14: './assets/parfait_14oz.webp',
+    size24: './assets/parfait_24oz.webp',
+    comboClasico: './assets/combo_clasico.webp',
+    comboBosque: './assets/combo_bosque.webp',
+    comboChoco: './assets/combo_choco.webp',
+    comboParchita: './assets/combo_parchita.webp',
+    comboManzana: './assets/combo_manzana.webp',
+    cups: {
+      '10oz': './assets/builder/cups/cup_10oz.webp',
+      '14oz': './assets/builder/cups/cup_14oz.webp',
+      '24oz': './assets/builder/cups/cup_24oz.webp'
+    },
+    stickers: {
+      '10oz': './assets/builder/cups/sticker_10oz.webp',
+      '14oz': './assets/builder/cups/sticker_14oz.webp',
+      '24oz': './assets/builder/cups/sticker_24oz.webp'
+    },
+    melados: {
+      sin_melado: { thumb: './assets/builder/melados/thumb_sin_melado.webp' },
+      fresa: { thumb: './assets/builder/melados/thumb_fresa.webp', layer: './assets/builder/melados/layer_fresa.webp' },
+      pina: { thumb: './assets/builder/melados/thumb_pina.webp', layer: './assets/builder/melados/layer_pina.webp' },
+      durazno: { thumb: './assets/builder/melados/thumb_durazno.webp', layer: './assets/builder/melados/layer_durazno.webp' },
+      mora: { thumb: './assets/builder/melados/thumb_mora.webp', layer: './assets/builder/melados/layer_mora.webp' },
+      ciruelas_pasas: { thumb: './assets/builder/melados/thumb_ciruelas_pasas.webp', layer: './assets/builder/melados/layer_ciruelas_pasas.webp' },
+      parchita: { thumb: './assets/builder/melados/thumb_parchita.webp', layer: './assets/builder/melados/layer_parchita.webp' }
+    },
+    cereals: {
+      sin_cereal: { thumb: './assets/builder/melados/thumb_sin_melado.webp' },
+      granola: { thumb: './assets/builder/cereals/thumb_granola.webp', layer: './assets/builder/cereals/layer_granola.webp' },
+      zucaritas: { thumb: './assets/builder/cereals/thumb_zucaritas.webp', layer: './assets/builder/cereals/layer_zucaritas.webp' },
+      chocozucaritas: { thumb: './assets/builder/cereals/thumb_chocozucaritas.webp', layer: './assets/builder/cereals/layer_chocozucaritas.webp' },
+      cornflakes: { thumb: './assets/builder/cereals/thumb_cornflakes.webp', layer: './assets/builder/cereals/layer_cornflakes.webp' }
+    },
+    fruits: {
+      fresa: { thumb: './assets/builder/fruits/thumb_fresa.webp', sprite: './assets/builder/fruits/fresa.webp' },
+      kiwi: { thumb: './assets/builder/fruits/thumb_kiwi.webp', sprite: './assets/builder/fruits/kiwi.webp' },
+      durazno: { thumb: './assets/builder/fruits/thumb_durazno.webp', sprite: './assets/builder/fruits/durazno.webp' },
+      uva: { thumb: './assets/builder/fruits/thumb_uva.webp', sprite: './assets/builder/fruits/uva.webp' },
+      pina: { thumb: './assets/builder/fruits/thumb_pina.webp', sprite: './assets/builder/fruits/pina.webp' },
+      manzana_verde: { thumb: './assets/builder/fruits/thumb_manzana_verde.webp', sprite: './assets/builder/fruits/manzana_verde.webp' },
+      manzana_amarilla: { thumb: './assets/builder/fruits/thumb_manzana_amarilla.webp', sprite: './assets/builder/fruits/manzana_amarilla.webp' },
+      manzana_roja: { thumb: './assets/builder/fruits/thumb_manzana_roja.webp', sprite: './assets/builder/fruits/manzana_roja.webp' },
+      cambur: { thumb: './assets/builder/fruits/thumb_cambur.webp', sprite: './assets/builder/fruits/cambur.webp' }
+    },
+    toppings: {
+      arandanos: { thumb: './assets/builder/toppings/thumb_arandanos.webp', sprite: './assets/builder/toppings/arandanos.webp' },
+      nueces: { thumb: './assets/builder/toppings/thumb_nueces.webp', sprite: './assets/builder/toppings/nueces.webp' },
+      almendras: { thumb: './assets/builder/toppings/thumb_almendras.webp', sprite: './assets/builder/toppings/almendras.webp' },
+      chocolate: { thumb: './assets/builder/toppings/thumb_chocolate.webp', sprite: './assets/builder/toppings/chocolate.webp' },
+      chocolate_blanco: { thumb: './assets/builder/toppings/thumb_chocolate_blanco.webp', sprite: './assets/builder/toppings/chocolate_blanco.webp' },
+      ciruelas_pasas: { thumb: './assets/builder/toppings/thumb_ciruelas_pasas.webp', sprite: './assets/builder/toppings/ciruelas_pasas.webp' },
+      crema_pistacho: { thumb: './assets/builder/toppings/thumb_crema_pistacho.webp', sprite: './assets/builder/toppings/crema_pistacho.webp' }
+    }
   };
 
   const SIZES = [
@@ -28,46 +72,74 @@
     { id: '24oz', label: '24 oz', name: 'Parfait 24 oz', price: 12 }
   ];
 
+  /* Exact interior masks aligned strictly inside cup_10oz.webp, cup_14oz.webp & cup_24oz.webp (600x760) */
+  const CUP_GEOMETRY = {
+    '10oz': {
+      meladoClip: 'polygon(32.8% 72.8%, 38% 74.0%, 44% 74.7%, 50% 75.0%, 56% 74.7%, 62% 74.0%, 67.0% 72.8%, 65.0% 85.0%, 64.4% 88.6%, 58% 89.6%, 50% 90.0%, 42% 89.6%, 35.6% 88.6%, 35.0% 85.0%)',
+      cerealClip: 'polygon(29.0% 48.8%, 36% 50.0%, 43% 50.7%, 50% 51.0%, 57% 50.7%, 64% 50.0%, 70.8% 48.8%, 68.5% 61.2%, 62% 62.4%, 56% 63.0%, 50% 63.2%, 44% 63.0%, 38% 62.4%, 31.2% 61.2%)',
+      sheenClip: 'polygon(27.5% 43%, 72.2% 43%, 64.4% 88.8%, 35.6% 88.8%)',
+      rimY: 35.0,
+      rimLeft: 25,
+      rimRight: 75
+    },
+    '14oz': {
+      meladoClip: 'polygon(31.6% 72.4%, 37% 73.7%, 44% 74.5%, 50% 74.8%, 56% 74.5%, 63% 73.7%, 68.4% 72.4%, 66.0% 85.0%, 64.7% 88.6%, 58% 89.6%, 50% 90.0%, 42% 89.6%, 35.3% 88.6%, 34.0% 85.0%)',
+      cerealClip: 'polygon(27.2% 47.8%, 35% 49.1%, 43% 49.9%, 50% 50.2%, 57% 49.9%, 65% 49.1%, 72.8% 47.8%, 70.1% 61.2%, 63% 62.4%, 56% 63.0%, 50% 63.2%, 44% 63.0%, 37% 62.4%, 29.8% 61.2%)',
+      sheenClip: 'polygon(25.2% 43%, 74.8% 43%, 64.7% 88.8%, 35.3% 88.8%)',
+      rimY: 32.8,
+      rimLeft: 22,
+      rimRight: 78
+    },
+    '24oz': {
+      meladoClip: 'polygon(29.8% 72.6%, 37% 73.9%, 44% 74.7%, 51.8% 75.0%, 59% 74.7%, 66% 73.9%, 73.4% 72.6%, 71.6% 82.0%, 70.4% 85.2%, 68.6% 87.2%, 65.5% 88.8%, 58% 89.6%, 51.8% 89.9%, 45% 89.6%, 37.8% 88.8%, 34.6% 87.2%, 32.8% 85.2%, 31.4% 82.0%)',
+      cerealClip: 'polygon(25.6% 47.6%, 34% 49.0%, 43% 49.8%, 51.5% 50.1%, 60% 49.8%, 69% 49.0%, 76.8% 47.6%, 75.5% 60.8%, 68% 62.0%, 60% 62.7%, 51.5% 62.9%, 43% 62.7%, 35% 62.0%, 27.3% 60.8%)',
+      sheenClip: 'polygon(24.6% 43%, 77.8% 43%, 69.0% 87.0%, 66.2% 88.8%, 37.4% 88.8%, 34.2% 87.0%)',
+      rimY: 31.6,
+      rimLeft: 20,
+      rimRight: 80
+    }
+  };
+
   /* Fixed Melados ONLY (Seasonal flavors hidden per directive #5) */
   const MELADOS = [
-    { name: 'Sin melado', color: '#E5DDD6', shine: '#FFFFFF', seeds: false, none: true },
-    { name: 'Fresa', color: '#C8194B', shine: '#FF8BA4', seeds: true },
-    { name: 'Piña', color: '#E5A00D', shine: '#FDE68A', seeds: false },
-    { name: 'Durazno', color: '#EA7324', shine: '#FDBA74', seeds: false },
-    { name: 'Mora', color: '#5B1A6E', shine: '#C084FC', seeds: true },
-    { name: 'Ciruelas pasas', color: '#4A1228', shine: '#9D4D6B', seeds: false },
-    { name: 'Parchita', color: '#D99B06', shine: '#FEF08A', seeds: true }
+    { name: 'Sin melado', slug: 'sin_melado', thumb: PHOTOS.melados.sin_melado.thumb, color: '#E5DDD6', none: true },
+    { name: 'Fresa', slug: 'fresa', thumb: PHOTOS.melados.fresa.thumb, layer: PHOTOS.melados.fresa.layer, color: '#C8194B' },
+    { name: 'Piña', slug: 'pina', thumb: PHOTOS.melados.pina.thumb, layer: PHOTOS.melados.pina.layer, color: '#E5A00D' },
+    { name: 'Durazno', slug: 'durazno', thumb: PHOTOS.melados.durazno.thumb, layer: PHOTOS.melados.durazno.layer, color: '#EA7324' },
+    { name: 'Mora', slug: 'mora', thumb: PHOTOS.melados.mora.thumb, layer: PHOTOS.melados.mora.layer, color: '#5B1A6E' },
+    { name: 'Ciruelas pasas', slug: 'ciruelas_pasas', thumb: PHOTOS.melados.ciruelas_pasas.thumb, layer: PHOTOS.melados.ciruelas_pasas.layer, color: '#4A1228' },
+    { name: 'Parchita', slug: 'parchita', thumb: PHOTOS.melados.parchita.thumb, layer: PHOTOS.melados.parchita.layer, color: '#D99B06' }
   ];
 
   const CEREALS = [
-    { name: 'Sin cereal', c1: '#E5DDD6', c2: '#D5CBC2', none: true },
-    { name: 'Granola', c1: '#A87439', c2: '#D4A564' },
-    { name: 'Zucaritas', c1: '#E0A326', c2: '#F8D479' },
-    { name: 'Chocozucaritas', c1: '#4A2511', c2: '#754124' },
-    { name: 'Cornflakes', c1: '#D99F38', c2: '#F5CE69' }
+    { name: 'Sin cereal', slug: 'sin_cereal', thumb: PHOTOS.cereals.sin_cereal.thumb, none: true },
+    { name: 'Granola', slug: 'granola', thumb: PHOTOS.cereals.granola.thumb, layer: PHOTOS.cereals.granola.layer },
+    { name: 'Zucaritas', slug: 'zucaritas', thumb: PHOTOS.cereals.zucaritas.thumb, layer: PHOTOS.cereals.zucaritas.layer },
+    { name: 'Chocozucaritas', slug: 'chocozucaritas', thumb: PHOTOS.cereals.chocozucaritas.thumb, layer: PHOTOS.cereals.chocozucaritas.layer },
+    { name: 'Cornflakes', slug: 'cornflakes', thumb: PHOTOS.cereals.cornflakes.thumb, layer: PHOTOS.cereals.cornflakes.layer }
   ];
 
   /* 9 Fruits — Rule: "Uva" CANNOT go alone as the only fruit! */
   const FRUITS = [
-    { name: 'Fresa', color: '#DC2626', accent: '#FCA5A5', type: 'strawberry' },
-    { name: 'Kiwi', color: '#65A30D', accent: '#D9F99D', type: 'kiwi' },
-    { name: 'Durazno', color: '#F97316', accent: '#FED7AA', type: 'peach' },
-    { name: 'Uva', color: '#7E22CE', accent: '#D8B4FE', type: 'grape', noAlone: true },
-    { name: 'Piña', color: '#EAB308', accent: '#FEF08A', type: 'pineapple' },
-    { name: 'Manzana verde', color: '#65A30D', accent: '#ECFCCB', type: 'appleGreen' },
-    { name: 'Manzana amarilla', color: '#CA8A04', accent: '#FEF9C3', type: 'appleYellow' },
-    { name: 'Manzana roja', color: '#B91C1C', accent: '#FEE2E2', type: 'appleRed' },
-    { name: 'Cambur', color: '#FDE047', accent: '#FEF9C3', type: 'banana' }
+    { name: 'Fresa', slug: 'fresa', thumb: PHOTOS.fruits.fresa.thumb, sprite: PHOTOS.fruits.fresa.sprite },
+    { name: 'Kiwi', slug: 'kiwi', thumb: PHOTOS.fruits.kiwi.thumb, sprite: PHOTOS.fruits.kiwi.sprite },
+    { name: 'Durazno', slug: 'durazno', thumb: PHOTOS.fruits.durazno.thumb, sprite: PHOTOS.fruits.durazno.sprite },
+    { name: 'Uva', slug: 'uva', thumb: PHOTOS.fruits.uva.thumb, sprite: PHOTOS.fruits.uva.sprite, noAlone: true },
+    { name: 'Piña', slug: 'pina', thumb: PHOTOS.fruits.pina.thumb, sprite: PHOTOS.fruits.pina.sprite },
+    { name: 'Manzana verde', slug: 'manzana_verde', thumb: PHOTOS.fruits.manzana_verde.thumb, sprite: PHOTOS.fruits.manzana_verde.sprite },
+    { name: 'Manzana amarilla', slug: 'manzana_amarilla', thumb: PHOTOS.fruits.manzana_amarilla.thumb, sprite: PHOTOS.fruits.manzana_amarilla.sprite },
+    { name: 'Manzana roja', slug: 'manzana_roja', thumb: PHOTOS.fruits.manzana_roja.thumb, sprite: PHOTOS.fruits.manzana_roja.sprite },
+    { name: 'Cambur', slug: 'cambur', thumb: PHOTOS.fruits.cambur.thumb, sprite: PHOTOS.fruits.cambur.sprite }
   ];
 
   const TOPPINGS = [
-    { name: 'Arándanos', price: 1, kind: 'extra', color: '#312E81', accent: '#818CF8', type: 'blueberry' },
-    { name: 'Nueces', price: 1, kind: 'extra', color: '#92400E', accent: '#D97706', type: 'walnut' },
-    { name: 'Almendras', price: 1, kind: 'extra', color: '#D6B183', accent: '#78350F', type: 'almond' },
-    { name: 'Chocolate', price: 1, kind: 'extra', color: '#3E1F14', accent: '#78350F', type: 'chocoDark' },
-    { name: 'Chocolate blanco', price: 1, kind: 'extra', color: '#F5ECD7', accent: '#D6C7A9', type: 'chocoWhite' },
-    { name: 'Ciruelas pasas', price: 1, kind: 'extra', color: '#3B0D22', accent: '#831843', type: 'prune' },
-    { name: 'Crema de pistacho', price: 2, kind: 'premium', color: '#6E8F2C', accent: '#A3C454', type: 'pistachio' }
+    { name: 'Arándanos', slug: 'arandanos', price: 1, kind: 'extra', thumb: PHOTOS.toppings.arandanos.thumb, sprite: PHOTOS.toppings.arandanos.sprite },
+    { name: 'Nueces', slug: 'nueces', price: 1, kind: 'extra', thumb: PHOTOS.toppings.nueces.thumb, sprite: PHOTOS.toppings.nueces.sprite },
+    { name: 'Almendras', slug: 'almendras', price: 1, kind: 'extra', thumb: PHOTOS.toppings.almendras.thumb, sprite: PHOTOS.toppings.almendras.sprite },
+    { name: 'Chocolate', slug: 'chocolate', price: 1, kind: 'extra', thumb: PHOTOS.toppings.chocolate.thumb, sprite: PHOTOS.toppings.chocolate.sprite },
+    { name: 'Chocolate blanco', slug: 'chocolate_blanco', price: 1, kind: 'extra', thumb: PHOTOS.toppings.chocolate_blanco.thumb, sprite: PHOTOS.toppings.chocolate_blanco.sprite },
+    { name: 'Ciruelas pasas', slug: 'ciruelas_pasas', price: 1, kind: 'extra', thumb: PHOTOS.toppings.ciruelas_pasas.thumb, sprite: PHOTOS.toppings.ciruelas_pasas.sprite },
+    { name: 'Crema de pistacho', slug: 'crema_pistacho', price: 2, kind: 'premium', thumb: PHOTOS.toppings.crema_pistacho.thumb, sprite: PHOTOS.toppings.crema_pistacho.sprite }
   ];
 
   /* Signature Combinations — ONLY "Más vendido" & "Edición Limitada" carry redesigned badges; NO seasonal jams */
@@ -76,7 +148,7 @@
       id: 'clasico-yougurt',
       name: 'Clásico Yougurt',
       specialBadge: 'bestseller',
-      img: PHOTOS.clasico,
+      img: PHOTOS.comboClasico,
       fruits: ['Fresa', 'Kiwi', 'Durazno'],
       cereal: 'Granola',
       melado: 'Fresa',
@@ -87,7 +159,7 @@
       id: 'bosque-mora',
       name: 'Bosque & Mora',
       specialBadge: null,
-      img: PHOTOS.bosqueMora,
+      img: PHOTOS.comboBosque,
       fruits: ['Fresa', 'Uva', 'Cambur'],
       cereal: 'Granola',
       melado: 'Mora',
@@ -98,7 +170,7 @@
       id: 'choco-almendra',
       name: 'Choco Almendra',
       specialBadge: null,
-      img: PHOTOS.chocoAlmendra,
+      img: PHOTOS.comboChoco,
       fruits: ['Fresa', 'Cambur'],
       cereal: 'Chocozucaritas',
       melado: 'Sin melado',
@@ -109,7 +181,7 @@
       id: 'brisa-parchita',
       name: 'Brisa de Parchita',
       specialBadge: null,
-      img: PHOTOS.brisaParchita,
+      img: PHOTOS.comboParchita,
       fruits: ['Piña', 'Durazno', 'Manzana verde'],
       cereal: 'Granola',
       melado: 'Parchita',
@@ -120,7 +192,7 @@
       id: 'manzana-nuez',
       name: 'Manzana & Nuez',
       specialBadge: null,
-      img: PHOTOS.manzanaNuez,
+      img: PHOTOS.comboManzana,
       fruits: ['Manzana roja', 'Manzana verde', 'Cambur'],
       cereal: 'Granola',
       melado: 'Durazno',
@@ -151,206 +223,137 @@
     }, 0);
   }
 
-  /* ===== VISUAL MINI-THUMBNAILS (Mykonos-inspired visual ingredient tiles) ===== */
-  function thumbMelado(m) {
-    if (m.none) {
-      return '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#F5F0EC" stroke="#D6C5CB" stroke-width="2" stroke-dasharray="4 3"/><path d="M16 32 32 16" stroke="#B59FA7" stroke-width="2.2" stroke-linecap="round"/></svg>';
-    }
-    const dots = m.seeds
-      ? '<circle cx="20" cy="26" r="1.4" fill="rgba(22,4,10,0.45)"/><circle cx="27" cy="29" r="1.3" fill="rgba(22,4,10,0.45)"/><circle cx="25" cy="20" r="1.2" fill="rgba(22,4,10,0.40)"/>'
-      : '';
-    return '<svg viewBox="0 0 48 48" aria-hidden="true">' +
-      '<circle cx="24" cy="24" r="18" fill="' + m.color + '"/>' +
-      '<ellipse cx="18" cy="17" rx="6" ry="3.5" transform="rotate(-28 18 17)" fill="' + m.shine + '" opacity="0.55"/>' +
-      dots +
-      '<circle cx="24" cy="24" r="18" fill="none" stroke="rgba(22,4,10,0.12)" stroke-width="1.5"/>' +
-    '</svg>';
+  /* ===== PHOTOREALISTIC INGREDIENT THUMBS & LAYERED CUP COMPOSITOR ===== */
+  function renderIngThumb(src) {
+    return '<img class="ing-photo-thumb" src="' + escHtml(src) + '" alt="" width="56" height="56" loading="lazy" decoding="async">';
   }
 
-  function thumbCereal(c) {
-    if (c.none) {
-      return '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#F5F0EC" stroke="#D6C5CB" stroke-width="2" stroke-dasharray="4 3"/><path d="M16 32 32 16" stroke="#B59FA7" stroke-width="2.2" stroke-linecap="round"/></svg>';
-    }
-    return '<svg viewBox="0 0 48 48" aria-hidden="true">' +
-      '<circle cx="24" cy="24" r="18" fill="#FAF4EE" stroke="#E9DFE3" stroke-width="1.5"/>' +
-      '<ellipse cx="18" cy="22" rx="6" ry="4" transform="rotate(-18 18 22)" fill="' + c.c1 + '"/>' +
-      '<ellipse cx="29" cy="20" rx="6.5" ry="4" transform="rotate(20 29 20)" fill="' + c.c2 + '"/>' +
-      '<ellipse cx="23" cy="29" rx="7" ry="4.2" transform="rotate(-6 23 29)" fill="' + c.c1 + '"/>' +
-      '<ellipse cx="31" cy="28" rx="5" ry="3.4" transform="rotate(14 31 28)" fill="' + c.c2 + '"/>' +
-      '<circle cx="16" cy="29" r="3" fill="' + c.c2 + '"/>' +
-      '<circle cx="23" cy="17" r="2.6" fill="' + c.c1 + '"/>' +
-    '</svg>';
-  }
+  function createCupStage(cupCanvas) {
+    cupCanvas.innerHTML =
+      '<div class="cup-stage-real">' +
+        '<img class="cup-layer cup-base-photo" src="' + escHtml(PHOTOS.cups['14oz']) + '" alt="Vaso de yogurt blanco Yougurt Venezuela 14 oz armándose en vivo" width="600" height="760">' +
+        '<div class="cup-layer cup-melado-slot" aria-hidden="true"></div>' +
+        '<div class="cup-layer cup-cereal-slot" aria-hidden="true"></div>' +
+        '<div class="cup-layer cup-plastic-sheen" aria-hidden="true"></div>' +
+        '<img class="cup-layer cup-sticker-front" src="' + escHtml(PHOTOS.stickers['14oz']) + '" alt="" width="600" height="760" aria-hidden="true">' +
+        '<div class="cup-layer cup-fruits-crown" aria-hidden="true"></div>' +
+        '<div class="cup-layer cup-toppings-crown" aria-hidden="true"></div>' +
+      '</div>';
 
-  function thumbFruit(f) {
-    switch (f.type) {
-      case 'strawberry':
-        return '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40C15 36 10 25 12 17c1.5-5 6-7 12-7s10.5 2 12 7c2 8-3 19-12 23Z" fill="#DC2626"/><path d="M24 35c-5-3-8-10-7-15 1-3 3.5-4.5 7-4.5s6 1.5 7 4.5c1 5-2 12-7 15Z" fill="#FCA5A5" opacity="0.65"/><path d="M18 12c2-3 4-4 6-2 2-2 4-1 6 2-3 1-5 1-6 3-1-2-3-2-6-3Z" fill="#15803D"/><circle cx="18" cy="24" r="1.1" fill="#FEF08A"/><circle cx="30" cy="24" r="1.1" fill="#FEF08A"/><circle cx="24" cy="31" r="1.1" fill="#FEF08A"/></svg>';
-      case 'kiwi':
-        return '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="#65A30D"/><circle cx="24" cy="24" r="15.5" fill="#84CC16"/><ellipse cx="24" cy="24" rx="5.5" ry="6.5" fill="#ECFCCB"/><g fill="#1A2E05"><circle cx="24" cy="14" r="1.4"/><circle cx="31" cy="17" r="1.4"/><circle cx="34" cy="24" r="1.4"/><circle cx="31" cy="31" r="1.4"/><circle cx="24" cy="34" r="1.4"/><circle cx="17" cy="31" r="1.4"/><circle cx="14" cy="24" r="1.4"/><circle cx="17" cy="17" r="1.4"/></g></svg>';
-      case 'peach':
-        return '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 29c0-11 7-18 18-17 4 .4 7 4 6 9-1 9-8 16-18 16-4 0-6-3.5-6-8Z" fill="#FB923C"/><path d="M16 28c0-7 5-12 13-11.5 1 6-3 13-10 14-2 0-3-1-3-2.5Z" fill="#FDE68A" opacity="0.8"/><path d="M12 29c1 5 4 8 8 8 8 0 15-6 16-15" fill="none" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round"/></svg>';
-      case 'grape':
-        return '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="19" cy="19" r="6.5" fill="#7E22CE"/><circle cx="29" cy="19" r="6.5" fill="#6B21A8"/><circle cx="24" cy="27" r="6.5" fill="#9333EA"/><circle cx="17" cy="28" r="5.5" fill="#6B21A8"/><circle cx="31" cy="28" r="5.5" fill="#7E22CE"/><circle cx="24" cy="34" r="5.5" fill="#581C87"/><circle cx="17" cy="17" r="2" fill="#E9D5FF" opacity="0.65"/><circle cx="27" cy="17" r="2" fill="#E9D5FF" opacity="0.55"/><path d="M24 12V8" stroke="#15803D" stroke-width="2.5" stroke-linecap="round"/></svg>';
-      case 'pineapple':
-        return '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 31 24 10l12 21c-4 5-20 5-24 0Z" fill="#FACC15" stroke="#CA8A04" stroke-width="1.8"/><path d="M18 29 24 16l6 13" fill="none" stroke="#FEF9C3" stroke-width="2" stroke-linecap="round"/></svg>';
-      case 'appleGreen':
-      case 'appleYellow':
-      case 'appleRed':
-        return '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 24c0-9 7-15 15-14 6 .7 10 5 10 12 0 10-8 17-16 17-5 0-9-5-9-15Z" fill="' + f.color + '"/><path d="M16 24c0-7 5-11 11-10.5 4 .4 6.5 3.5 6.5 8.5 0 7-5.5 12-11.5 12-3.5 0-6-3.5-6-10Z" fill="' + f.accent + '"/><circle cx="23" cy="24" r="1.5" fill="#451A03"/></svg>';
-      case 'banana':
-        return '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="22" r="11" fill="#FDE047" stroke="#EAB308" stroke-width="1.6"/><circle cx="20" cy="22" r="8.5" fill="#FEF9C3"/><circle cx="29" cy="28" r="10.5" fill="#FDE047" stroke="#EAB308" stroke-width="1.6"/><circle cx="29" cy="28" r="8" fill="#FEF9C3"/><circle cx="29" cy="28" r="1.2" fill="#CA8A04" opacity="0.5"/></svg>';
-      default:
-        return '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="' + f.color + '"/></svg>';
-    }
-  }
+    const basePhoto = cupCanvas.querySelector('.cup-base-photo');
+    const meladoSlot = cupCanvas.querySelector('.cup-melado-slot');
+    const cerealSlot = cupCanvas.querySelector('.cup-cereal-slot');
+    const sheenSlot = cupCanvas.querySelector('.cup-plastic-sheen');
+    const stickerFront = cupCanvas.querySelector('.cup-sticker-front');
+    const fruitsCrown = cupCanvas.querySelector('.cup-fruits-crown');
+    const toppingsCrown = cupCanvas.querySelector('.cup-toppings-crown');
 
-  function thumbTopping(t) {
-    switch (t.type) {
-      case 'blueberry':
-        return '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="19" cy="21" r="8" fill="#312E81"/><circle cx="30" cy="23" r="8" fill="#1E1B4B"/><circle cx="23" cy="31" r="8" fill="#3730A3"/><circle cx="17" cy="18" r="2.2" fill="#A5B4FC" opacity="0.65"/><circle cx="28" cy="20" r="2.2" fill="#A5B4FC" opacity="0.55"/></svg>';
-      case 'walnut':
-        return '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 24c0-8 5-13 11-13s11 5 11 13-5 13-11 13-11-5-11-13Z" fill="#92400E"/><path d="M24 13v22M17 19c3 1 5 3 7 3s4-2 7-3M17 29c3-1 5-3 7-3s4 2 7 3" stroke="#FDE68A" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.65"/></svg>';
-      case 'almond':
-        return '<svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="20" cy="23" rx="7" ry="12" transform="rotate(-24 20 23)" fill="#F3DEC2" stroke="#92400E" stroke-width="2"/><ellipse cx="29" cy="26" rx="6.5" ry="11" transform="rotate(20 29 26)" fill="#FAF0E1" stroke="#78350F" stroke-width="2"/></svg>';
-      case 'chocoDark':
-        return '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 33c0-8 5-14 10-20 5 6 10 12 10 20 0 4-4 6-10 6s-10-2-10-6Z" fill="#3E1F14"/><path d="M19 31c0-4 2.5-8 5-11" stroke="#8D5B4C" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
-      case 'chocoWhite':
-        return '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 33c0-8 5-14 10-20 5 6 10 12 10 20 0 4-4 6-10 6s-10-2-10-6Z" fill="#F7EFE0" stroke="#D6C4A5" stroke-width="1.8"/><path d="M19 31c0-4 2.5-8 5-11" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
-      case 'prune':
-        return '<svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="20" cy="25" rx="9" ry="12" transform="rotate(-14 20 25)" fill="#3B0D22"/><ellipse cx="30" cy="24" rx="8" ry="11" transform="rotate(18 30 24)" fill="#521431"/><path d="M17 19c2 3 2 7 0 11" stroke="#9D4D6B" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
-      case 'pistachio':
-        return '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="#6E8F2C"/><path d="M14 24c3-7 13-9 19-3 3 3 2 9-3 11-6 2-14 0-16-8Z" fill="#8FB339" opacity="0.65"/><ellipse cx="19" cy="17" rx="5.5" ry="3" transform="rotate(-24 19 17)" fill="#DDF7C6" opacity="0.7"/></svg>';
-      default:
-        return '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="' + t.color + '"/></svg>';
-    }
-  }
+    const prev = { sizeId: null, melado: null, cereal: null, fruitsKey: null, toppingsKey: null };
 
-  /* ===== ANIMATED LAYERED PARFAIT SVG OVERLAY ON BLANK YOGURT CUP PHOTO ===== */
-  /* Glass coordinates inside 300x400 viewBox matching parfait_blank.webp exactly:
-     Glass inner left=84, right=216, topRim=116, bottomYogurt=320 */
-  function buildParfaitOverlaySVG(state) {
-    const meladoObj = MELADOS.find(function (m) { return m.name === state.melado; }) || MELADOS[0];
-    const cerealObj = CEREALS.find(function (c) { return c.name === state.cereal; }) || CEREALS[0];
+    function update(state) {
+      const geom = CUP_GEOMETRY[state.sizeId] || CUP_GEOMETRY['14oz'];
+      const sizeChanged = prev.sizeId !== state.sizeId;
 
-    let layers = '';
-
-    /* Clip path to exact interior of glass cup */
-    layers += '<defs>' +
-      '<clipPath id="cupInnerClip">' +
-        '<path d="M84,116 L216,116 L211,318 Q150,332 89,318 Z"/>' +
-      '</clipPath>' +
-    '</defs>';
-
-    /* 1. MELADO LAYER (Pours down from rim & pools along inner glass walls) */
-    if (!meladoObj.none) {
-      layers += '<g class="anim-syrup" clip-path="url(#cupInnerClip)">' +
-        '<path d="M82,116 Q114,132 150,126 Q186,120 218,116 L218,148 ' +
-          'C206,154 202,188 194,188 C186,188 184,148 172,150 ' +
-          'C160,152 158,205 148,205 C138,205 137,154 124,154 ' +
-          'C112,154 110,178 102,178 C94,178 92,150 82,148 Z" ' +
-          'fill="' + meladoObj.color + '" opacity="0.88"/>' +
-        '<path d="M86,294 Q150,308 214,294 L214,324 Q150,334 86,324 Z" fill="' + meladoObj.color + '" opacity="0.72"/>' +
-        '<ellipse cx="118" cy="134" rx="14" ry="4" fill="' + meladoObj.shine + '" opacity="0.45"/>' +
-        '<ellipse cx="182" cy="136" rx="12" ry="3.5" fill="' + meladoObj.shine + '" opacity="0.40"/>' +
-      '</g>';
-    }
-
-    /* 2. CEREAL O CENTRO LAYER (Crunchy heart layer right in the middle of the cup) */
-    if (!cerealObj.none) {
-      let grains = '';
-      const xs = [94, 108, 122, 136, 150, 164, 178, 192, 205];
-      xs.forEach(function (x, i) {
-        const y1 = 216 + (i % 3) * 7;
-        const y2 = 232 + ((i + 1) % 3) * 6;
-        grains += '<ellipse cx="' + x + '" cy="' + y1 + '" rx="9" ry="5" transform="rotate(' + ((i * 23) % 40 - 20) + ' ' + x + ' ' + y1 + ')" fill="' + (i % 2 === 0 ? cerealObj.c1 : cerealObj.c2) + '"/>';
-        grains += '<ellipse cx="' + (x - 3) + '" cy="' + y2 + '" rx="8" ry="4.6" transform="rotate(' + ((i * 19) % 36 - 18) + ' ' + (x - 3) + ' ' + y2 + ')" fill="' + (i % 2 === 1 ? cerealObj.c1 : cerealObj.c2) + '"/>';
-      });
-      layers += '<g class="anim-cereal" clip-path="url(#cupInnerClip)">' +
-        '<rect x="82" y="210" width="136" height="36" fill="' + cerealObj.c1 + '" opacity="0.28"/>' +
-        grains +
-      '</g>';
-    }
-
-    /* 3. FRUTAS LAYER (Fresh sliced fruit pieces pressed against glass layers + peeking on rim) */
-    if (state.fruits.length > 0) {
-      const slots = [
-        { x: 106, y: 176, s: 0.92, r: -14 },
-        { x: 150, y: 184, s: 0.96, r: 8 },
-        { x: 192, y: 174, s: 0.92, r: 16 },
-        { x: 112, y: 274, s: 0.94, r: 12 },
-        { x: 154, y: 280, s: 0.96, r: -10 },
-        { x: 192, y: 272, s: 0.90, r: -16 }
-      ];
-      const topSlots = [
-        { x: 116, y: 118, s: 0.88, r: -18 },
-        { x: 150, y: 110, s: 0.95, r: 4 },
-        { x: 184, y: 118, s: 0.88, r: 20 }
-      ];
-
-      let innerFruits = '';
-      slots.forEach(function (sl, idx) {
-        const fname = state.fruits[idx % state.fruits.length];
-        const fObj = FRUITS.find(function (x) { return x.name === fname; });
-        if (!fObj) return;
-        innerFruits += '<g transform="translate(' + (sl.x - 24 * sl.s) + ',' + (sl.y - 24 * sl.s) + ') rotate(' + sl.r + ' ' + (24 * sl.s) + ' ' + (24 * sl.s) + ') scale(' + sl.s + ')">' +
-          thumbFruit(fObj).replace(/<\/?svg[^>]*>/g, '') +
-        '</g>';
-      });
-
-      let rimFruits = '';
-      topSlots.forEach(function (sl, idx) {
-        const fname = state.fruits[idx % state.fruits.length];
-        const fObj = FRUITS.find(function (x) { return x.name === fname; });
-        if (!fObj) return;
-        rimFruits += '<g transform="translate(' + (sl.x - 24 * sl.s) + ',' + (sl.y - 24 * sl.s) + ') rotate(' + sl.r + ' ' + (24 * sl.s) + ' ' + (24 * sl.s) + ') scale(' + sl.s + ')">' +
-          thumbFruit(fObj).replace(/<\/?svg[^>]*>/g, '') +
-        '</g>';
-      });
-
-      layers += '<g class="anim-fruit" clip-path="url(#cupInnerClip)">' + innerFruits + '</g>';
-      layers += '<g class="anim-fruit">' + rimFruits + '</g>';
-    }
-
-    /* 4. TOPPING LAYER (Extras crown the top + Pistacho emerald drizzle!) */
-    if (state.toppings.length > 0) {
-      let topPieces = '';
-      const hasPistacho = state.toppings.indexOf('Crema de pistacho') !== -1;
-
-      if (hasPistacho) {
-        topPieces += '<g class="anim-syrup">' +
-          '<path d="M96,120 Q124,104 150,114 Q176,104 204,120 ' +
-            'C208,136 202,162 195,162 C188,162 188,134 176,134 ' +
-            'C164,134 164,174 155,174 C146,174 146,134 132,134 ' +
-            'C118,134 116,158 109,158 C102,158 100,136 96,120 Z" ' +
-            'fill="#6E8F2C" opacity="0.94"/>' +
-          '<path d="M110,118 Q134,111 154,119" stroke="#C6E48B" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7"/>' +
-        '</g>';
+      if (sizeChanged) {
+        const szObj = getSizeObj(state.sizeId);
+        cupCanvas.dataset.scale = state.sizeId;
+        basePhoto.src = PHOTOS.cups[state.sizeId] || PHOTOS.cups['14oz'];
+        basePhoto.alt = 'Vaso de yogurt blanco Yougurt Venezuela ' + szObj.label + ' armándose en vivo';
+        stickerFront.src = PHOTOS.stickers[state.sizeId] || PHOTOS.stickers['14oz'];
+        meladoSlot.style.clipPath = geom.meladoClip;
+        cerealSlot.style.clipPath = geom.cerealClip;
+        sheenSlot.style.clipPath = geom.sheenClip;
+        prev.sizeId = state.sizeId;
       }
 
-      const crownItems = state.toppings.filter(function (n) { return n !== 'Crema de pistacho'; });
-      const crownCoords = [
-        { x: 126, y: 102, s: 0.68, r: -12 },
-        { x: 152, y: 96, s: 0.72, r: 6 },
-        { x: 176, y: 104, s: 0.68, r: 15 },
-        { x: 140, y: 112, s: 0.62, r: -8 },
-        { x: 164, y: 112, s: 0.62, r: 10 },
-        { x: 114, y: 110, s: 0.60, r: -20 }
-      ];
-      crownItems.forEach(function (name, idx) {
-        const tObj = getToppingObj(name);
-        if (!tObj) return;
-        const pos = crownCoords[idx % crownCoords.length];
-        topPieces += '<g class="anim-topping" transform="translate(' + (pos.x - 24 * pos.s) + ',' + (pos.y - 24 * pos.s) + ') rotate(' + pos.r + ' ' + (24 * pos.s) + ' ' + (24 * pos.s) + ') scale(' + pos.s + ')">' +
-          thumbTopping(tObj).replace(/<\/?svg[^>]*>/g, '') +
-        '</g>';
-      });
+      if (prev.melado !== state.melado) {
+        const mObj = MELADOS.find(function (m) { return m.name === state.melado; }) || MELADOS[0];
+        if (!mObj.none && mObj.layer) {
+          meladoSlot.style.backgroundImage = 'url("' + mObj.layer + '")';
+          meladoSlot.classList.add('is-visible');
+        } else {
+          meladoSlot.classList.remove('is-visible');
+        }
+        prev.melado = state.melado;
+      }
 
-      layers += topPieces;
+      if (prev.cereal !== state.cereal) {
+        const cObj = CEREALS.find(function (c) { return c.name === state.cereal; }) || CEREALS[0];
+        if (!cObj.none && cObj.layer) {
+          cerealSlot.style.backgroundImage = 'url("' + cObj.layer + '")';
+          cerealSlot.classList.add('is-visible');
+        } else {
+          cerealSlot.classList.remove('is-visible');
+        }
+        prev.cereal = state.cereal;
+      }
+
+      const rw = geom.rimRight - geom.rimLeft;
+      const fruitsKey = state.fruits.join('|');
+      if (sizeChanged || prev.fruitsKey !== fruitsKey) {
+        if (!state.fruits.length) {
+          fruitsCrown.replaceChildren();
+        } else {
+          const fruitSlots = [
+            { px: 0.27, dy: -3.6, w: 0.30, rot: -16, z: 1 },
+            { px: 0.65, dy: -3.8, w: 0.30, rot: 16, z: 1 },
+            { px: 0.17, dy: -0.6, w: 0.31, rot: -22, z: 2 },
+            { px: 0.50, dy: -1.6, w: 0.33, rot: 5, z: 3 },
+            { px: 0.81, dy: -0.4, w: 0.31, rot: 20, z: 2 }
+          ];
+          fruitsCrown.innerHTML = fruitSlots.map(function (sl, idx) {
+            const fname = state.fruits[idx % state.fruits.length];
+            const fObj = FRUITS.find(function (f) { return f.name === fname; });
+            if (!fObj || !fObj.sprite) return '';
+            const leftPct = (geom.rimLeft + rw * sl.px).toFixed(2);
+            const topPct = (geom.rimY + sl.dy).toFixed(2);
+            const widthPct = (rw * sl.w).toFixed(2);
+            return '<img class="cup-fruit-piece cup-piece-enter" src="' + escHtml(fObj.sprite) + '" alt="" style="left:' + leftPct + '%;top:' + topPct + '%;width:' + widthPct + '%;z-index:' + sl.z + ';--rot:' + sl.rot + 'deg;transform:translate(-50%,-50%) rotate(' + sl.rot + 'deg);">';
+          }).join('');
+        }
+        prev.fruitsKey = fruitsKey;
+      }
+
+      const toppingsKey = state.toppings.join('|');
+      if (sizeChanged || prev.toppingsKey !== toppingsKey) {
+        if (!state.toppings.length) {
+          toppingsCrown.replaceChildren();
+        } else {
+          let html = '';
+          if (state.toppings.indexOf('Crema de pistacho') !== -1) {
+            html += '<img class="cup-pistacho-ribbon cup-piece-enter" src="' + escHtml(PHOTOS.toppings.crema_pistacho.sprite) + '" alt="" style="left:50%;top:' + (geom.rimY + 1.0).toFixed(2) + '%;width:' + (rw * 0.94).toFixed(2) + '%;--rot:0deg;transform:translate(-50%,-50%);">';
+          }
+          const extras = state.toppings.filter(function (n) { return n !== 'Crema de pistacho'; });
+          if (extras.length) {
+            const topSlots = [
+              { px: 0.36, dy: -5.2, w: 0.22, rot: -14, z: 3 },
+              { px: 0.56, dy: -5.8, w: 0.23, rot: 8, z: 4 },
+              { px: 0.72, dy: -4.2, w: 0.21, rot: 18, z: 3 },
+              { px: 0.24, dy: -3.2, w: 0.20, rot: -20, z: 3 },
+              { px: 0.46, dy: -2.4, w: 0.21, rot: -6, z: 4 },
+              { px: 0.68, dy: -1.8, w: 0.20, rot: 12, z: 4 }
+            ];
+            const pieceCount = Math.min(6, Math.max(3, extras.length * 2));
+            for (let idx = 0; idx < pieceCount; idx++) {
+              const tname = extras[idx % extras.length];
+              const tObj = getToppingObj(tname);
+              const sl = topSlots[idx];
+              if (!tObj || !tObj.sprite) continue;
+              const leftPct = (geom.rimLeft + rw * sl.px).toFixed(2);
+              const topPct = (geom.rimY + sl.dy).toFixed(2);
+              const widthPct = (rw * sl.w).toFixed(2);
+              html += '<img class="cup-topping-piece cup-piece-enter" src="' + escHtml(tObj.sprite) + '" alt="" style="left:' + leftPct + '%;top:' + topPct + '%;width:' + widthPct + '%;z-index:' + sl.z + ';--rot:' + sl.rot + 'deg;transform:translate(-50%,-50%) rotate(' + sl.rot + 'deg);">';
+            }
+          }
+          toppingsCrown.innerHTML = html;
+        }
+        prev.toppingsKey = toppingsKey;
+      }
     }
 
-    return '<svg class="cup-overlay-svg" viewBox="0 0 300 400" aria-hidden="true">' + layers + '</svg>';
+    return { update: update };
   }
+
 
   /* ===== SHARED CART PERSISTENCE + INPUT/QTY SANITIZATION ===== */
   function escHtml(str) {
@@ -471,11 +474,6 @@
 
   /* ===== SHARED SHELL: HEADER SCROLL, MOBILE NAV, CART DRAWER & LEGAL MODALS ===== */
   function initSharedShell() {
-    document.querySelectorAll('img[data-photo]').forEach(function (img) {
-      const src = PHOTOS[img.dataset.photo];
-      if (src) img.setAttribute('src', src);
-    });
-
     const siteHeader = document.getElementById('siteHeader');
     if (siteHeader && !siteHeader.classList.contains('header-light')) {
       const onScroll = function () { siteHeader.classList.toggle('scrolled', window.scrollY > 40); };
@@ -496,24 +494,12 @@
           menuToggle.setAttribute('aria-expanded', 'false');
         });
       });
-      const mqDesktop = window.matchMedia('(min-width: 961px)');
-      const closeOnDesktop = function (e) {
-        if (e.matches) {
+      window.matchMedia('(min-width: 961px)').addEventListener('change', function (mq) {
+        if (mq.matches) {
           mobileNavPanel.classList.remove('open');
           menuToggle.setAttribute('aria-expanded', 'false');
         }
-      };
-      if (mqDesktop.addEventListener) mqDesktop.addEventListener('change', closeOnDesktop);
-    }
-
-    const heroEl = document.getElementById('inicio');
-    if (heroEl && 'IntersectionObserver' in window) {
-      const heroObs = new IntersectionObserver(function (entries) {
-        const bar = document.getElementById('mobileStickyBar');
-        if (!bar) return;
-        bar.classList.toggle('sticky-visible', !entries[0].isIntersecting);
-      }, { threshold: 0.08 });
-      heroObs.observe(heroEl);
+      });
     }
 
     /* Magnetic Buttons (Desktop) */
@@ -572,7 +558,7 @@
             '</button>' +
           '</div>' +
         '</dialog>' +
-        '<dialog class="legal-modal" id="legalModal" aria-labelledby="legalTitle">' +
+        '<dialog class="legal-modal" id="legalModal" closedby="any" aria-labelledby="legalTitle">' +
           '<div class="modal-head"><h3 id="legalTitle">Aviso Legal</h3><button type="button" class="modal-close" id="legalClose" aria-label="Cerrar">×</button></div>' +
           '<div class="modal-scroll" id="legalBody" style="font-size:14px; color:var(--ink-2); line-height:1.65;"></div>' +
         '</dialog>' +
@@ -587,7 +573,9 @@
     if (navCartBtn) navCartBtn.addEventListener('click', openCart);
     floatingCartPill.addEventListener('click', openCart);
     document.getElementById('cartClose').addEventListener('click', function () { cartModal.close(); });
-    cartModal.addEventListener('click', function (e) { if (e.target === cartModal) cartModal.close(); });
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      cartModal.addEventListener('click', function (e) { if (e.target === cartModal) cartModal.close(); });
+    }
 
     const cartItemsList = document.getElementById('cartItemsList');
     cartItemsList.addEventListener('click', function (e) {
@@ -703,7 +691,9 @@
       });
     });
     document.getElementById('legalClose').addEventListener('click', function () { legalModal.close(); });
-    legalModal.addEventListener('click', function (e) { if (e.target === legalModal) legalModal.close(); });
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      legalModal.addEventListener('click', function (e) { if (e.target === legalModal) legalModal.close(); });
+    }
   }
 
   function updateCartUI() {
@@ -861,7 +851,7 @@
 
         return '<article class="combo-card">' +
           '<div class="combo-media">' + badgeHtml +
-            '<img src="' + c.img + '" alt="' + c.name + ' — Yougurt Venezuela" width="960" height="720" loading="lazy">' +
+            '<img src="' + c.img + '" alt="' + c.name + ' — Yougurt Venezuela" width="800" height="600" loading="lazy">' +
           '</div>' +
           '<div class="combo-body">' +
             '<div class="combo-top">' +
@@ -973,6 +963,48 @@
     const fruitRulePill = document.getElementById('fruitRulePill');
     const toppingRulePill = document.getElementById('toppingRulePill');
 
+    const cupStage = createCupStage(cupCanvas);
+
+    sizeSwitchEl.innerHTML = SIZES.map(function (s) {
+      return '<button type="button" data-bsize="' + escHtml(s.id) + '">' + escHtml(s.label) + ' · ' + escHtml(fmtUsd(s.price)) + '</button>';
+    }).join('');
+
+    meladoGrid.innerHTML = MELADOS.map(function (m) {
+      return '<button type="button" class="ing-tile" data-bmelado="' + escHtml(m.name) + '">' +
+        '<span class="ing-tile-check">✓</span>' +
+        '<span class="ing-thumb">' + renderIngThumb(m.thumb) + '</span>' +
+        '<span class="ing-name">' + escHtml(m.name) + '</span>' +
+        '<span class="ing-price-tag inc">' + (m.none ? 'Opcional' : 'Incluido') + '</span>' +
+      '</button>';
+    }).join('');
+
+    cerealGrid.innerHTML = CEREALS.map(function (c) {
+      return '<button type="button" class="ing-tile" data-bcereal="' + escHtml(c.name) + '">' +
+        '<span class="ing-tile-check">✓</span>' +
+        '<span class="ing-thumb">' + renderIngThumb(c.thumb) + '</span>' +
+        '<span class="ing-name">' + escHtml(c.name) + '</span>' +
+        '<span class="ing-price-tag inc">' + (c.none ? 'Opcional' : 'Incluido') + '</span>' +
+      '</button>';
+    }).join('');
+
+    fruitsGrid.innerHTML = FRUITS.map(function (f) {
+      return '<button type="button" class="ing-tile" data-bfruit="' + escHtml(f.name) + '">' +
+        '<span class="ing-tile-check">✓</span>' +
+        '<span class="ing-thumb">' + renderIngThumb(f.thumb) + '</span>' +
+        '<span class="ing-name">' + escHtml(f.name) + '</span>' +
+        '<span class="ing-price-tag inc">' + (f.noAlone ? 'Combinada' : 'Incluida') + '</span>' +
+      '</button>';
+    }).join('');
+
+    toppingsGrid.innerHTML = TOPPINGS.map(function (t) {
+      return '<button type="button" class="ing-tile" data-btopping="' + escHtml(t.name) + '">' +
+        '<span class="ing-tile-check">✓</span>' +
+        '<span class="ing-thumb">' + renderIngThumb(t.thumb) + '</span>' +
+        '<span class="ing-name">' + escHtml(t.name) + '</span>' +
+        '<span class="ing-price-tag nums">+' + escHtml(fmtUsd(t.price)) + '</span>' +
+      '</button>';
+    }).join('');
+
     function renderBuilder() {
       const sz = getSizeObj(state.sizeId);
       const topCost = calcToppingsPrice(state.toppings);
@@ -981,12 +1013,9 @@
       const fCount = state.fruits.length;
       const isGrapeAlone = fCount === 1 && state.fruits[0] === 'Uva';
 
-      /* 1. Animated Cup Canvas (Blank yogurt base + animated layers in exact order) */
-      cupCanvas.dataset.scale = state.sizeId;
+      /* 1. Photorealistic Cup Compositor (real 10/14/24oz cups + melado bottom + cereal center + fruits/toppings) */
       stageSizePill.textContent = sz.label + ' · ' + fmtUsd(sz.price);
-      cupCanvas.innerHTML =
-        '<img class="cup-base-img" src="' + PHOTOS.blankCup + '" alt="Vaso de yogurt blanco Yougurt Venezuela armándose en vivo" width="720" height="960">' +
-        buildParfaitOverlaySVG(state);
+      cupStage.update(state);
 
       /* Legend chips under cup */
       const chips = [];
@@ -995,64 +1024,41 @@
       state.fruits.forEach(function (f) { chips.push(f); });
       state.toppings.forEach(function (t) { chips.push(t); });
       stageLegend.innerHTML = chips.length
-        ? chips.map(function (c) { return '<span class="legend-chip">' + c + '</span>'; }).join('')
+        ? chips.map(function (c) { return '<span class="legend-chip">' + escHtml(c) + '</span>'; }).join('')
         : '<span class="legend-chip">Solo yogurt blanco · empieza eligiendo tus ingredientes</span>';
 
-      /* 2. Unified Size Pill Switch (identical to Predilectas — image_7.png) */
-      sizeSwitchEl.innerHTML = SIZES.map(function (s) {
-        return '<button type="button" class="' + (s.id === state.sizeId ? 'active' : '') + '" data-bsize="' + s.id + '">' + s.label + ' · ' + fmtUsd(s.price) + '</button>';
-      }).join('');
+      /* 2. Unified Size Pill Switch */
+      sizeSwitchEl.querySelectorAll('[data-bsize]').forEach(function (btn) {
+        btn.classList.toggle('active', btn.dataset.bsize === state.sizeId);
+      });
 
-      /* 3. Melado Grid (ONLY fixed flavors — seasonal hidden) */
-      meladoGrid.innerHTML = MELADOS.map(function (m) {
-        const picked = state.melado === m.name;
-        return '<button type="button" class="ing-tile' + (picked ? ' picked' : '') + '" data-bmelado="' + m.name + '">' +
-          '<span class="ing-tile-check">✓</span>' +
-          '<span class="ing-thumb">' + thumbMelado(m) + '</span>' +
-          '<span class="ing-name">' + m.name + '</span>' +
-          '<span class="ing-price-tag inc">' + (m.none ? 'Opcional' : 'Incluido') + '</span>' +
-        '</button>';
-      }).join('');
+      /* 3. Melado Grid active states */
+      meladoGrid.querySelectorAll('[data-bmelado]').forEach(function (btn) {
+        btn.classList.toggle('picked', btn.dataset.bmelado === state.melado);
+      });
 
-      /* 4. Cereal o centro Grid */
-      cerealGrid.innerHTML = CEREALS.map(function (c) {
-        const picked = state.cereal === c.name;
-        return '<button type="button" class="ing-tile' + (picked ? ' picked' : '') + '" data-bcereal="' + c.name + '">' +
-          '<span class="ing-tile-check">✓</span>' +
-          '<span class="ing-thumb">' + thumbCereal(c) + '</span>' +
-          '<span class="ing-name">' + c.name + '</span>' +
-          '<span class="ing-price-tag inc">' + (c.none ? 'Opcional' : 'Incluido') + '</span>' +
-        '</button>';
-      }).join('');
+      /* 4. Cereal o centro Grid active states */
+      cerealGrid.querySelectorAll('[data-bcereal]').forEach(function (btn) {
+        btn.classList.toggle('picked', btn.dataset.bcereal === state.cereal);
+      });
 
-      /* 5. Fruits Grid (1–4 included · Grape CANNOT go alone!) */
+      /* 5. Fruits Grid active/disabled states (1–4 included · Grape CANNOT go alone!) */
       fruitRulePill.textContent = fCount + ' / 4 · ' + (isGrapeAlone ? 'Acompaña la uva' : (fCount >= 1 ? 'Listo' : 'Obligatorio'));
       fruitRulePill.className = 'step-rule-pill nums ' + (fCount >= 1 && !isGrapeAlone ? 'ok' : 'need');
 
-      fruitsGrid.innerHTML = FRUITS.map(function (f) {
-        const picked = state.fruits.indexOf(f.name) !== -1;
-        const dis = !picked && fCount >= 4;
-        return '<button type="button" class="ing-tile' + (picked ? ' picked' : '') + '" data-bfruit="' + f.name + '"' + (dis ? ' disabled' : '') + '>' +
-          '<span class="ing-tile-check">✓</span>' +
-          '<span class="ing-thumb">' + thumbFruit(f) + '</span>' +
-          '<span class="ing-name">' + f.name + '</span>' +
-          '<span class="ing-price-tag inc">' + (f.noAlone ? 'Combinada' : 'Incluida') + '</span>' +
-        '</button>';
-      }).join('');
+      fruitsGrid.querySelectorAll('[data-bfruit]').forEach(function (btn) {
+        const picked = state.fruits.indexOf(btn.dataset.bfruit) !== -1;
+        btn.classList.toggle('picked', picked);
+        btn.disabled = !picked && fCount >= 4;
+      });
 
-      /* 6. Topping Grid (Extras +$1 & Crema de pistacho +$2) */
+      /* 6. Topping Grid active states (Extras +$1 & Crema de pistacho +$2) */
       toppingRulePill.textContent = topCost > 0 ? '+' + fmtUsd(topCost) : 'Extras +$1 · Pistacho +$2';
       toppingRulePill.className = 'step-rule-pill nums' + (topCost > 0 ? ' ok' : '');
 
-      toppingsGrid.innerHTML = TOPPINGS.map(function (t) {
-        const picked = state.toppings.indexOf(t.name) !== -1;
-        return '<button type="button" class="ing-tile' + (picked ? ' picked' : '') + '" data-btopping="' + t.name + '">' +
-          '<span class="ing-tile-check">✓</span>' +
-          '<span class="ing-thumb">' + thumbTopping(t) + '</span>' +
-          '<span class="ing-name">' + t.name + '</span>' +
-          '<span class="ing-price-tag nums">+' + fmtUsd(t.price) + '</span>' +
-        '</button>';
-      }).join('');
+      toppingsGrid.querySelectorAll('[data-btopping]').forEach(function (btn) {
+        btn.classList.toggle('picked', state.toppings.indexOf(btn.dataset.btopping) !== -1);
+      });
 
       /* 7. Comanda Totals & Grape-Alone Validation */
       uvaWarn.classList.toggle('hidden', !isGrapeAlone);
