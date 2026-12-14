@@ -36,6 +36,15 @@
     cerealLayer: function (sizeId, slug) {
       return './assets/builder/layers/cereal_' + sizeId + '_' + slug + '.webp';
     },
+    fruitPiece: function (slug) {
+      return './assets/builder/fruits/piece_' + slug + '.webp';
+    },
+    fruitLayer: function (sizeId, slug) {
+      return './assets/builder/layers/fruit_' + sizeId + '_' + slug + '.webp';
+    },
+    toppingLayer: function (sizeId, slug) {
+      return './assets/builder/layers/topping_' + sizeId + '_' + slug + '.webp';
+    },
     melados: {
       sin_melado: { thumb: './assets/builder/melados/thumb_sin_melado.webp' },
       fresa: { thumb: './assets/builder/melados/thumb_fresa.webp' },
@@ -188,7 +197,7 @@
     { name: 'Sin cereal', slug: 'sin_cereal', thumb: PHOTOS.cereals.sin_cereal.thumb, none: true },
     { name: 'Granola', slug: 'granola', thumb: PHOTOS.cereals.granola.thumb },
     { name: 'Zucaritas', slug: 'zucaritas', thumb: PHOTOS.cereals.zucaritas.thumb },
-    { name: 'Chocozucaritas', slug: 'chocozucaritas', thumb: PHOTOS.cereals.chocozucaritas.thumb },
+    { name: 'Chocozucaritas', slug: 'chocozucaritas', thumb: PHOTOS.cereals.chocozucaritas.thumb, hasLayer: false },
     { name: 'Cornflakes', slug: 'cornflakes', thumb: PHOTOS.cereals.cornflakes.thumb }
   ];
 
@@ -212,7 +221,7 @@
     { name: 'Chocolate', slug: 'chocolate', price: 1, kind: 'extra', thumb: PHOTOS.toppings.chocolate.thumb },
     { name: 'Chocolate blanco', slug: 'chocolate_blanco', price: 1, kind: 'extra', thumb: PHOTOS.toppings.chocolate_blanco.thumb },
     { name: 'Ciruelas pasas', slug: 'ciruelas_pasas', price: 1, kind: 'extra', thumb: PHOTOS.toppings.ciruelas_pasas.thumb },
-    { name: 'Crema de pistacho', slug: 'crema_pistacho', price: 2, kind: 'premium', thumb: PHOTOS.toppings.crema_pistacho.thumb }
+    { name: 'Crema de pistacho', slug: 'crema_pistacho', price: 2, kind: 'premium', thumb: PHOTOS.toppings.crema_pistacho.thumb, hasLayer: false }
   ];
 
   /* Signature Combinations — ONLY "Más vendido" & "Edición Limitada" carry redesigned badges; NO seasonal jams */
@@ -308,14 +317,16 @@
         '<img class="cup-layer cup-real-melado" src="' + TRANSPARENT_PX + '" alt="" width="600" height="760" aria-hidden="true">' +
         '<img class="cup-layer cup-real-cereal" src="' + TRANSPARENT_PX + '" alt="" width="600" height="760" aria-hidden="true">' +
         '<img class="cup-layer cup-sticker-front" src="' + escHtml(PHOTOS.stickers['14oz']) + '" alt="" width="600" height="760" aria-hidden="true">' +
+        '<div class="cup-fruit-crown" aria-hidden="true"></div>' +
+        '<div class="cup-toppings-layer" aria-hidden="true"></div>' +
         '<div class="cup-finished-wrap">' +
           '<img class="cup-finished-img buf-a" src="' + TRANSPARENT_PX + '" alt="" width="600" height="760">' +
           '<img class="cup-finished-img buf-b" src="' + TRANSPARENT_PX + '" alt="" width="600" height="760">' +
           '<div class="cup-finished-scrim" aria-hidden="true"></div>' +
         '</div>' +
         '<div class="cup-stage-meta">' +
-          '<span class="cup-mode-badge">Vaso en blanco · elige tu melado</span>' +
-          '<button type="button" class="cup-view-toggle hidden">Ver capas</button>' +
+          '<span class="cup-mode-badge">Vaso en blanco · elige tus ingredientes</span>' +
+          '<button type="button" class="cup-view-toggle hidden">Ver foto real similar</button>' +
         '</div>' +
       '</div>';
 
@@ -323,17 +334,26 @@
     const meladoEl = cupCanvas.querySelector('.cup-real-melado');
     const cerealEl = cupCanvas.querySelector('.cup-real-cereal');
     const stickerFront = cupCanvas.querySelector('.cup-sticker-front');
+    const crownEl = cupCanvas.querySelector('.cup-fruit-crown');
+    const toppingsEl = cupCanvas.querySelector('.cup-toppings-layer');
     const finishedWrap = cupCanvas.querySelector('.cup-finished-wrap');
     const bufA = cupCanvas.querySelector('.buf-a');
     const bufB = cupCanvas.querySelector('.buf-b');
     const modeBadge = cupCanvas.querySelector('.cup-mode-badge');
     const toggleBtn = cupCanvas.querySelector('.cup-view-toggle');
 
-    const prev = { sizeId: null, melado: null, cereal: null, finishKey: '' };
+    const CUP_METRICS = {
+      '10oz': { cx: 50.0, rimY: 40.1, cw: 53.8 },
+      '14oz': { cx: 50.0, rimY: 38.2, cw: 63.0 },
+      '24oz': { cx: 51.2, rimY: 35.5, cw: 73.0 }
+    };
+    const TOPPING_ORDER = ['nueces', 'almendras', 'chocolate', 'chocolate_blanco', 'ciruelas_pasas', 'arandanos'];
+
+    const prev = { sizeId: null, melado: null, cereal: null, fruitsKey: '', toppingsKey: '' };
     let activeBuf = 'a';
     let shownSrc = '';
     let loadSeq = 0;
-    let forceLayersView = false;
+    let showRealPhoto = false;
     let lastState = null;
 
     function showFinishedSrc(src, altText) {
@@ -369,15 +389,98 @@
       }
     }
 
+    function renderFruitCrown(state) {
+      const m = CUP_METRICS[state.sizeId] || CUP_METRICS['14oz'];
+      const selected = state.fruits
+        .map(function (name) { return FRUITS.find(function (f) { return f.name === name; }); })
+        .filter(Boolean);
+
+      if (selected.length === 0) {
+        crownEl.replaceChildren();
+        return;
+      }
+
+      if (selected.length === 1) {
+        const img = document.createElement('img');
+        img.className = 'cup-layer cup-fruit-single is-visible';
+        img.src = PHOTOS.fruitLayer(state.sizeId, selected[0].slug);
+        img.alt = '';
+        img.width = 600;
+        img.height = 760;
+        crownEl.replaceChildren(img);
+        return;
+      }
+
+      const slots = selected.length === 2
+        ? [
+            { dx: -0.21 * m.cw, dy: 0.6, w: 0.56 * m.cw, rot: -10, z: 1 },
+            { dx: +0.21 * m.cw, dy: 0.6, w: 0.56 * m.cw, rot: 10, z: 2 }
+          ]
+        : selected.length === 3
+        ? [
+            { dx: 0, dy: -6.0, w: 0.54 * m.cw, rot: 0, z: 1 },
+            { dx: -0.24 * m.cw, dy: 1.0, w: 0.50 * m.cw, rot: -12, z: 2 },
+            { dx: +0.24 * m.cw, dy: 1.0, w: 0.50 * m.cw, rot: 12, z: 3 }
+          ]
+        : [
+            { dx: 0, dy: -6.6, w: 0.50 * m.cw, rot: -3, z: 1 },
+            { dx: -0.27 * m.cw, dy: 1.0, w: 0.46 * m.cw, rot: -14, z: 2 },
+            { dx: +0.27 * m.cw, dy: 1.0, w: 0.46 * m.cw, rot: 14, z: 2 },
+            { dx: 0, dy: 2.0, w: 0.46 * m.cw, rot: 3, z: 3 }
+          ];
+
+      const nodes = selected.map(function (fObj, idx) {
+        const s = slots[idx] || slots[slots.length - 1];
+        const img = document.createElement('img');
+        img.className = 'cup-fruit-slot';
+        img.src = PHOTOS.fruitPiece(fObj.slug);
+        img.alt = '';
+        img.style.left = (m.cx + s.dx).toFixed(2) + '%';
+        img.style.bottom = (100 - (m.rimY + s.dy)).toFixed(2) + '%';
+        img.style.width = s.w.toFixed(2) + '%';
+        img.style.zIndex = String(s.z);
+        img.style.setProperty('--rot', s.rot + 'deg');
+        return img;
+      });
+      crownEl.replaceChildren.apply(crownEl, nodes);
+    }
+
+    function renderToppings(state) {
+      const chosen = state.toppings
+        .map(function (name) { return TOPPINGS.find(function (t) { return t.name === name; }); })
+        .filter(function (t) { return t && t.hasLayer !== false; })
+        .sort(function (a, b) {
+          return TOPPING_ORDER.indexOf(a.slug) - TOPPING_ORDER.indexOf(b.slug);
+        });
+
+      const nodes = chosen.map(function (tObj) {
+        const img = document.createElement('img');
+        img.className = 'cup-layer cup-topping-item is-visible';
+        img.src = PHOTOS.toppingLayer(state.sizeId, tObj.slug);
+        img.alt = '';
+        img.width = 600;
+        img.height = 760;
+        return img;
+      });
+      toppingsEl.replaceChildren.apply(toppingsEl, nodes);
+    }
+
     function updateMetaAndMode(state) {
       const hasFinish = state.fruits.length > 0 || state.toppings.length > 0;
       const szObj = getSizeObj(state.sizeId);
+      const pending = [];
+      if (state.cereal === 'Chocozucaritas') pending.push('Chocozucaritas');
+      if (state.toppings.indexOf('Crema de pistacho') !== -1) pending.push('Crema de pistacho');
+      const pendingMsg = pending.length === 1
+        ? ('Nota: ' + pending[0] + ' se incluye en tu pedido; aún no tenemos su foto individual en el archivo.')
+        : pending.length > 1
+        ? ('Nota: ' + pending.join(' y ') + ' se incluyen en tu pedido; aún no tenemos sus fotos individuales en el archivo.')
+        : '';
 
       if (!hasFinish) {
-        forceLayersView = false;
+        showRealPhoto = false;
         finishedWrap.classList.remove('is-active');
         toggleBtn.classList.add('hidden');
-        if (refNoteEl) refNoteEl.classList.add('hidden');
 
         if (state.cereal !== 'Sin cereal') {
           modeBadge.textContent = state.melado !== 'Sin melado'
@@ -388,38 +491,56 @@
         } else {
           modeBadge.textContent = 'Vaso ' + szObj.label + ' en blanco';
         }
+        if (refNoteEl) {
+          refNoteEl.textContent = pendingMsg;
+          refNoteEl.classList.toggle('hidden', !pendingMsg);
+        }
         return;
       }
 
       const match = findBestRealCup(state);
       toggleBtn.classList.remove('hidden');
 
-      if (forceLayersView) {
+      if (!showRealPhoto) {
         finishedWrap.classList.remove('is-active');
-        modeBadge.textContent = 'Vista de capas base';
-        toggleBtn.textContent = 'Ver vaso real';
-        if (refNoteEl) refNoteEl.classList.add('hidden');
+        modeBadge.textContent = szObj.label + ' · en vivo';
+        toggleBtn.textContent = 'Ver foto real similar';
+        if (refNoteEl) {
+          refNoteEl.textContent = pendingMsg;
+          refNoteEl.classList.toggle('hidden', !pendingMsg);
+        }
       } else {
         const descParts = [];
         if (match.cup.melado !== 'Sin melado') descParts.push(match.cup.melado);
         if (match.cup.cereal !== 'Sin cereal') descParts.push(match.cup.cereal);
         showFinishedSrc(match.cup.src, 'Parfait Yougurt real con ' + (descParts.join(' y ') || 'frutas frescas'));
         finishedWrap.classList.add('is-active');
-        modeBadge.textContent = '★ Foto real Yougurt';
-        toggleBtn.textContent = 'Ver capas';
+        modeBadge.textContent = '★ Foto real similar';
+        toggleBtn.textContent = 'Volver a tu vaso';
         if (refNoteEl) {
-          refNoteEl.textContent = 'Referencia real Yougurt: ' + (descParts.length ? descParts.join(' · ') : 'Yogurt natural') + ' (' + match.cup.fruits.slice(0, 3).join(', ') + ').';
+          const refText = 'Referencia real Yougurt: ' + (descParts.length ? descParts.join(' · ') : 'Yogurt natural') + ' (' + match.cup.fruits.slice(0, 3).join(', ') + ').';
+          refNoteEl.textContent = pendingMsg ? (refText + ' ' + pendingMsg) : refText;
           refNoteEl.classList.remove('hidden');
         }
       }
     }
 
     toggleBtn.addEventListener('click', function () {
-      forceLayersView = !forceLayersView;
+      showRealPhoto = !showRealPhoto;
       if (lastState) updateMetaAndMode(lastState);
     });
 
     function update(state) {
+      const fruitsKey = state.fruits.join('|');
+      const toppingsKey = state.toppings.join('|');
+      const anyChanged = prev.sizeId !== state.sizeId ||
+        prev.melado !== state.melado ||
+        prev.cereal !== state.cereal ||
+        prev.fruitsKey !== fruitsKey ||
+        prev.toppingsKey !== toppingsKey;
+
+      if (anyChanged) showRealPhoto = false;
+
       lastState = {
         sizeId: state.sizeId,
         melado: state.melado,
@@ -451,7 +572,7 @@
 
       if (sizeChanged || prev.cereal !== state.cereal) {
         const cObj = CEREALS.find(function (c) { return c.name === state.cereal; }) || CEREALS[0];
-        if (!cObj.none) {
+        if (!cObj.none && cObj.hasLayer !== false) {
           cerealEl.src = PHOTOS.cerealLayer(state.sizeId, cObj.slug);
           cerealEl.classList.add('is-visible');
         } else {
@@ -460,17 +581,21 @@
         prev.cereal = state.cereal;
       }
 
-      const finishKey = state.fruits.join('|') + '::' + state.toppings.join('|');
-      if (finishKey !== prev.finishKey) {
-        forceLayersView = false;
-        prev.finishKey = finishKey;
+      if (sizeChanged || fruitsKey !== prev.fruitsKey) {
+        renderFruitCrown(state);
+        prev.fruitsKey = fruitsKey;
+      }
+
+      if (sizeChanged || toppingsKey !== prev.toppingsKey) {
+        renderToppings(state);
+        prev.toppingsKey = toppingsKey;
       }
 
       updateMetaAndMode(lastState);
     }
 
     function resetViewMode() {
-      forceLayersView = false;
+      showRealPhoto = false;
     }
 
     return { update: update, resetViewMode: resetViewMode };

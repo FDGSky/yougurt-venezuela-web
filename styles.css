@@ -726,10 +726,56 @@ section[id] { scroll-margin-top: 96px; }
   z-index: 3; opacity: 0; transform: translateY(-10px) scale(0.985);
   transition: opacity 360ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.cup-real-cereal.is-visible { opacity: 1; transform: translateY(0) scale(1); }
-.cup-sticker-front { z-index: 4; }
+.cup-real-cereal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.cup-sticker-front {
+  z-index: 4;
+}
+.cup-fruit-crown {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.cup-fruit-single,
+.cup-topping-item {
+  opacity: 0;
+  animation: cupPiecePop 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.cup-fruit-slot {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  transform: translateX(-50%) rotate(var(--rot, 0deg));
+  filter: drop-shadow(0 5px 7px rgba(42, 10, 20, 0.24));
+  animation: cupPiecePop 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.cup-toppings-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+@keyframes cupPiecePop {
+  from { opacity: 0; transform: translateX(-50%) translateY(8px) scale(0.92) rotate(var(--rot, 0deg)); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1) rotate(var(--rot, 0deg)); }
+}
+.cup-fruit-single,
+.cup-topping-item {
+  animation-name: cupOverlayPop;
+}
+@keyframes cupOverlayPop {
+  from { opacity: 0; transform: translateY(6px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
 .cup-finished-wrap {
-  position: absolute; inset: 0; z-index: 5; opacity: 0; transform: scale(1.035);
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  opacity: 0;
+  transform: scale(1.035);
   transition: opacity 440ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none; background: var(--cup-bg);
 }
@@ -745,21 +791,47 @@ section[id] { scroll-margin-top: 96px; }
   pointer-events: none; z-index: 2;
 }
 .cup-stage-meta {
-  position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 6;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none;
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
 }
 .cup-mode-badge {
-  display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: var(--r-pill);
-  font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
-  background: rgba(22, 4, 10, 0.78); color: var(--cream);
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  min-height: 32px;
+  border-radius: var(--r-pill);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  background: rgba(22, 4, 10, 0.78);
+  color: var(--cream);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 .cup-view-toggle {
   pointer-events: auto;
   border: 1px solid rgba(255, 244, 232, 0.36);
-  background: rgba(22, 4, 10, 0.82); color: var(--white);
-  font-size: 11px; font-weight: 700; padding: 6px 11px; min-height: 36px; border-radius: var(--r-pill);
-  cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  background: rgba(22, 4, 10, 0.82);
+  color: var(--white);
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 5px 10px;
+  min-height: 36px;
+  white-space: nowrap;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   transition: background 180ms ease, border-color 180ms ease;
 }
 .cup-view-toggle:hover { background: var(--berry); border-color: var(--berry); }
@@ -1204,5 +1276,10 @@ dialog.legal-modal::backdrop { background: rgba(22, 4, 10, 0.68); backdrop-filte
   .cup-finished-img,
   .cup-base-photo {
     transition: none !important;
+  }
+  .cup-fruit-single,
+  .cup-fruit-slot,
+  .cup-topping-item {
+    animation: none !important;
   }
 }
