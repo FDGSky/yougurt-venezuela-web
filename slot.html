@@ -954,6 +954,9 @@
             <span id="comboBotVal" class="combo-v">—</span>
           </div>
         </div>
+        <a id="btnOrderCombo" href="./menu.html" class="btn btn-primary" style="width:100%; margin-top: 4px;">
+          <span>Armar esta combinación en el Menú →</span>
+        </a>
       </div>
     </section>
 
@@ -1263,91 +1266,201 @@
 
       const REAL_PHOTOS_PRESET = [
       {
-            "src": "./assets/slot/slot_01.webp?v=20261214g",
+            "src": "./assets/slot/slot_01.webp?v=20261214h",
             "name": "Piña & Kiwi",
             "top": "Kiwi y piña fresca",
             "cereal": "Granola artesanal",
-            "melado": "Melado de piña"
+            "melado": "Melado de piña",
+            "menuFruits": [
+                  "Kiwi",
+                  "Piña"
+            ],
+            "menuToppings": [],
+            "menuCereal": "Granola",
+            "menuMidToppings": [],
+            "menuMelado": "Piña"
       },
       {
-            "src": "./assets/slot/slot_02.webp?v=20261214g",
+            "src": "./assets/slot/slot_02.webp?v=20261214h",
             "name": "Cambur & Cornflakes",
             "top": "Cambur, durazno y kiwi",
             "cereal": "Cornflakes dorados",
-            "melado": "Melado de durazno"
+            "melado": "Melado de durazno",
+            "menuFruits": [
+                  "Cambur",
+                  "Durazno",
+                  "Kiwi"
+            ],
+            "menuToppings": [],
+            "menuCereal": "Cornflakes",
+            "menuMidToppings": [],
+            "menuMelado": "Durazno"
       },
       {
-            "src": "./assets/slot/slot_03.webp?v=20261214g",
+            "src": "./assets/slot/slot_03.webp?v=20261214h",
             "name": "Fresa & Zucaritas",
             "top": "Fresas grandes y piña",
             "cereal": "Zucaritas",
-            "melado": "Melado de piña"
+            "melado": "Melado de piña",
+            "menuFruits": [
+                  "Fresa",
+                  "Piña"
+            ],
+            "menuToppings": [],
+            "menuCereal": "Zucaritas",
+            "menuMidToppings": [],
+            "menuMelado": "Piña"
       },
       {
-            "src": "./assets/slot/slot_04.webp?v=20261214g",
+            "src": "./assets/slot/slot_04.webp?v=20261214h",
             "name": "Mora & Arándanos",
             "top": "Arándanos, fresa y kiwi",
             "cereal": "Granola artesanal",
-            "melado": "Melado de mora"
+            "melado": "Melado de mora",
+            "menuFruits": [
+                  "Fresa",
+                  "Kiwi"
+            ],
+            "menuToppings": [
+                  "Arándanos"
+            ],
+            "menuCereal": "Granola",
+            "menuMidToppings": [],
+            "menuMelado": "Mora"
       },
       {
-            "src": "./assets/slot/slot_05.webp?v=20261214g",
+            "src": "./assets/slot/slot_05.webp?v=20261214h",
             "name": "Nueces & Ciruela",
             "top": "Nueces y almendras",
             "cereal": "Granola artesanal",
-            "melado": "Melado de ciruela pasa"
+            "melado": "Melado de ciruela pasa",
+            "menuFruits": [],
+            "menuToppings": [
+                  "Nueces",
+                  "Almendras"
+            ],
+            "menuCereal": "Granola",
+            "menuMidToppings": [],
+            "menuMelado": "Ciruelas pasas"
       },
       {
-            "src": "./assets/slot/slot_06.webp?v=20261214g",
+            "src": "./assets/slot/slot_06.webp?v=20261214h",
             "name": "Chispas Oscuras & Kiwi",
             "top": "Kiwi y piña fresca",
             "cereal": "Chispas de chocolate oscuro",
-            "melado": "Melado de fresa"
+            "melado": "Melado de fresa",
+            "menuFruits": [
+                  "Kiwi",
+                  "Piña"
+            ],
+            "menuToppings": [],
+            "menuCereal": "Sin cereal",
+            "menuMidToppings": [
+                  "Chocolate"
+            ],
+            "menuMelado": "Fresa"
       },
       {
-            "src": "./assets/slot/slot_07.webp?v=20261214g",
+            "src": "./assets/slot/slot_07.webp?v=20261214h",
             "name": "Cambur & Chispas Blancas",
             "top": "Cambur y kiwi fresco",
             "cereal": "Chispas de chocolate blanco",
-            "melado": "Melado de fresa"
+            "melado": "Melado de fresa",
+            "menuFruits": [
+                  "Cambur",
+                  "Kiwi"
+            ],
+            "menuToppings": [],
+            "menuCereal": "Sin cereal",
+            "menuMidToppings": [
+                  "Chocolate blanco"
+            ],
+            "menuMelado": "Fresa"
       },
       {
-            "src": "./assets/slot/slot_08.webp?v=20261214g",
+            "src": "./assets/slot/slot_08.webp?v=20261214h",
             "name": "Uvas, Chía & Mora",
             "top": "Uvas moradas, kiwi y cambur",
             "cereal": "Semillas de chía",
-            "melado": "Melado de mora"
+            "melado": "Melado de mora",
+            "menuFruits": [
+                  "Uva",
+                  "Kiwi",
+                  "Cambur"
+            ],
+            "menuToppings": [],
+            "menuCereal": "Sin cereal",
+            "menuMidToppings": [],
+            "menuMelado": "Mora"
       },
       {
-            "src": "./assets/slot/slot_09.webp?v=20261214g",
+            "src": "./assets/slot/slot_09.webp?v=20261214h",
             "name": "Chocolate, Nueces & Fresa",
             "top": "Chocolate oscuro, nueces y durazno",
             "cereal": "Granola artesanal",
-            "melado": "Melado de fresa"
+            "melado": "Melado de fresa",
+            "menuFruits": [
+                  "Durazno"
+            ],
+            "menuToppings": [
+                  "Chocolate",
+                  "Nueces"
+            ],
+            "menuCereal": "Granola",
+            "menuMidToppings": [],
+            "menuMelado": "Fresa"
       },
       {
-            "src": "./assets/slot/slot_10.webp?v=20261214g",
+            "src": "./assets/slot/slot_10.webp?v=20261214h",
             "name": "Arándanos, Chocolate & Fresa",
             "top": "Chocolate oscuro, fresa y arándanos",
             "cereal": "Granola artesanal",
-            "melado": "Melado de fresa"
+            "melado": "Melado de fresa",
+            "menuFruits": [
+                  "Fresa"
+            ],
+            "menuToppings": [
+                  "Chocolate",
+                  "Arándanos"
+            ],
+            "menuCereal": "Granola",
+            "menuMidToppings": [],
+            "menuMelado": "Fresa"
       },
       {
-            "src": "./assets/slot/slot_11.webp?v=20261214g",
+            "src": "./assets/slot/slot_11.webp?v=20261214h",
             "name": "Durazno Clásico",
             "top": "Kiwi y durazno en trozos",
             "cereal": "Granola y durazno",
-            "melado": "Melado de durazno"
+            "melado": "Melado de durazno",
+            "menuFruits": [
+                  "Kiwi",
+                  "Durazno"
+            ],
+            "menuToppings": [],
+            "menuCereal": "Granola",
+            "menuMidToppings": [],
+            "menuMelado": "Durazno"
       },
       {
-            "src": "./assets/slot/slot_12.webp?v=20261214g",
+            "src": "./assets/slot/slot_12.webp?v=20261214h",
             "name": "Cambur, Durazno & Ciruela",
             "top": "Cambur, durazno y kiwi",
             "cereal": "Granola artesanal",
-            "melado": "Melado de ciruela pasa"
+            "melado": "Melado de ciruela pasa",
+            "menuFruits": [
+                  "Cambur",
+                  "Durazno",
+                  "Kiwi"
+            ],
+            "menuToppings": [],
+            "menuCereal": "Granola",
+            "menuMidToppings": [],
+            "menuMelado": "Ciruelas pasas"
       }
 ];
-      const STICKER_REAL_URL = "./assets/slot/sticker_real.webp?v=20261214g";
+      const STICKER_REAL_URL = "./assets/slot/sticker_real.webp?v=20261214h";
+      const MENU_BASE_HREF = "./menu.html";
 
       const canvas = document.getElementById('slotCanvas');
       const ctx = canvas.getContext('2d');
@@ -1675,6 +1788,11 @@
             top: item.top,
             cereal: item.cereal,
             melado: item.melado,
+            menuFruits: item.menuFruits || [],
+            menuToppings: item.menuToppings || [],
+            menuCereal: item.menuCereal || 'Sin cereal',
+            menuMidToppings: item.menuMidToppings || [],
+            menuMelado: item.menuMelado || 'Sin melado',
             img: img,
             scale: 1.0,
             offsetX: 0,
@@ -1899,6 +2017,32 @@
         document.getElementById('comboTopVal').textContent = c.top;
         document.getElementById('comboMidVal').textContent = c.cereal;
         document.getElementById('comboBotVal').textContent = c.melado;
+
+        const orderLink = document.getElementById('btnOrderCombo');
+        if (orderLink) {
+          const pTop = state.photos[c.iTop];
+          const pMid = state.photos[c.iMid];
+          const pBot = state.photos[c.iBot];
+          if (pTop && pTop.isPreset && pMid && pMid.isPreset && pBot && pBot.isPreset) {
+            const qs = new URLSearchParams();
+            qs.set('size', '14oz');
+            if (pBot.menuMelado) qs.set('melado', pBot.menuMelado);
+            if (pMid.menuCereal) qs.set('cereal', pMid.menuCereal);
+            const fruits = Array.isArray(pTop.menuFruits) ? pTop.menuFruits.slice(0, 4) : [];
+            if (fruits.length) qs.set('fruits', fruits.join(','));
+            const combinedToppings = [];
+            (Array.isArray(pTop.menuToppings) ? pTop.menuToppings : []).forEach(t => {
+              if (combinedToppings.indexOf(t) === -1) combinedToppings.push(t);
+            });
+            (Array.isArray(pMid.menuMidToppings) ? pMid.menuMidToppings : []).forEach(t => {
+              if (combinedToppings.indexOf(t) === -1) combinedToppings.push(t);
+            });
+            if (combinedToppings.length) qs.set('toppings', combinedToppings.join(','));
+            orderLink.href = `${MENU_BASE_HREF}?${qs.toString()}`;
+          } else {
+            orderLink.href = MENU_BASE_HREF;
+          }
+        }
       }
 
       function updateStatusText() {

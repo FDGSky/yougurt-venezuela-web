@@ -1326,6 +1326,28 @@
         state.toppings = c.toppings.slice();
       }
     }
+    if (!presetComboId) {
+      const pMelado = params.get('melado');
+      if (pMelado && MELADOS.some(function (m) { return m.name === pMelado; })) {
+        state.melado = pMelado;
+      }
+      const pCereal = params.get('cereal');
+      if (pCereal && CEREALS.some(function (c) { return c.name === pCereal; })) {
+        state.cereal = pCereal;
+      }
+      const pFruits = params.get('fruits');
+      if (pFruits) {
+        state.fruits = pFruits.split(',').map(function (s) { return s.trim(); }).filter(function (name, idx, arr) {
+          return name && arr.indexOf(name) === idx && FRUITS.some(function (f) { return f.name === name; });
+        }).slice(0, 4);
+      }
+      const pToppings = params.get('toppings');
+      if (pToppings) {
+        state.toppings = pToppings.split(',').map(function (s) { return s.trim(); }).filter(function (name, idx, arr) {
+          return name && arr.indexOf(name) === idx && TOPPINGS.some(function (t) { return t.name === name; });
+        });
+      }
+    }
 
     const cupCanvas = document.getElementById('cupCanvas');
     const stageSizePill = document.getElementById('stageSizePill');
