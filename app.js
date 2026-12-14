@@ -30,14 +30,22 @@
       '14oz': './assets/builder/cups/sticker_14oz.webp',
       '24oz': './assets/builder/cups/sticker_24oz.webp'
     },
+    lips: {
+      '10oz': './assets/builder/cups/lip_10oz.webp?v=20261214f',
+      '14oz': './assets/builder/cups/lip_14oz.webp?v=20261214f',
+      '24oz': './assets/builder/cups/lip_24oz.webp?v=20261214f'
+    },
     meladoLayer: function (sizeId, slug) {
-      return './assets/builder/layers/melado_' + sizeId + '_' + slug + '.webp?v=20261214d';
+      return './assets/builder/layers/melado_' + sizeId + '_' + slug + '.webp?v=20261214f';
     },
     cerealLayer: function (sizeId, slug) {
-      return './assets/builder/layers/cereal_' + sizeId + '_' + slug + '.webp?v=20261214d';
+      return './assets/builder/layers/cereal_' + sizeId + '_' + slug + '.webp?v=20261214f';
     },
     fruitPiece: function (slug) {
-      return './assets/builder/fruits/piece_' + slug + '.webp';
+      return './assets/builder/fruits/piece_' + slug + '.webp?v=20261214f';
+    },
+    toppingPiece: function (slug) {
+      return './assets/builder/toppings/piece_' + slug + '.webp?v=20261214f';
     },
     fruitLayer: function (sizeId, slug) {
       return './assets/builder/layers/fruit_' + sizeId + '_' + slug + '.webp';
@@ -78,7 +86,7 @@
       almendras: { thumb: './assets/builder/toppings/thumb_almendras.webp' },
       chocolate: { thumb: './assets/builder/toppings/thumb_chocolate.webp' },
       chocolate_blanco: { thumb: './assets/builder/toppings/thumb_chocolate_blanco.webp' },
-      ciruelas_pasas: { thumb: './assets/builder/toppings/thumb_ciruelas_pasas.webp' },
+      ciruelas_pasas: { thumb: './assets/builder/toppings/thumb_ciruelas_pasas.webp?v=20261214f' },
       crema_pistacho: { thumb: './assets/builder/toppings/thumb_crema_pistacho.webp' }
     }
   };
@@ -317,7 +325,9 @@
         '<img class="cup-layer cup-real-melado" src="' + TRANSPARENT_PX + '" alt="" width="600" height="760" aria-hidden="true">' +
         '<img class="cup-layer cup-real-cereal" src="' + TRANSPARENT_PX + '" alt="" width="600" height="760" aria-hidden="true">' +
         '<img class="cup-layer cup-sticker-front" src="' + escHtml(PHOTOS.stickers['14oz']) + '" alt="" width="600" height="760" aria-hidden="true">' +
+        '<div class="cup-crown-shadow" aria-hidden="true"></div>' +
         '<div class="cup-fruit-crown" aria-hidden="true"></div>' +
+        '<img class="cup-layer cup-front-lip" src="' + escHtml(PHOTOS.lips['14oz']) + '" alt="" width="600" height="760" aria-hidden="true">' +
         '<div class="cup-toppings-layer" aria-hidden="true"></div>' +
         '<div class="cup-finished-wrap">' +
           '<img class="cup-finished-img buf-a" src="' + TRANSPARENT_PX + '" alt="" width="600" height="760">' +
@@ -326,7 +336,7 @@
         '</div>' +
         '<div class="cup-stage-meta">' +
           '<span class="cup-mode-badge">Vaso en blanco · elige tus ingredientes</span>' +
-          '<button type="button" class="cup-view-toggle hidden">Ver foto real similar</button>' +
+          '<button type="button" class="cup-view-toggle hidden">Foto real similar</button>' +
         '</div>' +
       '</div>';
 
@@ -334,7 +344,9 @@
     const meladoEl = cupCanvas.querySelector('.cup-real-melado');
     const cerealEl = cupCanvas.querySelector('.cup-real-cereal');
     const stickerFront = cupCanvas.querySelector('.cup-sticker-front');
+    const crownShadowEl = cupCanvas.querySelector('.cup-crown-shadow');
     const crownEl = cupCanvas.querySelector('.cup-fruit-crown');
+    const frontLipEl = cupCanvas.querySelector('.cup-front-lip');
     const toppingsEl = cupCanvas.querySelector('.cup-toppings-layer');
     const finishedWrap = cupCanvas.querySelector('.cup-finished-wrap');
     const bufA = cupCanvas.querySelector('.buf-a');
@@ -343,13 +355,13 @@
     const toggleBtn = cupCanvas.querySelector('.cup-view-toggle');
 
     const CUP_METRICS = {
-      '10oz': { cx: 50.0, rimY: 40.1, cw: 53.8 },
-      '14oz': { cx: 50.0, rimY: 38.2, cw: 63.0 },
-      '24oz': { cx: 51.2, rimY: 35.5, cw: 73.0 }
+      '10oz': { cx: 49.8, bowlY: 43.2, cw: 48.0, shadowTop: 38.2, shadowW: 44.0 },
+      '14oz': { cx: 49.8, bowlY: 41.6, cw: 56.0, shadowTop: 36.2, shadowW: 51.5 },
+      '24oz': { cx: 51.2, bowlY: 38.6, cw: 65.5, shadowTop: 33.2, shadowW: 60.0 }
     };
     const TOPPING_ORDER = ['nueces', 'almendras', 'chocolate', 'chocolate_blanco', 'ciruelas_pasas', 'arandanos'];
 
-    const prev = { sizeId: null, melado: null, cereal: null, fruitsKey: '', toppingsKey: '' };
+    const prev = { sizeId: null, melado: null, cereal: null, fruitsKey: '', toppingsKey: '', hasFruits: false };
     let activeBuf = 'a';
     let shownSrc = '';
     let loadSeq = 0;
@@ -400,52 +412,50 @@
         return;
       }
 
-      if (selected.length === 1) {
-        const img = document.createElement('img');
-        img.className = 'cup-layer cup-fruit-single is-visible';
-        img.src = PHOTOS.fruitLayer(state.sizeId, selected[0].slug);
-        img.alt = '';
-        img.width = 600;
-        img.height = 760;
-        crownEl.replaceChildren(img);
-        return;
-      }
-
-      const slots = selected.length === 2
+      const slots = selected.length === 1
+        ? [{ dx: 0, dy: 0.6, w: 0.72 * m.cw, rot: 0, z: 2, back: false }]
+        : selected.length === 2
         ? [
-            { dx: -0.21 * m.cw, dy: 0.6, w: 0.56 * m.cw, rot: -10, z: 1 },
-            { dx: +0.21 * m.cw, dy: 0.6, w: 0.56 * m.cw, rot: 10, z: 2 }
+            { dx: -0.17 * m.cw, dy: 0.4, w: 0.50 * m.cw, rot: -5, z: 2, back: false },
+            { dx: +0.17 * m.cw, dy: 0.4, w: 0.50 * m.cw, rot: 5, z: 3, back: false }
           ]
         : selected.length === 3
         ? [
-            { dx: 0, dy: -6.0, w: 0.54 * m.cw, rot: 0, z: 1 },
-            { dx: -0.24 * m.cw, dy: 1.0, w: 0.50 * m.cw, rot: -12, z: 2 },
-            { dx: +0.24 * m.cw, dy: 1.0, w: 0.50 * m.cw, rot: 12, z: 3 }
+            { dx: 0, dy: -3.2, w: 0.46 * m.cw, rot: 0, z: 1, back: true },
+            { dx: -0.19 * m.cw, dy: 0.8, w: 0.46 * m.cw, rot: -5, z: 2, back: false },
+            { dx: +0.19 * m.cw, dy: 0.8, w: 0.46 * m.cw, rot: 5, z: 3, back: false }
           ]
         : [
-            { dx: 0, dy: -6.6, w: 0.50 * m.cw, rot: -3, z: 1 },
-            { dx: -0.27 * m.cw, dy: 1.0, w: 0.46 * m.cw, rot: -14, z: 2 },
-            { dx: +0.27 * m.cw, dy: 1.0, w: 0.46 * m.cw, rot: 14, z: 2 },
-            { dx: 0, dy: 2.0, w: 0.46 * m.cw, rot: 3, z: 3 }
+            { dx: -0.15 * m.cw, dy: -3.4, w: 0.42 * m.cw, rot: -4, z: 1, back: true },
+            { dx: +0.15 * m.cw, dy: -3.4, w: 0.42 * m.cw, rot: 4, z: 1, back: true },
+            { dx: -0.19 * m.cw, dy: 0.9, w: 0.43 * m.cw, rot: -4, z: 2, back: false },
+            { dx: +0.19 * m.cw, dy: 0.9, w: 0.43 * m.cw, rot: 4, z: 3, back: false }
           ];
 
       const nodes = selected.map(function (fObj, idx) {
         const s = slots[idx] || slots[slots.length - 1];
+        const isApple = fObj.slug.indexOf('manzana_') === 0;
+        const wScaled = isApple ? (s.w * 0.90) : s.w;
+        let rot = s.rot;
+        if (isApple && s.dx !== 0) {
+          rot = s.dx < 0 ? 4 : -4;
+        }
         const img = document.createElement('img');
-        img.className = 'cup-fruit-slot';
+        img.className = 'cup-fruit-slot' + (s.back ? ' is-back' : '');
         img.src = PHOTOS.fruitPiece(fObj.slug);
         img.alt = '';
         img.style.left = (m.cx + s.dx).toFixed(2) + '%';
-        img.style.bottom = (100 - (m.rimY + s.dy)).toFixed(2) + '%';
-        img.style.width = s.w.toFixed(2) + '%';
+        img.style.bottom = (100 - (m.bowlY + s.dy)).toFixed(2) + '%';
+        img.style.width = wScaled.toFixed(2) + '%';
         img.style.zIndex = String(s.z);
-        img.style.setProperty('--rot', s.rot + 'deg');
+        img.style.setProperty('--rot', rot + 'deg');
         return img;
       });
       crownEl.replaceChildren.apply(crownEl, nodes);
     }
 
     function renderToppings(state) {
+      const m = CUP_METRICS[state.sizeId] || CUP_METRICS['14oz'];
       const chosen = state.toppings
         .map(function (name) { return TOPPINGS.find(function (t) { return t.name === name; }); })
         .filter(function (t) { return t && t.hasLayer !== false; })
@@ -453,13 +463,103 @@
           return TOPPING_ORDER.indexOf(a.slug) - TOPPING_ORDER.indexOf(b.slug);
         });
 
-      const nodes = chosen.map(function (tObj) {
+      const hasFruits = state.fruits.length > 0;
+      toppingsEl.classList.toggle('no-fruits', !hasFruits);
+
+      if (chosen.length === 0) {
+        toppingsEl.replaceChildren();
+        return;
+      }
+
+      const baseY = hasFruits ? (m.bowlY - 2.6) : m.bowlY;
+      let slots;
+      if (!hasFruits) {
+        slots = chosen.length === 1
+          ? [{ dx: 0, dy: 0.4, w: 0.44 * m.cw, rot: 0, z: 2, back: false }]
+          : chosen.length === 2
+          ? [
+              { dx: -0.16 * m.cw, dy: 0.4, w: 0.36 * m.cw, rot: -4, z: 2, back: false },
+              { dx: +0.16 * m.cw, dy: 0.4, w: 0.36 * m.cw, rot: 4, z: 3, back: false }
+            ]
+          : chosen.length === 3
+          ? [
+              { dx: 0, dy: -2.2, w: 0.32 * m.cw, rot: 0, z: 1, back: true },
+              { dx: -0.17 * m.cw, dy: 0.5, w: 0.32 * m.cw, rot: -5, z: 2, back: false },
+              { dx: +0.17 * m.cw, dy: 0.5, w: 0.32 * m.cw, rot: 5, z: 3, back: false }
+            ]
+          : chosen.length === 4
+          ? [
+              { dx: -0.13 * m.cw, dy: -2.4, w: 0.27 * m.cw, rot: -4, z: 1, back: true },
+              { dx: +0.13 * m.cw, dy: -2.4, w: 0.27 * m.cw, rot: 4, z: 1, back: true },
+              { dx: -0.16 * m.cw, dy: 0.6, w: 0.27 * m.cw, rot: -5, z: 2, back: false },
+              { dx: +0.16 * m.cw, dy: 0.6, w: 0.27 * m.cw, rot: 5, z: 3, back: false }
+            ]
+          : chosen.length === 5
+          ? [
+              { dx: -0.14 * m.cw, dy: -2.4, w: 0.24 * m.cw, rot: -4, z: 1, back: true },
+              { dx: +0.14 * m.cw, dy: -2.4, w: 0.24 * m.cw, rot: 4, z: 1, back: true },
+              { dx: -0.19 * m.cw, dy: 0.5, w: 0.24 * m.cw, rot: -6, z: 2, back: false },
+              { dx: 0, dy: 0.9, w: 0.25 * m.cw, rot: 0, z: 3, back: false },
+              { dx: +0.19 * m.cw, dy: 0.5, w: 0.24 * m.cw, rot: 6, z: 2, back: false }
+            ]
+          : [
+              { dx: -0.18 * m.cw, dy: -2.3, w: 0.23 * m.cw, rot: -5, z: 1, back: true },
+              { dx: 0, dy: -2.7, w: 0.23 * m.cw, rot: 0, z: 1, back: true },
+              { dx: +0.18 * m.cw, dy: -2.3, w: 0.23 * m.cw, rot: 5, z: 1, back: true },
+              { dx: -0.19 * m.cw, dy: 0.6, w: 0.24 * m.cw, rot: -6, z: 2, back: false },
+              { dx: 0, dy: 1.0, w: 0.25 * m.cw, rot: 0, z: 3, back: false },
+              { dx: +0.19 * m.cw, dy: 0.6, w: 0.24 * m.cw, rot: 6, z: 2, back: false }
+            ];
+      } else {
+        slots = chosen.length === 1
+          ? [{ dx: 0, dy: -1.4, w: 0.29 * m.cw, rot: -3, z: 2, back: false }]
+          : chosen.length === 2
+          ? [
+              { dx: -0.15 * m.cw, dy: -1.0, w: 0.26 * m.cw, rot: -6, z: 2, back: false },
+              { dx: +0.15 * m.cw, dy: -1.2, w: 0.26 * m.cw, rot: 6, z: 3, back: false }
+            ]
+          : chosen.length === 3
+          ? [
+              { dx: 0, dy: -3.2, w: 0.23 * m.cw, rot: 0, z: 1, back: true },
+              { dx: -0.17 * m.cw, dy: -0.5, w: 0.24 * m.cw, rot: -6, z: 2, back: false },
+              { dx: +0.17 * m.cw, dy: -0.5, w: 0.24 * m.cw, rot: 6, z: 3, back: false }
+            ]
+          : chosen.length === 4
+          ? [
+              { dx: -0.12 * m.cw, dy: -3.4, w: 0.21 * m.cw, rot: -5, z: 1, back: true },
+              { dx: +0.12 * m.cw, dy: -3.4, w: 0.21 * m.cw, rot: 5, z: 1, back: true },
+              { dx: -0.18 * m.cw, dy: -0.2, w: 0.22 * m.cw, rot: -6, z: 2, back: false },
+              { dx: +0.18 * m.cw, dy: -0.2, w: 0.22 * m.cw, rot: 6, z: 3, back: false }
+            ]
+          : chosen.length === 5
+          ? [
+              { dx: -0.14 * m.cw, dy: -3.6, w: 0.20 * m.cw, rot: -5, z: 1, back: true },
+              { dx: +0.14 * m.cw, dy: -3.6, w: 0.20 * m.cw, rot: 5, z: 1, back: true },
+              { dx: -0.21 * m.cw, dy: -0.4, w: 0.20 * m.cw, rot: -7, z: 2, back: false },
+              { dx: 0, dy: +0.4, w: 0.21 * m.cw, rot: 0, z: 3, back: false },
+              { dx: +0.21 * m.cw, dy: -0.4, w: 0.20 * m.cw, rot: 7, z: 2, back: false }
+            ]
+          : [
+              { dx: -0.19 * m.cw, dy: -3.5, w: 0.19 * m.cw, rot: -6, z: 1, back: true },
+              { dx: 0, dy: -4.2, w: 0.19 * m.cw, rot: 0, z: 1, back: true },
+              { dx: +0.19 * m.cw, dy: -3.5, w: 0.19 * m.cw, rot: 6, z: 1, back: true },
+              { dx: -0.20 * m.cw, dy: -0.3, w: 0.20 * m.cw, rot: -6, z: 2, back: false },
+              { dx: 0, dy: +0.5, w: 0.21 * m.cw, rot: 0, z: 3, back: false },
+              { dx: +0.20 * m.cw, dy: -0.3, w: 0.20 * m.cw, rot: 6, z: 2, back: false }
+            ];
+      }
+
+      const nodes = chosen.map(function (tObj, idx) {
+        const s = slots[idx] || slots[slots.length - 1];
         const img = document.createElement('img');
-        img.className = 'cup-layer cup-topping-item is-visible';
-        img.src = PHOTOS.toppingLayer(state.sizeId, tObj.slug);
+        img.className = 'cup-topping-slot' + (s.back ? ' is-back' : '');
+        img.src = PHOTOS.toppingPiece(tObj.slug);
         img.alt = '';
-        img.width = 600;
-        img.height = 760;
+        img.style.left = (m.cx + s.dx).toFixed(2) + '%';
+        img.style.bottom = (100 - (baseY + s.dy)).toFixed(2) + '%';
+        img.style.width = s.w.toFixed(2) + '%';
+        img.style.zIndex = String(s.z);
+        img.style.setProperty('--rot', s.rot + 'deg');
         return img;
       });
       toppingsEl.replaceChildren.apply(toppingsEl, nodes);
@@ -504,7 +604,7 @@
       if (!showRealPhoto) {
         finishedWrap.classList.remove('is-active');
         modeBadge.textContent = szObj.label + ' · en vivo';
-        toggleBtn.textContent = 'Ver foto real similar';
+        toggleBtn.textContent = 'Foto real similar';
         if (refNoteEl) {
           refNoteEl.textContent = pendingMsg;
           refNoteEl.classList.toggle('hidden', !pendingMsg);
@@ -533,6 +633,7 @@
     function update(state) {
       const fruitsKey = state.fruits.join('|');
       const toppingsKey = state.toppings.join('|');
+      const hasFruits = state.fruits.length > 0;
       const anyChanged = prev.sizeId !== state.sizeId ||
         prev.melado !== state.melado ||
         prev.cereal !== state.cereal ||
@@ -552,10 +653,17 @@
       const sizeChanged = prev.sizeId !== state.sizeId;
       if (sizeChanged) {
         const szObj = getSizeObj(state.sizeId);
+        const m = CUP_METRICS[state.sizeId] || CUP_METRICS['14oz'];
         cupCanvas.dataset.scale = state.sizeId;
         basePhoto.src = PHOTOS.cups[state.sizeId] || PHOTOS.cups['14oz'];
         basePhoto.alt = 'Vaso de yogurt blanco Yougurt Venezuela ' + szObj.label + ' armándose en vivo';
         stickerFront.src = PHOTOS.stickers[state.sizeId] || PHOTOS.stickers['14oz'];
+        if (frontLipEl) frontLipEl.src = PHOTOS.lips[state.sizeId] || PHOTOS.lips['14oz'];
+        if (crownShadowEl) {
+          crownShadowEl.style.left = m.cx.toFixed(2) + '%';
+          crownShadowEl.style.top = m.shadowTop.toFixed(2) + '%';
+          crownShadowEl.style.width = m.shadowW.toFixed(2) + '%';
+        }
         prev.sizeId = state.sizeId;
       }
 
@@ -586,9 +694,14 @@
         prev.fruitsKey = fruitsKey;
       }
 
-      if (sizeChanged || toppingsKey !== prev.toppingsKey) {
+      if (sizeChanged || toppingsKey !== prev.toppingsKey || hasFruits !== prev.hasFruits) {
         renderToppings(state);
         prev.toppingsKey = toppingsKey;
+        prev.hasFruits = hasFruits;
+      }
+
+      if (crownShadowEl) {
+        crownShadowEl.classList.toggle('is-visible', hasFruits || state.toppings.length > 0);
       }
 
       updateMetaAndMode(lastState);
