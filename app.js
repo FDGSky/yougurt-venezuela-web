@@ -31,10 +31,10 @@
       '24oz': './assets/builder/cups/sticker_24oz.webp'
     },
     meladoLayer: function (sizeId, slug) {
-      return './assets/builder/layers/melado_' + sizeId + '_' + slug + '.webp';
+      return './assets/builder/layers/melado_' + sizeId + '_' + slug + '.webp?v=20261214d';
     },
     cerealLayer: function (sizeId, slug) {
-      return './assets/builder/layers/cereal_' + sizeId + '_' + slug + '.webp';
+      return './assets/builder/layers/cereal_' + sizeId + '_' + slug + '.webp?v=20261214d';
     },
     fruitPiece: function (slug) {
       return './assets/builder/fruits/piece_' + slug + '.webp';
