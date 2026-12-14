@@ -925,6 +925,10 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
           <span id="autoReelLabel">Grabar 1 Giro Reel (Auto)</span>
         </button>
+        <button id="btnDownloadPhoto" type="button" class="btn btn-span-2">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Descargar Foto Final (PNG)</span>
+        </button>
       </div>
 
       <!-- Real Combination Readout -->
@@ -1070,10 +1074,14 @@
             <div class="field">
               <div class="field-label-row">
                 <span>Suavizado de unión (Feather)</span>
-                <span id="valFeather" class="field-val">10 px</span>
+                <span id="valFeather" class="field-val">22 px</span>
               </div>
-              <input type="range" id="inpFeather" min="0" max="40" value="10" />
+              <input type="range" id="inpFeather" min="0" max="48" value="22" />
             </div>
+            <label class="toggle-row" for="chkSeamlessJoin">
+              <span>Unión invisible al frenar (Foto Unida)</span>
+              <input type="checkbox" id="chkSeamlessJoin" checked />
+            </label>
           </div>
 
           <div class="card">
@@ -1233,6 +1241,9 @@
             <button id="btnRecordPanel" type="button" class="btn" style="width:100%;">
               <span id="recLabelPanel">Iniciar Grabación Manual</span>
             </button>
+            <button id="btnDownloadPhotoPanel" type="button" class="btn" style="width:100%;">
+              <span>Descargar Foto Final (PNG)</span>
+            </button>
           </div>
         </div>
 
@@ -1252,96 +1263,111 @@
 
       const REAL_PHOTOS_PRESET = [
       {
-            "src": "./assets/slot/slot_01.webp?v=20261214e",
+            "src": "./assets/slot/slot_01.webp?v=20261214g",
             "name": "Piña & Kiwi",
             "top": "Kiwi y piña fresca",
             "cereal": "Granola artesanal",
             "melado": "Melado de piña"
       },
       {
-            "src": "./assets/slot/slot_02.webp?v=20261214e",
+            "src": "./assets/slot/slot_02.webp?v=20261214g",
             "name": "Cambur & Cornflakes",
             "top": "Cambur, durazno y kiwi",
             "cereal": "Cornflakes dorados",
             "melado": "Melado de durazno"
       },
       {
-            "src": "./assets/slot/slot_03.webp?v=20261214e",
+            "src": "./assets/slot/slot_03.webp?v=20261214g",
             "name": "Fresa & Zucaritas",
             "top": "Fresas grandes y piña",
             "cereal": "Zucaritas",
             "melado": "Melado de piña"
       },
       {
-            "src": "./assets/slot/slot_04.webp?v=20261214e",
+            "src": "./assets/slot/slot_04.webp?v=20261214g",
             "name": "Mora & Arándanos",
             "top": "Arándanos, fresa y kiwi",
             "cereal": "Granola artesanal",
             "melado": "Melado de mora"
       },
       {
-            "src": "./assets/slot/slot_05.webp?v=20261214e",
+            "src": "./assets/slot/slot_05.webp?v=20261214g",
             "name": "Nueces & Ciruela",
             "top": "Nueces y almendras",
             "cereal": "Granola artesanal",
             "melado": "Melado de ciruela pasa"
       },
       {
-            "src": "./assets/slot/slot_06.webp?v=20261214e",
+            "src": "./assets/slot/slot_06.webp?v=20261214g",
             "name": "Chispas Oscuras & Kiwi",
             "top": "Kiwi y piña fresca",
             "cereal": "Chispas de chocolate oscuro",
             "melado": "Melado de fresa"
       },
       {
-            "src": "./assets/slot/slot_07.webp?v=20261214e",
+            "src": "./assets/slot/slot_07.webp?v=20261214g",
             "name": "Cambur & Chispas Blancas",
             "top": "Cambur y kiwi fresco",
             "cereal": "Chispas de chocolate blanco",
             "melado": "Melado de fresa"
       },
       {
-            "src": "./assets/slot/slot_08.webp?v=20261214e",
+            "src": "./assets/slot/slot_08.webp?v=20261214g",
             "name": "Uvas, Chía & Mora",
             "top": "Uvas moradas, kiwi y cambur",
             "cereal": "Semillas de chía",
             "melado": "Melado de mora"
       },
       {
-            "src": "./assets/slot/slot_09.webp?v=20261214e",
+            "src": "./assets/slot/slot_09.webp?v=20261214g",
             "name": "Chocolate, Nueces & Fresa",
             "top": "Chocolate oscuro, nueces y durazno",
             "cereal": "Granola artesanal",
             "melado": "Melado de fresa"
       },
       {
-            "src": "./assets/slot/slot_10.webp?v=20261214e",
+            "src": "./assets/slot/slot_10.webp?v=20261214g",
             "name": "Arándanos, Chocolate & Fresa",
             "top": "Chocolate oscuro, fresa y arándanos",
             "cereal": "Granola artesanal",
             "melado": "Melado de fresa"
       },
       {
-            "src": "./assets/slot/slot_11.webp?v=20261214e",
+            "src": "./assets/slot/slot_11.webp?v=20261214g",
             "name": "Durazno Clásico",
             "top": "Kiwi y durazno en trozos",
             "cereal": "Granola y durazno",
             "melado": "Melado de durazno"
       },
       {
-            "src": "./assets/slot/slot_12.webp?v=20261214e",
+            "src": "./assets/slot/slot_12.webp?v=20261214g",
             "name": "Cambur, Durazno & Ciruela",
             "top": "Cambur, durazno y kiwi",
             "cereal": "Granola artesanal",
             "melado": "Melado de ciruela pasa"
       }
 ];
-      const STICKER_REAL_URL = "./assets/slot/sticker_real.webp?v=20261214e";
+      const STICKER_REAL_URL = "./assets/slot/sticker_real.webp?v=20261214g";
 
       const canvas = document.getElementById('slotCanvas');
       const ctx = canvas.getContext('2d');
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
+
+      function makeOffscreenCanvas() {
+        const c = document.createElement('canvas');
+        c.width = CANVAS_W;
+        c.height = CANVAS_H;
+        const cctx = c.getContext('2d');
+        cctx.imageSmoothingEnabled = true;
+        cctx.imageSmoothingQuality = 'high';
+        return [c, cctx];
+      }
+      const [midBuf, midCtx] = makeOffscreenCanvas();
+      const [botBuf, botCtx] = makeOffscreenCanvas();
+      const [unitedBuf, unitedCtx] = makeOffscreenCanvas();
+      const [maskBuf, maskCtx] = makeOffscreenCanvas();
+      const [exportBuf, exportCtx] = makeOffscreenCanvas();
 
       const toastBox = document.getElementById('toastBox');
       const toastMsgSpan = toastBox.querySelector('span:last-child');
@@ -1365,7 +1391,10 @@
 
         cut1Pct: 46,
         cut2Pct: 70,
-        featherPx: 10,
+        featherPx: 22,
+        seamlessJoin: true,
+        uniteBlend: 0,
+        unitedCacheKey: '',
         showGuides: false,
         guideFlashTimer: 0,
 
@@ -1897,10 +1926,10 @@
         cleanBtn.textContent = state.isPlaying ? 'Pausa' : 'Reanudar';
       }
 
-      // --- Render Strip ---
-      function drawStrip(stripIdx, yStart, yEnd) {
+      // --- Render Strip & Seamless United Cup ---
+      function drawStrip(targetCtx, stripIdx, yStart, yEnd) {
         const n = state.photos.length;
-        if (!n) return;
+        if (!n || yEnd <= yStart) return;
 
         const strip = state.strips[stripIdx];
         const totalW = n * CANVAS_W;
@@ -1913,53 +1942,302 @@
           blurSpread = Math.min(46, speedPx * 0.65 * state.blurIntensity);
         }
 
-        ctx.save();
+        targetCtx.save();
         let maskX = 0, maskW = CANVAS_W;
         if (state.sideMask) {
           maskW = CANVAS_W * (state.maskWidthPct / 100);
           maskX = (CANVAS_W - maskW) / 2;
         }
-        ctx.beginPath();
-        ctx.rect(maskX, yStart, maskW, yEnd - yStart);
-        ctx.clip();
+        targetCtx.beginPath();
+        targetCtx.rect(maskX, yStart, maskW, yEnd - yStart);
+        targetCtx.clip();
+
+        if (passes > 1 && targetCtx !== ctx) {
+          targetCtx.fillStyle = '#120608';
+          targetCtx.fillRect(maskX, yStart, maskW, yEnd - yStart);
+        }
 
         for (let p = 0; p < passes; p++) {
           const frac = passes === 1 ? 0 : (p / (passes - 1)) - 0.5;
           const posOffset = frac * blurSpread * Math.sign(strip.vel || 1);
           const normPos = ((strip.pos + posOffset) % totalW + totalW) % totalW;
 
-          ctx.globalAlpha = passes === 1 ? 1 : (1 / passes) * 1.35;
+          targetCtx.globalAlpha = passes === 1 ? 1 : (1 / passes) * 1.35;
 
           const baseIdx = Math.floor(normPos / CANVAS_W);
           const shiftX = -(normPos % CANVAS_W);
           const idxA = baseIdx % n;
           const idxB = (baseIdx + 1) % n;
 
-          drawPhotoFitted(ctx, state.photos[idxA], shiftX, 0, CANVAS_W, CANVAS_H, true);
+          drawPhotoFitted(targetCtx, state.photos[idxA], shiftX, 0, CANVAS_W, CANVAS_H, true);
           if (shiftX < 0) {
-            drawPhotoFitted(ctx, state.photos[idxB], shiftX + CANVAS_W, 0, CANVAS_W, CANVAS_H, true);
+            drawPhotoFitted(targetCtx, state.photos[idxB], shiftX + CANVAS_W, 0, CANVAS_W, CANVAS_H, true);
           }
         }
-        ctx.restore();
+        targetCtx.restore();
       }
 
-      function drawRoundedRectPath(x, y, w, h, r) {
-        ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.arcTo(x + w, y, x + w, y + h, r);
-        ctx.arcTo(x + w, y + h, x, y + h, r);
-        ctx.arcTo(x, y + h, x, y, r);
-        ctx.arcTo(x, y, x + w, y, r);
-        ctx.closePath();
+      function renderStripsLayerTo(targetCtx, y1, y2, n) {
+        targetCtx.save();
+        if (state.sideMask && n > 0) {
+          targetCtx.filter = 'blur(26px) brightness(0.45)';
+          drawPhotoFitted(targetCtx, state.photos[0], -20, -20, CANVAS_W + 40, CANVAS_H + 40, true);
+          targetCtx.filter = 'none';
+        } else {
+          targetCtx.fillStyle = '#120608';
+          targetCtx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+        }
+        targetCtx.restore();
+
+        const f = Math.min(state.featherPx, Math.max(0, Math.floor((y2 - y1) * 0.42)));
+        drawStrip(targetCtx, 0, 0, Math.min(CANVAS_H, y1 + f));
+        drawStrip(targetCtx, 2, Math.max(0, y2 - f), CANVAS_H);
+
+        if (f > 0) {
+          const mTop = Math.max(0, y1 - f);
+          const mBot = Math.min(CANVAS_H, y2 + f);
+          const span = Math.max(1, mBot - mTop);
+          const stop1 = Math.min(0.49, (2 * f) / span);
+          const stop2 = Math.max(0.51, 1 - (2 * f) / span);
+
+          midCtx.save();
+          midCtx.globalCompositeOperation = 'source-over';
+          midCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+          drawStrip(midCtx, 1, mTop, mBot);
+          midCtx.globalCompositeOperation = 'destination-in';
+          const fg = midCtx.createLinearGradient(0, mTop, 0, mBot);
+          fg.addColorStop(0, 'rgba(0,0,0,0)');
+          fg.addColorStop(stop1, 'rgba(0,0,0,1)');
+          fg.addColorStop(stop2, 'rgba(0,0,0,1)');
+          fg.addColorStop(1, 'rgba(0,0,0,0)');
+          midCtx.fillStyle = fg;
+          midCtx.fillRect(0, mTop, CANVAS_W, span);
+          midCtx.restore();
+          targetCtx.drawImage(midBuf, 0, 0);
+        } else {
+          drawStrip(targetCtx, 1, y1, y2);
+        }
       }
 
-      function wrapCanvasText(text, x, y, maxWidth, lineHeight) {
+      function cupHalfWidth(y) {
+        const anchors = [
+          [550, 186],
+          [590, 180],
+          [806, 156],
+          [896, 148],
+          [1032, 128]
+        ];
+        if (y <= anchors[0][0]) {
+          return anchors[0][1] + (anchors[0][0] - y) * 0.15;
+        }
+        for (let i = 0; i < anchors.length - 1; i++) {
+          const yA = anchors[i][0], wA = anchors[i][1];
+          const yB = anchors[i + 1][0], wB = anchors[i + 1][1];
+          if (y <= yB) {
+            const t = (y - yA) / (yB - yA);
+            return wA + (wB - wA) * t;
+          }
+        }
+        return anchors[anchors.length - 1][1];
+      }
+
+      function buildCupMaskPath(targetCtx, yTop, yBot, inset = 0) {
+        const anchorsY = [550, 590, 806, 896, 1032];
+        const yEnd = Math.min(yBot, 1032);
+        const midYs = anchorsY.filter(y => y > yTop && y < yEnd);
+        const hwTop = Math.max(20, cupHalfWidth(yTop) - inset);
+
+        targetCtx.beginPath();
+        targetCtx.moveTo(TARGET_ST_CX - hwTop, yTop);
+        targetCtx.lineTo(TARGET_ST_CX + hwTop, yTop);
+
+        for (let i = 0; i < midYs.length; i++) {
+          const y = midYs[i];
+          const hw = Math.max(20, cupHalfWidth(y) - inset);
+          targetCtx.lineTo(TARGET_ST_CX + hw, y);
+        }
+
+        if (yBot > 1032) {
+          const hwFoot = Math.max(20, 128 - inset);
+          targetCtx.lineTo(TARGET_ST_CX + hwFoot, 1032);
+          targetCtx.quadraticCurveTo(TARGET_ST_CX, 1098 - inset, TARGET_ST_CX - hwFoot, 1032);
+        } else {
+          const hwBot = Math.max(20, cupHalfWidth(yEnd) - inset);
+          targetCtx.lineTo(TARGET_ST_CX + hwBot, yEnd);
+          targetCtx.lineTo(TARGET_ST_CX - hwBot, yEnd);
+        }
+
+        for (let i = midYs.length - 1; i >= 0; i--) {
+          const y = midYs[i];
+          const hw = Math.max(20, cupHalfWidth(y) - inset);
+          targetCtx.lineTo(TARGET_ST_CX - hw, y);
+        }
+        targetCtx.closePath();
+      }
+
+      function renderUnitedPhoto(targetCtx, iTop, iMid, iBot, y1, y2) {
+        const photoA = state.photos[iTop];
+        const photoB = state.photos[iMid];
+        const photoC = state.photos[iBot];
+        if (!photoA) return;
+
+        targetCtx.save();
+        targetCtx.globalCompositeOperation = 'source-over';
+        targetCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+        targetCtx.fillStyle = '#120608';
+        targetCtx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+        drawPhotoFitted(targetCtx, photoA, 0, 0, CANVAS_W, CANVAS_H, true);
+        targetCtx.restore();
+
+        const f = Math.max(16, state.featherPx);
+
+        if (photoB && iMid !== iTop) {
+          const mTop = Math.max(545, Math.min(1000, y1 - f));
+          const mFadeEnd = Math.min(1040, Math.max(mTop + 8, y1 + f));
+          const mBot = Math.min(1098, Math.max(mFadeEnd + 8, y2 + f + 12));
+          const mSpan = Math.max(1, mBot - mTop);
+
+          midCtx.save();
+          midCtx.globalCompositeOperation = 'source-over';
+          midCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+          drawPhotoFitted(midCtx, photoB, 0, 0, CANVAS_W, CANVAS_H, true);
+
+          maskCtx.save();
+          maskCtx.globalCompositeOperation = 'source-over';
+          maskCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+          maskCtx.filter = 'blur(5px)';
+          maskCtx.fillStyle = '#000000';
+          buildCupMaskPath(maskCtx, mTop, mBot, 4);
+          maskCtx.fill();
+          maskCtx.filter = 'none';
+          maskCtx.globalCompositeOperation = 'source-in';
+          const mg = maskCtx.createLinearGradient(0, mTop, 0, mBot);
+          mg.addColorStop(0, 'rgba(0,0,0,0)');
+          mg.addColorStop(Math.min(0.95, (mFadeEnd - mTop) / mSpan), 'rgba(0,0,0,1)');
+          mg.addColorStop(1, 'rgba(0,0,0,1)');
+          maskCtx.fillStyle = mg;
+          maskCtx.fillRect(0, mTop, CANVAS_W, mSpan);
+          maskCtx.restore();
+
+          midCtx.globalCompositeOperation = 'destination-in';
+          midCtx.drawImage(maskBuf, 0, 0);
+          midCtx.restore();
+          targetCtx.drawImage(midBuf, 0, 0);
+        }
+
+        if (photoC && (iBot !== iTop || iMid !== iTop)) {
+          const bTop = Math.max(560, Math.min(1005, y2 - f));
+          const bFadeEnd = Math.min(1060, Math.max(bTop + 8, y2 + f));
+          const bBot = 1102;
+          const bSpan = Math.max(1, bBot - bTop);
+
+          botCtx.save();
+          botCtx.globalCompositeOperation = 'source-over';
+          botCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+          drawPhotoFitted(botCtx, photoC, 0, 0, CANVAS_W, CANVAS_H, true);
+
+          maskCtx.save();
+          maskCtx.globalCompositeOperation = 'source-over';
+          maskCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+          maskCtx.filter = 'blur(5px)';
+          maskCtx.fillStyle = '#000000';
+          buildCupMaskPath(maskCtx, bTop, bBot, 4);
+          maskCtx.fill();
+          maskCtx.filter = 'none';
+          maskCtx.globalCompositeOperation = 'source-in';
+          const bg = maskCtx.createLinearGradient(0, bTop, 0, bBot);
+          bg.addColorStop(0, 'rgba(0,0,0,0)');
+          bg.addColorStop(Math.min(0.95, (bFadeEnd - bTop) / bSpan), 'rgba(0,0,0,1)');
+          bg.addColorStop(1, 'rgba(0,0,0,1)');
+          maskCtx.fillStyle = bg;
+          maskCtx.fillRect(0, bTop, CANVAS_W, bSpan);
+          maskCtx.restore();
+
+          botCtx.globalCompositeOperation = 'destination-in';
+          botCtx.drawImage(maskBuf, 0, 0);
+          botCtx.restore();
+          targetCtx.drawImage(botBuf, 0, 0);
+        }
+
+        targetCtx.save();
+        buildCupMaskPath(targetCtx, 556, 1100, 3);
+        targetCtx.clip();
+
+        const leftSheen = targetCtx.createLinearGradient(180, 560, 275, 1060);
+        leftSheen.addColorStop(0, 'rgba(255, 255, 255, 0)');
+        leftSheen.addColorStop(0.5, 'rgba(255, 255, 255, 0.085)');
+        leftSheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        targetCtx.strokeStyle = leftSheen;
+        targetCtx.lineWidth = 10;
+        targetCtx.lineCap = 'round';
+        targetCtx.beginPath();
+        targetCtx.moveTo(222, 566);
+        targetCtx.lineTo(260, 1044);
+        targetCtx.stroke();
+
+        const rightSheen = targetCtx.createLinearGradient(445, 560, 540, 1060);
+        rightSheen.addColorStop(0, 'rgba(255, 255, 255, 0)');
+        rightSheen.addColorStop(0.5, 'rgba(255, 255, 255, 0.06)');
+        rightSheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        targetCtx.strokeStyle = rightSheen;
+        targetCtx.lineWidth = 6;
+        targetCtx.beginPath();
+        targetCtx.moveTo(494, 566);
+        targetCtx.lineTo(458, 1044);
+        targetCtx.stroke();
+        targetCtx.restore();
+      }
+
+      function ensureUnitedCached(iTop, iMid, iBot, y1, y2) {
+        const pA = state.photos[iTop];
+        const pB = state.photos[iMid];
+        const pC = state.photos[iBot];
+        const cal = (p) => p ? `${p.id}:${p.scale}:${p.offsetX}:${p.offsetY}` : 'none';
+        const key = `${cal(pA)}|${cal(pB)}|${cal(pC)}|${y1}|${y2}|${state.featherPx}`;
+        if (key !== state.unitedCacheKey) {
+          state.unitedCacheKey = key;
+          renderUnitedPhoto(unitedCtx, iTop, iMid, iBot, y1, y2);
+        }
+      }
+
+      function drawPinnedSticker(targetCtx, n) {
+        if (!state.pinLogo || n <= 0) return;
+        const logoY = (state.logoYPct / 100) * CANVAS_H;
+        const r = state.logoRadius;
+        targetCtx.save();
+        targetCtx.shadowColor = 'rgba(0,0,0,0.42)';
+        targetCtx.shadowBlur = 16;
+        targetCtx.beginPath();
+        targetCtx.arc(TARGET_ST_CX, logoY, r, 0, Math.PI * 2);
+        targetCtx.closePath();
+        targetCtx.clip();
+
+        if (state.stickerSourceIdx === -1 && state.stickerImg) {
+          targetCtx.drawImage(state.stickerImg, TARGET_ST_CX - r, logoY - r, r * 2, r * 2);
+        } else {
+          const srcPhoto = state.photos[Math.max(0, Math.min(n - 1, state.stickerSourceIdx))];
+          drawPhotoFitted(targetCtx, srcPhoto, 0, 0, CANVAS_W, CANVAS_H, true);
+        }
+        targetCtx.restore();
+      }
+
+      function drawRoundedRectPath(targetCtx, x, y, w, h, r) {
+        targetCtx.beginPath();
+        targetCtx.moveTo(x + r, y);
+        targetCtx.arcTo(x + w, y, x + w, y + h, r);
+        targetCtx.arcTo(x + w, y + h, x, y + h, r);
+        targetCtx.arcTo(x, y + h, x, y, r);
+        targetCtx.arcTo(x, y, x + w, y, r);
+        targetCtx.closePath();
+      }
+
+      function wrapCanvasText(targetCtx, text, x, y, maxWidth, lineHeight) {
         const words = text.split(/\s+/);
         const lines = [];
         let cur = words[0] || '';
         for (let i = 1; i < words.length; i++) {
           const next = cur + ' ' + words[i];
-          if (ctx.measureText(next).width <= maxWidth) {
+          if (targetCtx.measureText(next).width <= maxWidth) {
             cur = next;
           } else {
             lines.push(cur);
@@ -1968,7 +2246,111 @@
         }
         lines.push(cur);
         const startY = y - ((lines.length - 1) * lineHeight) / 2;
-        lines.forEach((ln, idx) => ctx.fillText(ln, x, startY + idx * lineHeight));
+        lines.forEach((ln, idx) => targetCtx.fillText(ln, x, startY + idx * lineHeight));
+      }
+
+      function drawStageOverlays(targetCtx, y1, y2, n, includeGuides, dt) {
+        if (state.showFrame) {
+          targetCtx.save();
+          targetCtx.strokeStyle = 'rgba(255, 244, 232, 0.78)';
+          targetCtx.lineWidth = 5;
+          targetCtx.lineCap = 'round';
+          const padX = 54, padTop = 210, padBot = 210, len = 44;
+          targetCtx.beginPath();
+          targetCtx.moveTo(padX, padTop + len); targetCtx.lineTo(padX, padTop); targetCtx.lineTo(padX + len, padTop);
+          targetCtx.moveTo(CANVAS_W - padX - len, padTop); targetCtx.lineTo(CANVAS_W - padX, padTop); targetCtx.lineTo(CANVAS_W - padX, padTop + len);
+          targetCtx.moveTo(padX, CANVAS_H - padBot - len); targetCtx.lineTo(padX, CANVAS_H - padBot); targetCtx.lineTo(padX + len, CANVAS_H - padBot);
+          targetCtx.moveTo(CANVAS_W - padX - len, CANVAS_H - padBot); targetCtx.lineTo(CANVAS_W - padX, CANVAS_H - padBot); targetCtx.lineTo(CANVAS_W - padX, CANVAS_H - padBot - len);
+          targetCtx.stroke();
+          targetCtx.restore();
+        }
+
+        if (state.showTexts) {
+          targetCtx.save();
+          const topScrim = targetCtx.createLinearGradient(0, 0, 0, 210);
+          topScrim.addColorStop(0, 'rgba(22,4,10,0.78)');
+          topScrim.addColorStop(1, 'rgba(22,4,10,0)');
+          targetCtx.fillStyle = topScrim;
+          targetCtx.fillRect(0, 0, CANVAS_W, 210);
+
+          const botScrim = targetCtx.createLinearGradient(0, CANVAS_H - 220, 0, CANVAS_H);
+          botScrim.addColorStop(0, 'rgba(22,4,10,0)');
+          botScrim.addColorStop(1, 'rgba(22,4,10,0.84)');
+          targetCtx.fillStyle = botScrim;
+          targetCtx.fillRect(0, CANVAS_H - 220, CANVAS_W, 220);
+
+          targetCtx.textAlign = 'center';
+          targetCtx.textBaseline = 'middle';
+          targetCtx.shadowColor = 'rgba(0,0,0,0.85)';
+          targetCtx.shadowBlur = 12;
+          targetCtx.shadowOffsetY = 3;
+
+          if (state.topText.trim()) {
+            targetCtx.font = '800 38px "Plus Jakarta Sans", Inter, sans-serif';
+            targetCtx.fillStyle = '#FFF4E8';
+            wrapCanvasText(targetCtx, state.topText, CANVAS_W / 2, 108, CANVAS_W - 84, 46);
+          }
+
+          if (state.bottomText.trim()) {
+            targetCtx.font = '700 28px "Plus Jakarta Sans", Inter, sans-serif';
+            targetCtx.fillStyle = '#FFE4C9';
+            wrapCanvasText(targetCtx, state.bottomText, CANVAS_W / 2, CANVAS_H - 96, CANVAS_W - 84, 38);
+          }
+          targetCtx.restore();
+        }
+
+        if (state.showComboBadge && !state.isPlaying && !state.autoSlotActive && n > 0) {
+          const c = getActiveCombo();
+          if (c) {
+            const label = `${c.top}  ·  ${c.cereal}  ·  ${c.melado}`;
+            targetCtx.save();
+            targetCtx.font = '600 18px "Plus Jakarta Sans", Inter, sans-serif';
+            const tw = Math.min(CANVAS_W - 76, targetCtx.measureText(label).width + 38);
+            const bx = (CANVAS_W - tw) / 2;
+            const by = CANVAS_H - 178;
+            drawRoundedRectPath(targetCtx, bx, by, tw, 38, 19);
+            targetCtx.fillStyle = 'rgba(22, 4, 10, 0.86)';
+            targetCtx.fill();
+            targetCtx.lineWidth = 1.5;
+            targetCtx.strokeStyle = 'rgba(255, 92, 122, 0.55)';
+            targetCtx.stroke();
+
+            targetCtx.textAlign = 'center';
+            targetCtx.textBaseline = 'middle';
+            targetCtx.fillStyle = '#FFF4E8';
+            targetCtx.fillText(label, CANVAS_W / 2, by + 19, tw - 24);
+            targetCtx.restore();
+          }
+        }
+
+        if (includeGuides && (state.showGuides || state.guideFlashTimer > 0)) {
+          if (state.guideFlashTimer > 0) state.guideFlashTimer -= dt;
+          targetCtx.save();
+          targetCtx.setLineDash([14, 10]);
+          targetCtx.lineWidth = 3;
+          targetCtx.strokeStyle = '#FF5C7A';
+          targetCtx.beginPath(); targetCtx.moveTo(0, y1); targetCtx.lineTo(CANVAS_W, y1); targetCtx.stroke();
+          targetCtx.beginPath(); targetCtx.moveTo(0, y2); targetCtx.lineTo(CANVAS_W, y2); targetCtx.stroke();
+
+          targetCtx.setLineDash([]);
+          targetCtx.fillStyle = 'rgba(22, 4, 10, 0.88)';
+          targetCtx.fillRect(16, y1 - 32, 240, 26);
+          targetCtx.fillRect(16, y2 + 6, 240, 26);
+          targetCtx.fillStyle = '#FFF4E8';
+          targetCtx.font = '700 15px "Plus Jakarta Sans", Inter, sans-serif';
+          targetCtx.textAlign = 'left';
+          targetCtx.fillText('▲ TOPPINGS / CENTRO ▼', 24, y1 - 14);
+          targetCtx.fillText('▲ CENTRO / MELADO ▼', 24, y2 + 24);
+
+          if (state.pinLogo) {
+            targetCtx.setLineDash([8, 6]);
+            targetCtx.strokeStyle = '#38BDF8';
+            targetCtx.beginPath();
+            targetCtx.arc(TARGET_ST_CX, (state.logoYPct / 100) * CANVAS_H, state.logoRadius, 0, Math.PI * 2);
+            targetCtx.stroke();
+          }
+          targetCtx.restore();
+        }
       }
 
       // --- Main Animation Loop ---
@@ -2041,161 +2423,33 @@
 
         // Render Frame
         ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
-
-        if (state.sideMask && n > 0) {
-          ctx.save();
-          ctx.filter = 'blur(26px) brightness(0.45)';
-          drawPhotoFitted(ctx, state.photos[0], -20, -20, CANVAS_W + 40, CANVAS_H + 40, true);
-          ctx.restore();
-        } else {
-          ctx.fillStyle = '#120608';
-          ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-        }
-
         const y1 = Math.round((state.cut1Pct / 100) * CANVAS_H);
         const y2 = Math.round((state.cut2Pct / 100) * CANVAS_H);
 
-        drawStrip(0, 0, y1);
-        drawStrip(1, y1, y2);
-        drawStrip(2, y2, CANVAS_H);
+        renderStripsLayerTo(ctx, y1, y2, n);
 
-        if (state.featherPx > 0) {
-          [y1, y2].forEach(yCut => {
-            const grad = ctx.createLinearGradient(0, yCut - state.featherPx, 0, yCut + state.featherPx);
-            grad.addColorStop(0, 'rgba(0,0,0,0)');
-            grad.addColorStop(0.5, 'rgba(0,0,0,0.20)');
-            grad.addColorStop(1, 'rgba(0,0,0,0)');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, yCut - state.featherPx, CANVAS_W, state.featherPx * 2);
-          });
-        }
-
-        // Pinned Central Logo Sticker
-        if (state.pinLogo && n > 0) {
-          const logoY = (state.logoYPct / 100) * CANVAS_H;
-          const r = state.logoRadius;
-          ctx.save();
-          ctx.shadowColor = 'rgba(0,0,0,0.42)';
-          ctx.shadowBlur = 16;
-          ctx.beginPath();
-          ctx.arc(TARGET_ST_CX, logoY, r, 0, Math.PI * 2);
-          ctx.closePath();
-          ctx.clip();
-
-          if (state.stickerSourceIdx === -1 && state.stickerImg) {
-            ctx.drawImage(state.stickerImg, TARGET_ST_CX - r, logoY - r, r * 2, r * 2);
-          } else {
-            const srcPhoto = state.photos[Math.max(0, Math.min(n - 1, state.stickerSourceIdx))];
-            drawPhotoFitted(ctx, srcPhoto, 0, 0, CANVAS_W, CANVAS_H, true);
-          }
-          ctx.restore();
-        }
-
-        // Viewfinder Frame Overlay
-        if (state.showFrame) {
-          ctx.save();
-          ctx.strokeStyle = 'rgba(255, 244, 232, 0.78)';
-          ctx.lineWidth = 5;
-          ctx.lineCap = 'round';
-          const padX = 54, padTop = 210, padBot = 210, len = 44;
-          ctx.beginPath();
-          ctx.moveTo(padX, padTop + len); ctx.lineTo(padX, padTop); ctx.lineTo(padX + len, padTop);
-          ctx.moveTo(CANVAS_W - padX - len, padTop); ctx.lineTo(CANVAS_W - padX, padTop); ctx.lineTo(CANVAS_W - padX, padTop + len);
-          ctx.moveTo(padX, CANVAS_H - padBot - len); ctx.lineTo(padX, CANVAS_H - padBot); ctx.lineTo(padX + len, CANVAS_H - padBot);
-          ctx.moveTo(CANVAS_W - padX - len, CANVAS_H - padBot); ctx.lineTo(CANVAS_W - padX, CANVAS_H - padBot); ctx.lineTo(CANVAS_W - padX, CANVAS_H - padBot - len);
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        // Reel Texts Overlay
-        if (state.showTexts) {
-          ctx.save();
-          const topScrim = ctx.createLinearGradient(0, 0, 0, 210);
-          topScrim.addColorStop(0, 'rgba(22,4,10,0.78)');
-          topScrim.addColorStop(1, 'rgba(22,4,10,0)');
-          ctx.fillStyle = topScrim;
-          ctx.fillRect(0, 0, CANVAS_W, 210);
-
-          const botScrim = ctx.createLinearGradient(0, CANVAS_H - 220, 0, CANVAS_H);
-          botScrim.addColorStop(0, 'rgba(22,4,10,0)');
-          botScrim.addColorStop(1, 'rgba(22,4,10,0.84)');
-          ctx.fillStyle = botScrim;
-          ctx.fillRect(0, CANVAS_H - 220, CANVAS_W, 220);
-
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.shadowColor = 'rgba(0,0,0,0.85)';
-          ctx.shadowBlur = 12;
-          ctx.shadowOffsetY = 3;
-
-          if (state.topText.trim()) {
-            ctx.font = '800 38px "Plus Jakarta Sans", Inter, sans-serif';
-            ctx.fillStyle = '#FFF4E8';
-            wrapCanvasText(state.topText, CANVAS_W / 2, 108, CANVAS_W - 84, 46);
-          }
-
-          if (state.bottomText.trim()) {
-            ctx.font = '700 28px "Plus Jakarta Sans", Inter, sans-serif';
-            ctx.fillStyle = '#FFE4C9';
-            wrapCanvasText(state.bottomText, CANVAS_W / 2, CANVAS_H - 96, CANVAS_W - 84, 38);
-          }
-          ctx.restore();
-        }
-
-        // On-canvas Combo Badge when paused / locked
-        if (state.showComboBadge && !state.isPlaying && !state.autoSlotActive && n > 0) {
+        const canUnite = n > 0 && !state.isPlaying && !state.autoSlotActive && state.seamlessJoin && !state.sideMask;
+        if (canUnite) {
           const c = getActiveCombo();
           if (c) {
-            const label = `${c.top}  ·  ${c.cereal}  ·  ${c.melado}`;
-            ctx.save();
-            ctx.font = '600 18px "Plus Jakarta Sans", Inter, sans-serif';
-            const tw = Math.min(CANVAS_W - 76, ctx.measureText(label).width + 38);
-            const bx = (CANVAS_W - tw) / 2;
-            const by = CANVAS_H - 178;
-            drawRoundedRectPath(bx, by, tw, 38, 19);
-            ctx.fillStyle = 'rgba(22, 4, 10, 0.86)';
-            ctx.fill();
-            ctx.lineWidth = 1.5;
-            ctx.strokeStyle = 'rgba(255, 92, 122, 0.55)';
-            ctx.stroke();
-
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillStyle = '#FFF4E8';
-            ctx.fillText(label, CANVAS_W / 2, by + 19, tw - 24);
-            ctx.restore();
+            ensureUnitedCached(c.iTop, c.iMid, c.iBot, y1, y2);
+            const settled = !state.snapOnPause || state.strips.every(s => Math.abs(s.vel) < 18);
+            if (settled) {
+              state.uniteBlend = Math.min(1, state.uniteBlend + dt / 0.30);
+            }
+            if (state.uniteBlend > 0) {
+              ctx.save();
+              ctx.globalAlpha = state.uniteBlend;
+              ctx.drawImage(unitedBuf, 0, 0);
+              ctx.restore();
+            }
           }
+        } else {
+          state.uniteBlend = 0;
         }
 
-        // Alignment Cut Guides
-        if (state.showGuides || state.guideFlashTimer > 0) {
-          if (state.guideFlashTimer > 0) state.guideFlashTimer -= dt;
-          ctx.save();
-          ctx.setLineDash([14, 10]);
-          ctx.lineWidth = 3;
-          ctx.strokeStyle = '#FF5C7A';
-          ctx.beginPath(); ctx.moveTo(0, y1); ctx.lineTo(CANVAS_W, y1); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(0, y2); ctx.lineTo(CANVAS_W, y2); ctx.stroke();
-
-          ctx.setLineDash([]);
-          ctx.fillStyle = 'rgba(22, 4, 10, 0.88)';
-          ctx.fillRect(16, y1 - 32, 240, 26);
-          ctx.fillRect(16, y2 + 6, 240, 26);
-          ctx.fillStyle = '#FFF4E8';
-          ctx.font = '700 15px "Plus Jakarta Sans", Inter, sans-serif';
-          ctx.textAlign = 'left';
-          ctx.fillText('▲ TOPPINGS / CENTRO ▼', 24, y1 - 14);
-          ctx.fillText('▲ CENTRO / MELADO ▼', 24, y2 + 24);
-
-          if (state.pinLogo) {
-            ctx.setLineDash([8, 6]);
-            ctx.strokeStyle = '#38BDF8';
-            ctx.beginPath();
-            ctx.arc(TARGET_ST_CX, (state.logoYPct / 100) * CANVAS_H, state.logoRadius, 0, Math.PI * 2);
-            ctx.stroke();
-          }
-          ctx.restore();
-        }
+        drawPinnedSticker(ctx, n);
+        drawStageOverlays(ctx, y1, y2, n, true, dt);
 
         requestAnimationFrame(animate);
       }
@@ -2209,7 +2463,9 @@
         } else {
           state.isPlaying = !state.isPlaying;
         }
-        if (!state.isPlaying) {
+        if (state.isPlaying) {
+          state.uniteBlend = 0;
+        } else {
           playDing(740);
         }
         updateStatusText();
@@ -2225,6 +2481,7 @@
         ensureAudio();
         state.autoSlotActive = true;
         state.isPlaying = true;
+        state.uniteBlend = 0;
 
         const extraSpins = [
           Math.max(4, n + 4),
@@ -2345,6 +2602,66 @@
           lblTop.textContent = 'Grabar Video';
           lblPan.textContent = 'Iniciar Grabación Manual';
           autoLbl.textContent = 'Grabar 1 Giro Reel (Auto)';
+        }
+      }
+
+      // --- Photo Export (United 720x1280 PNG without guides) ---
+      function downloadUnitedPng() {
+        const n = state.photos.length;
+        if (!n) {
+          showToast('Carga al menos una foto antes de descargar.');
+          return;
+        }
+        if (state.isPlaying || state.autoSlotActive || state.snapOnPause) {
+          state.autoSlotActive = false;
+          state.isPlaying = false;
+          state.strips.forEach((s) => {
+            s.pos = Math.round(s.pos / CANVAS_W) * CANVAS_W;
+            s.vel = 0;
+            s.locked = false;
+            s.targetPos = null;
+          });
+          updateStatusText();
+          updateComboReadout(true);
+        }
+
+        const y1 = Math.round((state.cut1Pct / 100) * CANVAS_H);
+        const y2 = Math.round((state.cut2Pct / 100) * CANVAS_H);
+        const combo = getActiveCombo();
+        exportCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+
+        if (state.seamlessJoin && !state.sideMask && combo) {
+          ensureUnitedCached(combo.iTop, combo.iMid, combo.iBot, y1, y2);
+          exportCtx.drawImage(unitedBuf, 0, 0);
+          state.uniteBlend = 1;
+        } else {
+          renderStripsLayerTo(exportCtx, y1, y2, n);
+        }
+
+        drawPinnedSticker(exportCtx, n);
+        drawStageOverlays(exportCtx, y1, y2, n, false, 0);
+
+        const triggerDownload = (url, revoke) => {
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `yougurt-foto-unida-${Date.now()}.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          if (revoke) setTimeout(() => URL.revokeObjectURL(url), 4000);
+          showToast('Foto final unida (.png) descargada');
+        };
+
+        try {
+          exportBuf.toBlob((blob) => {
+            if (blob) {
+              triggerDownload(URL.createObjectURL(blob), true);
+            } else {
+              triggerDownload(exportBuf.toDataURL('image/png'), false);
+            }
+          }, 'image/png');
+        } catch (err) {
+          showToast('No se pudo exportar la imagen PNG.');
         }
       }
 
@@ -2512,8 +2829,15 @@
         });
         document.getElementById('inpFeather').addEventListener('input', (e) => {
           state.featherPx = Number(e.target.value);
+          state.unitedCacheKey = '';
           document.getElementById('valFeather').textContent = state.featherPx + ' px';
         });
+        document.getElementById('chkSeamlessJoin').addEventListener('change', (e) => {
+          state.seamlessJoin = e.target.checked;
+          if (!state.seamlessJoin) state.uniteBlend = 0;
+        });
+        document.getElementById('btnDownloadPhoto').addEventListener('click', downloadUnitedPng);
+        document.getElementById('btnDownloadPhotoPanel').addEventListener('click', downloadUnitedPng);
 
         document.getElementById('chkPinLogo').addEventListener('change', (e) => {
           state.pinLogo = e.target.checked;
