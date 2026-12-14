@@ -298,7 +298,7 @@
 
   /* ===== PHOTOREALISTIC INGREDIENT THUMBS & LAYERED CUP COMPOSITOR ===== */
   function renderIngThumb(src) {
-    return '<img class="ing-photo-thumb" src="' + escHtml(src) + '" alt="" width="56" height="56" loading="lazy" decoding="async">';
+    return '<img class="ing-photo-thumb" src="' + escHtml(src) + '" alt="" width="64" height="64" loading="lazy" decoding="async">';
   }
 
   function createCupStage(cupCanvas, refNoteEl) {
@@ -571,14 +571,14 @@
     });
 
     if (isSunday) {
-      if (navText) navText.textContent = 'CERRADO HOY · LUN 9:00 AM';
+      if (navText) navText.textContent = 'Cerrado · Lun 9 AM';
       if (mobText) mobText.textContent = 'Domingo cerrado · Abrimos lunes 9:00 a. m.';
     } else if (isOpen) {
-      if (navText) navText.textContent = 'ABIERTO HASTA 8:00 PM';
+      if (navText) navText.textContent = 'Abierto · hasta 8 PM';
       if (mobText) mobText.textContent = 'Abiertos ahora · Hoy hasta las 8:00 p. m.';
     } else {
-      const nextLabel = (dayIdx === 6 && h >= 20) ? 'LUN 9:00 AM' : '9:00 AM';
-      if (navText) navText.textContent = 'ABRIMOS ' + nextLabel;
+      const nextLabel = (dayIdx === 6 && h >= 20) ? 'lun 9 AM' : '9:00 AM';
+      if (navText) navText.textContent = 'Abrimos ' + nextLabel;
       if (mobText) mobText.textContent = 'Abrimos ' + (nextLabel === '9:00 AM' ? 'a las 9:00 a. m.' : 'el lunes a las 9:00 a. m.');
     }
 
@@ -597,8 +597,8 @@
   /* ===== SHARED SHELL: HEADER SCROLL, MOBILE NAV, CART DRAWER & LEGAL MODALS ===== */
   function initSharedShell() {
     const siteHeader = document.getElementById('siteHeader');
-    if (siteHeader && !siteHeader.classList.contains('header-light')) {
-      const onScroll = function () { siteHeader.classList.toggle('scrolled', window.scrollY > 40); };
+    if (siteHeader) {
+      const onScroll = function () { siteHeader.classList.toggle('scrolled', window.scrollY > 24); };
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
     }
@@ -606,21 +606,30 @@
     const menuToggle = document.getElementById('menuToggle');
     const mobileNavPanel = document.getElementById('mobileNavPanel');
     if (menuToggle && mobileNavPanel) {
+      const closeDrawer = function () {
+        mobileNavPanel.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      };
       menuToggle.addEventListener('click', function () {
         const open = mobileNavPanel.classList.toggle('open');
         menuToggle.setAttribute('aria-expanded', String(open));
       });
       mobileNavPanel.querySelectorAll('a').forEach(function (a) {
-        a.addEventListener('click', function () {
-          mobileNavPanel.classList.remove('open');
-          menuToggle.setAttribute('aria-expanded', 'false');
-        });
+        a.addEventListener('click', closeDrawer);
       });
-      window.matchMedia('(min-width: 961px)').addEventListener('change', function (mq) {
-        if (mq.matches) {
-          mobileNavPanel.classList.remove('open');
-          menuToggle.setAttribute('aria-expanded', 'false');
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && mobileNavPanel.classList.contains('open')) {
+          closeDrawer();
+          menuToggle.focus();
         }
+      });
+      document.addEventListener('click', function (e) {
+        if (mobileNavPanel.classList.contains('open') && !e.target.closest('.floating-nav-wrap')) {
+          closeDrawer();
+        }
+      });
+      window.matchMedia('(min-width: 981px)').addEventListener('change', function (mq) {
+        if (mq.matches) closeDrawer();
       });
     }
 
@@ -690,9 +699,14 @@
 
     const stickyBar = document.getElementById('mobileStickyBar');
     const heroEl = document.getElementById('inicio');
+    const isBuilderPage = Boolean(document.getElementById('parfaitBuilderRoot'));
     if (stickyBar) {
-      if (heroEl && 'IntersectionObserver' in window) {
+      stickyBar.dataset.heroOut = '0';
+      if (isBuilderPage) {
+        stickyBar.classList.toggle('sticky-visible', cart.length > 0);
+      } else if (heroEl && 'IntersectionObserver' in window) {
         const heroObs = new IntersectionObserver(function (entries) {
+          stickyBar.dataset.heroOut = entries[0].isIntersecting ? '0' : '1';
           stickyBar.classList.toggle('sticky-visible', !entries[0].isIntersecting || cart.length > 0);
         }, { threshold: 0.08 });
         heroObs.observe(heroEl);
@@ -851,6 +865,15 @@
     if (floatingCartPill) floatingCartPill.classList.toggle('hidden', totalQty === 0);
 
     if (mobileStickyBar) {
+      const isBuilderPage = Boolean(document.getElementById('parfaitBuilderRoot'));
+      const hasHero = Boolean(document.getElementById('inicio'));
+      if (isBuilderPage) {
+        mobileStickyBar.classList.toggle('sticky-visible', totalQty > 0);
+      } else if (hasHero) {
+        mobileStickyBar.classList.toggle('sticky-visible', mobileStickyBar.dataset.heroOut === '1' || totalQty > 0);
+      } else {
+        mobileStickyBar.classList.add('sticky-visible');
+      }
       if (totalQty > 0) {
         mobileStickyBar.innerHTML =
           '<button type="button" class="btn btn-berry" id="mobOpenCart" style="width:100%; justify-content:space-between;">' +
@@ -1006,20 +1029,6 @@
           '</div>' +
         '</article>';
       }).join('');
-
-      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        grid.querySelectorAll('.combo-card').forEach(function (card) {
-          card.addEventListener('mousemove', function (e) {
-            const r = card.getBoundingClientRect();
-            card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-            card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-            const rx = ((e.clientY - r.top) / r.height - 0.5) * -4;
-            const ry = ((e.clientX - r.left) / r.width - 0.5) * 4;
-            card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-3px)';
-          });
-          card.addEventListener('mouseleave', function () { card.style.transform = ''; });
-        });
-      }
     }
 
     grid.addEventListener('click', function (e) {

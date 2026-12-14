@@ -38,24 +38,25 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600;1,9..144,700&family=Montserrat:wght@800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261214b">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=20261214c">
 </head>
 <body>
   <a href="#contenido" class="skip-link">Saltar al contenido</a>
 
-  <header class="site-header" id="siteHeader">
-    <div class="wrap">
-      <div class="nav-bar">
+  <div class="floating-nav-wrap">
+    <header class="pill-header" id="siteHeader">
+      <div class="pill-inner">
         <a href="index.html" class="brand-link" aria-label="Yougurt Venezuela inicio">
-          <span class="brand-mark"><img src="./assets/yog_icon.webp" alt="" width="40" height="40"></span>
+          <img class="brand-logo" src="./assets/yog_simbolo.webp" alt="" width="40" height="40">
           <span class="brand-text">
-            <span class="brand-title">YOUGURT</span>
+            <span class="brand-title">Yougurt</span>
             <span class="brand-sub">Yogurt y Parfaits</span>
           </span>
         </a>
 
         <nav class="nav-links" aria-label="Navegación principal">
+          <a href="index.html" aria-current="page" class="active">Inicio</a>
           <a href="menu.html">Nuestro Menú</a>
           <a href="predilectas.html">Predilectas</a>
           <a href="#pistacho">Pistacho</a>
@@ -65,7 +66,7 @@
         <div class="nav-right">
           <span class="nav-status" id="navStatus">
             <span class="status-dot" id="navStatusDot" aria-hidden="true"></span>
-            <span id="navStatusText">LUN–SÁB · 9:00 AM</span>
+            <span id="navStatusText">Lun–Sáb · 9:00 AM</span>
           </span>
 
           <button type="button" class="nav-cart-btn" id="navCartBtn" aria-label="Ver mi pedido">
@@ -74,27 +75,28 @@
             <span class="nav-cart-count nums" id="navCartCount">0</span>
           </button>
 
-          <a href="menu.html" class="btn btn-sm nav-cta-btn magnetic"><span class="btn-label">Pedir</span></a>
+          <a href="menu.html" class="btn btn-sm nav-cta-btn">Armar parfait</a>
 
           <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNavPanel" aria-label="Abrir menú">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
         </div>
       </div>
-    </div>
+    </header>
 
     <div class="mobile-nav-panel" id="mobileNavPanel" role="dialog" aria-modal="true" aria-label="Menú principal">
       <div class="mobile-nav-status">
         <span class="status-dot" id="mobStatusDot" aria-hidden="true"></span>
         <span id="mobStatusText">Lunes a Sábado · 9:00 a. m. – 8:00 p. m.</span>
       </div>
-      <a href="menu.html">Arma el tuyo propio <span>→</span></a>
-      <a href="predilectas.html">Las Predilectas <span>→</span></a>
-      <a href="#pistacho">Edición Limitada Pistacho <span>→</span></a>
-      <a href="#horario">Horario y Pedidos <span>→</span></a>
-      <a href="menu.html" class="btn btn-berry">Armar mi Parfait</a>
+      <a href="index.html">Inicio</a>
+      <a href="menu.html">Nuestro Menú · Arma el tuyo</a>
+      <a href="predilectas.html">Las Predilectas</a>
+      <a href="#pistacho">Edición Limitada Pistacho</a>
+      <a href="#horario">Horario y Pedidos</a>
+      <a href="menu.html" class="btn btn-berry mobile-nav-cta">Armar mi Parfait</a>
     </div>
-  </header>
+  </div>
 
   <main id="contenido">
     <!-- CLEAN EDITORIAL HERO -->
@@ -106,7 +108,7 @@
         <div class="hero-inner">
           <h1>
             Parfaits de yogurt
-            <span class="serif-accent">con fruta de verdad.</span>
+            <span class="hero-accent">con fruta de verdad.</span>
           </h1>
 
           <p class="hero-lead">Yogurt cremoso, fruta fresca picada al minuto, melado artesanal y cereal crocante. Elige una combinación lista o arma el tuyo capa por capa.</p>
@@ -128,24 +130,24 @@
       </div>
     </section>
 
-    <!-- MARQUEE (No Zelle) -->
+    <!-- MARQUEE (Métodos de pago oficiales) -->
     <div class="marquee-bar" aria-hidden="true">
       <div class="marquee-track">
         <div class="marquee-group">
-          <span>Parfaits al momento</span><span class="marquee-star">✦</span>
-          <span>Fruta picada al instante</span><span class="marquee-star">✦</span>
-          <span>Melados artesanales</span><span class="marquee-star">✦</span>
-          <span>Edición Limitada Pistacho</span><span class="marquee-star">✦</span>
-          <span>Dark Kitchen · Lunes a Sábado</span><span class="marquee-star">✦</span>
-          <span>Pago Móvil · Efectivo · Binance</span><span class="marquee-star">✦</span>
+          <span>Parfaits al momento</span><span class="marquee-sep" aria-hidden="true">·</span>
+          <span>Fruta picada al instante</span><span class="marquee-sep" aria-hidden="true">·</span>
+          <span>Melados artesanales</span><span class="marquee-sep" aria-hidden="true">·</span>
+          <span>Edición Limitada Pistacho</span><span class="marquee-sep" aria-hidden="true">·</span>
+          <span>Dark Kitchen · Lunes a Sábado</span><span class="marquee-sep" aria-hidden="true">·</span>
+          <span>Pago Móvil · Efectivo · Binance</span><span class="marquee-sep" aria-hidden="true">·</span>
         </div>
         <div class="marquee-group">
-          <span>Parfaits al momento</span><span class="marquee-star">✦</span>
-          <span>Fruta picada al instante</span><span class="marquee-star">✦</span>
-          <span>Melados artesanales</span><span class="marquee-star">✦</span>
-          <span>Edición Limitada Pistacho</span><span class="marquee-star">✦</span>
-          <span>Dark Kitchen · Lunes a Sábado</span><span class="marquee-star">✦</span>
-          <span>Pago Móvil · Efectivo · Binance</span><span class="marquee-star">✦</span>
+          <span>Parfaits al momento</span><span class="marquee-sep" aria-hidden="true">·</span>
+          <span>Fruta picada al instante</span><span class="marquee-sep" aria-hidden="true">·</span>
+          <span>Melados artesanales</span><span class="marquee-sep" aria-hidden="true">·</span>
+          <span>Edición Limitada Pistacho</span><span class="marquee-sep" aria-hidden="true">·</span>
+          <span>Dark Kitchen · Lunes a Sábado</span><span class="marquee-sep" aria-hidden="true">·</span>
+          <span>Pago Móvil · Efectivo · Binance</span><span class="marquee-sep" aria-hidden="true">·</span>
         </div>
       </div>
     </div>
@@ -189,14 +191,10 @@
         <div class="limited-card">
           <div class="limited-left">
             <div class="limited-badges">
-              <span class="limited-pill">Edición Limitada</span>
-              <span class="limited-pill pistachio">Por tiempo limitado</span>
+              <span class="limited-pill">Edición Limitada · Por tiempo limitado</span>
             </div>
 
-            <h2>
-              Pistacho
-              <span class="serif-accent">Reserve.</span>
-            </h2>
+            <h2>Pistacho Reserve</h2>
 
             <p>Nuestra receta especial de temporada: yogurt frío en capas con fresa y kiwi frescos, granola dorada, almendras laminadas, arándanos y crema de pistacho artesanal.</p>
 
@@ -253,13 +251,13 @@
       </div>
     </section>
 
-    <!-- HORARIO (Lunes a Sábado · Domingo Cerrado · SIN Zelle) -->
+    <!-- HORARIO (Lunes a Sábado · Domingo Cerrado · Métodos oficiales) -->
     <section class="band band-white" id="horario">
       <div class="wrap">
         <div class="schedule-grid">
           <div class="schedule-left">
             <span class="eyebrow">Cuándo pedir · Barinas</span>
-            <h2>Lunes a Sábado, <span class="serif-inline">al momento.</span></h2>
+            <h2>Lunes a Sábado, <span class="berry-accent">al momento.</span></h2>
             <p class="schedule-sub">Operamos como <strong>Dark Kitchen</strong>: realizas tu pedido aquí o por WhatsApp, confirmamos el pago y coordinamos tu delivery o entrega.</p>
 
             <ul class="hours-list nums" id="hoursList"></ul>
@@ -295,9 +293,9 @@
       <div class="footer-grid">
         <div>
           <div class="footer-brand">
-            <span class="brand-mark"><img src="./assets/yog_icon.webp" alt="" width="42" height="42"></span>
+            <img class="brand-logo" src="./assets/yog_simbolo.webp" alt="" width="40" height="40">
             <span class="brand-text">
-              <span class="brand-title">YOUGURT</span>
+              <span class="brand-title">Yougurt</span>
               <span class="brand-sub">Yogurt y Parfaits</span>
             </span>
           </div>
@@ -345,6 +343,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=20261214b"></script>
+  <script src="./app.js?v=20261214c"></script>
 </body>
 </html>
