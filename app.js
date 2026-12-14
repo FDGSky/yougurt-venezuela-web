@@ -688,6 +688,19 @@
       document.body.appendChild(shell);
     }
 
+    const stickyBar = document.getElementById('mobileStickyBar');
+    const heroEl = document.getElementById('inicio');
+    if (stickyBar) {
+      if (heroEl && 'IntersectionObserver' in window) {
+        const heroObs = new IntersectionObserver(function (entries) {
+          stickyBar.classList.toggle('sticky-visible', !entries[0].isIntersecting || cart.length > 0);
+        }, { threshold: 0.08 });
+        heroObs.observe(heroEl);
+      } else {
+        stickyBar.classList.add('sticky-visible');
+      }
+    }
+
     const cartModal = document.getElementById('cartModal');
     const navCartBtn = document.getElementById('navCartBtn');
     const floatingCartPill = document.getElementById('floatingCartPill');
